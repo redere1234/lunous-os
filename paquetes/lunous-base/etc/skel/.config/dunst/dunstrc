@@ -7,7 +7,7 @@
     offset = 18x62
     progress_bar = true
     progress_bar_frame_width = 0
-    highlight = "#967cf6"
+    highlight = "#b98cff"
     padding = 14
     horizontal_padding = 16
     frame_width = 1
@@ -24,11 +24,11 @@
     mouse_left_click = close_current
 [urgency_low]
     background = "#120e1ef0"
-    foreground = "#d6dbea"
+    foreground = "#ece6ff"
     timeout = 4
 [urgency_normal]
     background = "#120e1ef0"
-    foreground = "#d6dbea"
+    foreground = "#ece6ff"
     timeout = 7
 [urgency_critical]
     background = "#2a1530f0"
