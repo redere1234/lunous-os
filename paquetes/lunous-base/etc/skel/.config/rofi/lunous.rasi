@@ -1,15 +1,19 @@
+/* Lunous OS: launcher as an app grid */
 * {
-  night: #0d1124f2; surface: #161b33; raised: #1f2544; silver: #d6dbea; violet: #967cf6; dim: #6c7399;
-  background-color: transparent; text-color: @silver;
+  night: #0d1124ee; surface: #161b33; raised: #1f2544; silver: #d6dbea; violet: #967cf6; dim: #6c7399; edge: #3a417599;
+  background-color: transparent; text-color: @silver; font: "Inter 11";
 }
-window { background-color: @night; border: 1px; border-color: #3a4175; border-radius: 14px; width: 560px; padding: 18px; location: center; }
-mainbox { spacing: 12px; children: [inputbar, listview]; }
-inputbar { background-color: @raised; border-radius: 10px; padding: 10px 14px; children: [prompt, entry]; spacing: 10px; }
-prompt { text-color: @violet; }
-entry { placeholder: "Buscar…"; placeholder-color: @dim; }
-listview { lines: 8; columns: 1; spacing: 4px; scrollbar: false; fixed-height: false; }
-element { padding: 8px 12px; border-radius: 8px; spacing: 12px; }
-element-icon { size: 24px; }
+window { background-color: @night; border: 1px; border-color: @edge; border-radius: 18px; width: 720px; padding: 22px; location: center; }
+mainbox { spacing: 16px; children: [inputbar, message, listview]; }
+inputbar { background-color: @raised; border-radius: 12px; padding: 12px 16px; children: [icon-search, entry]; spacing: 12px; }
+icon-search { expand: false; filename: "system-search"; size: 20px; vertical-align: 0.5; }
+entry { placeholder: "Buscar aplicaciones…"; placeholder-color: @dim; vertical-align: 0.5; }
+message { background-color: @surface; border-radius: 10px; padding: 8px 12px; }
+textbox { text-color: @dim; }
+listview { columns: 5; lines: 3; spacing: 10px; cycle: true; dynamic: true; scrollbar: false; fixed-height: true; fixed-columns: true; }
+element { orientation: vertical; padding: 14px 6px 10px; border-radius: 14px; spacing: 8px; }
+element-icon { size: 48px; horizontal-align: 0.5; }
+element-text { horizontal-align: 0.5; vertical-align: 0.5; text-color: inherit; }
 element normal.normal, element alternate.normal { background-color: transparent; }
-element selected.normal { background-color: @violet; text-color: #0d1124; }
-element-text { text-color: inherit; vertical-align: 0.5; }
+element normal.active, element alternate.active { text-color: @violet; }
+element selected.normal, element selected.active { background-color: #967cf633; border: 1px; border-color: @violet; text-color: #ffffff; }

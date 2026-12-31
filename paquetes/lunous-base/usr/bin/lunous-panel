@@ -2,6 +2,8 @@
 # Lunous OS: run tint2 and restart it if it crashes (tint2 can crash during early X startup).
 CONF="$HOME/.config/tint2/tint2rc"
 mkdir -p "$HOME/.cache"; RUN="$HOME/.cache/tint2rc-lunous"
+# user config missing or broken: use the packaged default
+[ -s "$CONF" ] || { mkdir -p "$(dirname "$CONF")"; cp /etc/skel/.config/tint2/tint2rc "$CONF"; }
 cp "$CONF" "$RUN"
 # no battery: drop the battery module
 if ! ls /sys/class/power_supply/BAT* >/dev/null 2>&1; then

@@ -1,8 +1,24 @@
 #!/bin/sh
-choice=$(printf '  Apagar\n  Reiniciar\n  Suspender\n  Cerrar sesión\n' | rofi -dmenu -i -p "Lunous" -theme-str 'window {width: 300px;} listview {lines: 4;}')
+# Lunous OS: power menu (rofi with icons); shutdown and reboot ask for confirmation.
+fila() { printf '%s\0icon\037%s\n' "$1" "$2"; }
+choice=$( { fila "Bloquear pantalla" system-lock-screen
+            fila "Suspender" system-suspend
+            fila "Cerrar sesión" system-log-out
+            fila "Reiniciar" system-reboot
+            fila "Apagar" system-shutdown; } |
+  rofi -dmenu -i -p "Lunous" -show-icons -no-custom \
+    -theme-str 'window {width: 340px;} listview {columns: 1; lines: 5; fixed-height: false;} element {orientation: horizontal; padding: 10px 14px;} element-icon {size: 24px;} element-text {horizontal-align: 0;} inputbar {enabled: false;}')
+confirmar() {
+  r=$( { fila "Sí, $1" "$2"; fila "Cancelar" window-close; } |
+    rofi -dmenu -i -p "¿$1?" -show-icons -no-custom \
+      -theme-str 'window {width: 300px;} listview {columns: 1; lines: 2; fixed-height: false;} element {orientation: horizontal; padding: 10px 14px;} element-icon {size: 24px;} element-text {horizontal-align: 0;} inputbar {enabled: false;}')
+  case "$r" in Sí*) return 0 ;; *) return 1 ;; esac
+}
 case "$choice" in
-  *Apagar) systemctl poweroff ;;
-  *Reiniciar) systemctl reboot ;;
-  *Suspender) systemctl suspend ;;
-  *Cerrar*) openbox --exit ;;
+  Bloquear*) lunous-bloquear ;;
+  Suspender) lunous-bloquear --antes-de-suspender; systemctl suspend ;;
+  Cerrar*) confirmar "cerrar sesión" system-log-out && openbox --exit ;;
+  Reiniciar) confirmar "reiniciar" system-reboot && systemctl reboot ;;
+  Apagar) confirmar "apagar" system-shutdown && systemctl poweroff ;;
 esac
+exit 0
