@@ -8,6 +8,14 @@ instalador Calamares y tema nocturno azul/plata/violeta (panel flotante redondea
 - **Repositorio apt firmado:** <https://redere1234.github.io/lunous-os/>
 - Huella de la llave de firma: `A9F8 9874 E4BA 48F9 F1B9 C2C8 6F0A 8339 E17F C26D`
 
+## Publicación segura
+
+Las actualizaciones solo se habilitan cuando la versión está **publicada por completo**: GitHub Actions
+construye los paquetes y la ISO, sube la ISO a un release en borrador, publica el repositorio apt (con la
+versión del release en su campo `Version` y los índices por hash) y al final hace público el release.
+`lunous-update` compara el repositorio con el último release público y, si el repositorio es más nuevo
+(publicación en curso), no instala nada y pide esperar unos minutos.
+
 ## Actualizar Lunous OS
 
 En el menú (clic derecho en el escritorio o tecla Super) abre **«Actualizar Lunous»**:
@@ -62,6 +70,7 @@ Todo lo propio de Lunous está empaquetado en `paquetes/` (se construyen con `he
 | `lunous-tuning` | zram (zstd), sysctl, diario limitado a 50 MB, earlyoom, fstrim semanal, servicios innecesarios desactivados, sin manuales ni traducciones extra |
 | `lunous-update` | `lunous-update`, ventana «Actualizar Lunous», tipo de archivo `.lunous`, regla polkit, aviso diario; corrige la hora antes de buscar |
 | `lunous-hora` | ventana «Fecha y hora» (`lunous-hora`, clic en el reloj del panel o Centro de control): zona horaria, hora automática o manual, reloj en hora local para equipos con Windows; corrige la hora al arrancar, al conectar la red y cada 6 h, por NTP o, si la red bloquea NTP, por HTTP |
+| `lunous-tienda` | «Tienda Lunous»: instala con un clic LibreOffice, VLC, mpv, GIMP, OBS, Chromium, Thunderbird, impresoras, Flatpak y más desde Debian; nada se descarga hasta que lo pides |
 | `lunous-utilidades` | editor de texto, visor de imágenes, calculadora, zip/7z, administrador de tareas, pantallas, apariencia, Bluetooth, discos, USB NTFS/exFAT, teléfonos y red (gvfs), curl, wget, nano, htop |
 | `lunous-fondos-extra` | fondos adicionales y «Cambiar fondo» (`lunous-fondo`) |
 

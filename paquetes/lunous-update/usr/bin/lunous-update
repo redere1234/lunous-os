@@ -2,7 +2,7 @@
 # lunous-update: actualizaciones de Lunous OS (en línea desde el repositorio de Lunous y Debian,
 # o sin conexión desde un archivo .lunous firmado). Interfaz de terminal y gráfica (yad).
 set -u
-VERSION=1.0.4
+VERSION=1.1.0
 ROOTH=/usr/libexec/lunous-update/lunous-update-root
 KEYRING=/usr/share/keyrings/lunous-archive-keyring.gpg
 STATE=/var/lib/lunous-update
@@ -66,6 +66,8 @@ cli_instalar() {
 # ---------------- desktop notification (user timer) ----------------
 notificar() {
   [ -s "$LISTA" ] || exit 0
+  # a Lunous release is still being published: wait, don't announce half a publication
+  grep -q '^ESPERA' "$STATE/estado-publicacion" 2>/dev/null && exit 0
   local n l key last; n=$(cuantas); l=$(grep -c $'\tLunous$' "$LISTA")
   key=$(md5sum < "$LISTA" | cut -c1-32); mkdir -p "$HOME/.cache/lunous-update"; last="$HOME/.cache/lunous-update/avisado"
   # same list already announced in the last 24 h: stay quiet
@@ -112,7 +114,13 @@ gui_buscar() {
   gui_lista
 }
 gui_actualizar() {
-  if gui_run "Instalando actualizaciones de Debian y Lunous…" upgrade; then
+  local rc
+  gui_run "Instalando actualizaciones de Debian y Lunous…" upgrade; rc=$?
+  if [ "$rc" = 5 ]; then
+    "${Y[@]}" --image=dialog-information --width=440 --text="<b>Hay una versión de Lunous publicándose.</b>\n\nPara no dejar tu sistema a medias, las actualizaciones se habilitan\ncuando termine la publicación. Vuelve a intentarlo en unos minutos." --button="Aceptar!gtk-ok:0" 2>/dev/null
+    return
+  fi
+  if [ "$rc" = 0 ]; then
     "${Y[@]}" --image=lunous-logo --width=380 --text="<b>Actualización completada.</b>\n\nLunous OS está al día." --button="Aceptar!gtk-ok:0" 2>/dev/null
   else
     "${Y[@]}" --image=dialog-error --width=400 --text="<b>La actualización no terminó bien.</b>\n\nRevisa los detalles e inténtalo de nuevo." --button="Aceptar!gtk-ok:0" 2>/dev/null

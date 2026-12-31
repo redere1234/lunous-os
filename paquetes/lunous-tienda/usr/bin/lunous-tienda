@@ -1,0 +1,42 @@
+#!/bin/bash
+# Tienda Lunous: instala con un clic programas populares de los repositorios de Debian.
+# El sistema base sigue ligero: cada programa solo se descarga cuando lo pides.
+set -u
+CAT=/usr/share/lunous-tienda/catalogo
+ROOTH=/usr/libexec/lunous-tienda/lunous-tienda-root
+ICON=system-software-install
+Y=(yad --window-icon="$ICON" --title="Tienda Lunous" --center)
+instalado() { dpkg-query -W -f='${Status}' "$1" 2>/dev/null | grep -q "install ok installed"; }
+como_root() { if [ "$(id -u)" = 0 ]; then "$ROOTH" "$@"; else pkexec "$ROOTH" "$@"; fi; }
+ejecutar() {  # ejecutar instalar|quitar NOMBRE  (progreso con registro)
+  local rcf; rcf=$(mktemp)
+  { como_root "$1" "$2" 2>&1; echo $? > "$rcf"; } | stdbuf -oL sed -u 's/^/#/' |
+    "${Y[@]}" --progress --pulsate --auto-close --width=520 --text="<b>${1^} $2…</b>" \
+      --enable-log="Detalles" --log-height=200 --button="Cerrar!window-close:0" 2>/dev/null
+  local rc; rc=$(cat "$rcf" 2>/dev/null); rm -f "$rcf"
+  if [ "${rc:-1}" = 0 ]; then
+    notify-send -i "$ICON" "Tienda Lunous" "$2: $( [ "$1" = instalar ] && echo instalado || echo quitado )."
+  else
+    "${Y[@]}" --image=dialog-error --width=420 --text="<b>No se pudo $1 $2.</b>\n\nRevisa tu conexión e inténtalo de nuevo." --button="Aceptar!gtk-ok:0" 2>/dev/null
+  fi
+}
+while :; do
+  filas=()
+  while IFS='|' read -r cat nom pk desc; do
+    [ -z "$cat" ] || [ "${cat:0:1}" = "#" ] && continue
+    primero=${pk%% *}
+    if instalado "$primero"; then est="✔ Instalado"; else est="Disponible"; fi
+    filas+=("$cat" "$nom" "$desc" "$est")
+  done < "$CAT"
+  sel=$("${Y[@]}" --list --width=820 --height=540 --search-column=2 \
+    --text="<big><b>Tienda Lunous</b></big>\nElige un programa y pulsa Instalar. Se descarga solo lo que pidas." \
+    --column="Categoría" --column="Programa" --column="Descripción" --column="Estado" "${filas[@]}" \
+    --print-column=2 --separator='' \
+    --button="Instalar!list-add:2" --button="Quitar!list-remove:3" --button="Cerrar!window-close:1" 2>/dev/null)
+  rc=$?
+  case $rc in
+    2) [ -n "$sel" ] && ejecutar instalar "$sel" ;;
+    3) [ -n "$sel" ] && ejecutar quitar "$sel" ;;
+    *) exit 0 ;;
+  esac
+done

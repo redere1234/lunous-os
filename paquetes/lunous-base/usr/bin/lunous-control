@@ -68,6 +68,7 @@ while :; do
     --button="Energía…:5" \
     --button="Fecha y hora…:6" \
     --button="Pantalla…:7" \
+    --button="Tienda…:8" \
     --button="Aplicar!gtk-apply:0" \
     --button="Cerrar!window-close:1"
 
@@ -84,6 +85,7 @@ while :; do
     5) abrir lunous-power || :; exit 0 ;;
     6) abrir lunous-hora --gui || :; exit 0 ;;
     7) abrir arandr || :; exit 0 ;;
+    8) abrir lunous-tienda || :; exit 0 ;;
     0) ;;
     *) exit 0 ;;
   esac

@@ -1,11 +1,11 @@
 Package: lunous-update
-Version: 1.0.4
+Version: 1.1.0
 Architecture: all
 Maintainer: Lunous OS <ckrisalex3@gmail.com>
 Section: admin
 Priority: optional
 Recommends: lunous-hora
-Depends: apt, gpgv, tar, coreutils, pkexec, polkitd, yad, libnotify-bin, shared-mime-info, desktop-file-utils
+Depends: curl, dpkg, apt, gpgv, tar, coreutils, pkexec, polkitd, yad, libnotify-bin, shared-mime-info, desktop-file-utils
 Homepage: https://github.com/redere1234/lunous-os
 Description: Lunous OS - actualizador del sistema
  «Actualizar Lunous»: busca e instala actualizaciones de Debian y de Lunous
