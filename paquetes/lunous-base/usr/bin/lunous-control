@@ -57,7 +57,7 @@ fi
 
 while :; do
   set -- --form --window-icon="$ICON" --title="$TITLE" --center --width=520 \
-    --text="<big><b>Ajustes rápidos</b></big>\nRed, sonido y energía" --separator='|'
+    --text="<big><b>Ajustes rápidos</b></big>\nRed, sonido, energía, fecha y pantalla" --separator='|'
   [ "$wifi_disponible" -eq 1 ] && set -- "$@" --field="Wi-Fi:CHK" "$wifi_inicial"
   set -- "$@" --field="Volumen:NUM" "$volumen!0..100!1"
   [ -n "$brillo" ] && set -- "$@" --field="Brillo:NUM" "$brillo!1..100!1"
@@ -66,6 +66,8 @@ while :; do
     --button="Sonido…:3" \
     --button="Actualizar…:4" \
     --button="Energía…:5" \
+    --button="Fecha y hora…:6" \
+    --button="Pantalla…:7" \
     --button="Aplicar!gtk-apply:0" \
     --button="Cerrar!window-close:1"
 
@@ -80,6 +82,8 @@ while :; do
     3) abrir pavucontrol || :; exit 0 ;;
     4) abrir lunous-update --gui || :; exit 0 ;;
     5) abrir lunous-power || :; exit 0 ;;
+    6) abrir lunous-hora --gui || :; exit 0 ;;
+    7) abrir arandr || :; exit 0 ;;
     0) ;;
     *) exit 0 ;;
   esac

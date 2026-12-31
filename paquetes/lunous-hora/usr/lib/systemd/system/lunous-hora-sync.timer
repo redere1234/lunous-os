@@ -1,0 +1,10 @@
+[Unit]
+Description=Lunous OS: revisar la hora al arrancar y cada 6 horas
+
+[Timer]
+OnBootSec=45s
+OnUnitActiveSec=6h
+RandomizedDelaySec=2min
+
+[Install]
+WantedBy=timers.target

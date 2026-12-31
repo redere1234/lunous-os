@@ -1,0 +1,15 @@
+Package: lunous-utilidades
+Version: 1.0.0
+Architecture: all
+Maintainer: Lunous OS <ckrisalex3@gmail.com>
+Section: metapackages
+Priority: optional
+Depends: curl, wget, nano, less, bash-completion, htop, lxtask, lxappearance, arandr, mousepad, xarchiver, unzip, zip, 7zip, ntfs-3g, exfatprogs, mtools, gvfs-backends, galculator, viewnior, blueman, gnome-disk-utility
+Homepage: https://github.com/redere1234/lunous-os
+Description: Lunous OS - utilidades básicas
+ Las herramientas que trae cualquier escritorio básico y que Lunous OS no
+ tenía: editor de texto, visor de imágenes, calculadora, archivos
+ comprimidos (zip, 7z), administrador de tareas, pantallas (arandr),
+ apariencia, Bluetooth, discos, memorias USB NTFS/exFAT/FAT, teléfonos
+ y carpetas de red (gvfs), y en la terminal curl, wget, nano, less, htop y
+ autocompletado.

@@ -6,12 +6,18 @@
     <separator/>
     <item label="Navegador web" icon="/usr/share/icons/Papirus-Dark/16x16/apps/firefox-esr.svg"><action name="Execute"><command>firefox-esr</command></action></item>
     <item label="Terminal" icon="/usr/share/icons/Papirus-Dark/16x16/apps/utilities-terminal.svg"><action name="Execute"><command>x-terminal-emulator</command></action></item>
+    <item label="Administrador de tareas" icon="/usr/share/icons/Papirus-Dark/16x16/apps/utilities-system-monitor.svg"><action name="Execute"><command>lxtask</command></action></item>
     <item label="Archivos" icon="/usr/share/icons/Papirus-Dark/16x16/apps/system-file-manager.svg"><action name="Execute"><command>pcmanfm</command></action></item>
     <separator/>
     <item label="Centro de control" icon="/usr/share/icons/hicolor/32x32/apps/lunous-logo.png"><action name="Execute"><command>lunous-control</command></action></item>
     <menu id="lunous-settings" label="Configuración">
       <item label="Red"><action name="Execute"><command>nm-connection-editor</command></action></item>
       <item label="Sonido"><action name="Execute"><command>pavucontrol</command></action></item>
+      <item label="Fecha y hora"><action name="Execute"><command>lunous-hora --gui</command></action></item>
+      <item label="Pantalla"><action name="Execute"><command>arandr</command></action></item>
+      <item label="Apariencia"><action name="Execute"><command>lxappearance</command></action></item>
+      <item label="Bluetooth"><action name="Execute"><command>blueman-manager</command></action></item>
+      <item label="Discos"><action name="Execute"><command>gnome-disks</command></action></item>
       <item label="Teclado: Latinoamericano"><action name="Execute"><command>setxkbmap -layout latam,us -option grp:alt_shift_toggle</command></action></item>
       <item label="Teclado: Inglés (EE. UU.)"><action name="Execute"><command>setxkbmap -layout us,latam -option grp:alt_shift_toggle</command></action></item>
       <item label="Recargar escritorio"><action name="Reconfigure"/><action name="Execute"><command>killall -SIGUSR1 tint2</command></action></item>

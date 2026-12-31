@@ -13,8 +13,13 @@ if [ "$1" = configure ]; then
   if [ -e /boot/grub/grub.cfg ] && [ ! -d /run/live/medium ] && command -v update-grub >/dev/null; then
     update-grub >/dev/null 2>&1 || true
   fi
+  # existing users: the panel clock opens «Fecha y hora» (only if they never set a click action)
+  for f in /home/*/.config/tint2/tint2rc /etc/skel/.config/tint2/tint2rc; do
+    [ -f "$f" ] && sed -i 's/^clock_lclick_command = *$/clock_lclick_command = lunous-hora --gui/' "$f" || true
+  done
+  systemctl enable systemd-timesyncd.service >/dev/null 2>&1 || true
   if [ -d /run/systemd/system ]; then
-    systemctl enable --now systemd-timesyncd.service >/dev/null
+    systemctl restart systemd-timesyncd.service >/dev/null 2>&1 || true
   fi
 fi
 exit 0

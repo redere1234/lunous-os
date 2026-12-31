@@ -1,0 +1,89 @@
+#!/bin/bash
+# lunous-hora: ventana «Fecha y hora» de Lunous OS (yad) y órdenes de terminal.
+set -u
+ROOTH=/usr/libexec/lunous-hora/lunous-hora-root
+ICON=preferences-system-time
+TITLE="Fecha y hora"
+como_root() { if [ "$(id -u)" = 0 ]; then "$ROOTH" "$@"; else pkexec "$ROOTH" "$@"; fi; }
+
+ayuda() {
+  cat <<EOT
+Uso: lunous-hora [OPCIÓN]
+
+  (sin opciones)            abrir la ventana «Fecha y hora»
+  -s, --sincronizar         poner la hora de internet ahora
+  -e, --estado              mostrar la hora, la zona y si está sincronizada
+  -z, --zona ZONA           cambiar la zona horaria (p. ej. America/Santo_Domingo)
+  -f, --fijar "AAAA-MM-DD HH:MM"   fijar la hora a mano
+      --auto si|no          hora automática
+      --rtc local|utc       reloj de hardware en hora local (Windows) o UTC
+EOT
+}
+
+estado() {
+  local tz ntp sync rtc
+  tz=$(timedatectl show -p Timezone --value 2>/dev/null)
+  ntp=$(timedatectl show -p NTP --value 2>/dev/null)
+  sync=$(timedatectl show -p NTPSynchronized --value 2>/dev/null)
+  rtc=$(timedatectl show -p LocalRTC --value 2>/dev/null)
+  echo "Hora:            $(date '+%A %d de %B de %Y, %H:%M:%S')"
+  echo "Zona horaria:    ${tz:-?}"
+  echo "Hora automática: $([ "$ntp" = yes ] && echo sí || echo no)$([ "$sync" = yes ] && echo ' (sincronizada)')"
+  echo "Reloj hardware:  $([ "$rtc" = yes ] && echo 'hora local (Windows)' || echo UTC)"
+}
+
+Y=(yad --window-icon="$ICON" --title="$TITLE" --center)
+resultado() {  # muestra la salida de una orden root en un cuadro
+  local out rc; out=$(como_root "$@" 2>&1); rc=$?
+  if [ $rc = 0 ]; then "${Y[@]}" --image=dialog-information --width=420 --text="$out" --button="Aceptar!gtk-ok:0" 2>/dev/null
+  else "${Y[@]}" --image=dialog-error --width=420 --text="<b>No se pudo aplicar.</b>\n\n$out" --button="Aceptar!gtk-ok:0" 2>/dev/null; fi
+  return $rc
+}
+
+gui() {
+  while :; do
+    local tz ntp rtc zonas res rc auto_v rtc_v fecha hora zona_n
+    tz=$(timedatectl show -p Timezone --value 2>/dev/null); tz=${tz:-UTC}
+    ntp=$(timedatectl show -p NTP --value 2>/dev/null)
+    rtc=$(timedatectl show -p LocalRTC --value 2>/dev/null)
+    # lista de zonas con la actual primero (yad CB: el primero es el elegido)
+    zonas="$tz"; while read -r z; do [ "$z" = "$tz" ] || zonas="$zonas!$z"; done < <(timedatectl list-timezones 2>/dev/null)
+    res=$("${Y[@]}" --form --width=520 --separator='|' \
+      --text="<big><b>$(date '+%H:%M')</b></big>  $(date '+%A %d de %B de %Y')\n$(estado | sed -n 's/^Hora automática: */Hora automática: /p')" \
+      --field="Zona horaria:CB" "$zonas" \
+      --field="Hora automática (internet):CHK" "$([ "$ntp" = yes ] && echo TRUE || echo FALSE)" \
+      --field="Reloj de hardware en hora local (si usas Windows en este equipo):CHK" "$([ "$rtc" = yes ] && echo TRUE || echo FALSE)" \
+      --field="Fecha (si la hora es manual):DT" "$(date +%Y-%m-%d)" --date-format="%Y-%m-%d" \
+      --field="Hora (si la hora es manual), HH:MM" "$(date +%H:%M)" \
+      --button="Sincronizar ahora!view-refresh:2" --button="Aplicar!gtk-apply:0" --button="Cerrar!window-close:1" 2>/dev/null)
+    rc=$?
+    case $rc in
+      2) resultado sync; continue ;;
+      0) ;;
+      *) return 0 ;;
+    esac
+    IFS='|' read -r zona_n auto_v rtc_v fecha hora <<<"$res"
+    [ -n "$zona_n" ] && [ "$zona_n" != "$tz" ] && { resultado zona "$zona_n" || continue; }
+    if [ "$rtc_v" = TRUE ] && [ "$rtc" != yes ]; then resultado rtc local || continue; fi
+    if [ "$rtc_v" = FALSE ] && [ "$rtc" = yes ]; then resultado rtc utc || continue; fi
+    if [ "$auto_v" = TRUE ]; then
+      [ "$ntp" = yes ] || resultado auto si
+    else
+      [ "$ntp" = yes ] && { como_root auto no >/dev/null 2>&1 || true; }
+      resultado fijar "$fecha $hora" || continue
+    fi
+  done
+}
+
+case "${1:-}" in
+  "") if [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then gui; else estado; fi ;;
+  -g|--gui) gui ;;
+  -s|--sincronizar) como_root sync ;;
+  -e|--estado) estado ;;
+  -z|--zona) como_root zona "${2:-}" ;;
+  -f|--fijar) como_root fijar "${2:-}" ;;
+  --auto) como_root auto "${2:-}" ;;
+  --rtc) como_root rtc "${2:-}" ;;
+  -h|--help) ayuda ;;
+  *) ayuda >&2; exit 2 ;;
+esac
