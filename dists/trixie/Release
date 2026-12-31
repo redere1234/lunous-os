@@ -1,28 +1,28 @@
 Architectures: amd64 all
 Codename: trixie
 Components: main
-Date: Thu, 31 Dec 2026 09:37:07 +0000
+Date: Thu, 31 Dec 2026 11:10:34 +0000
 Description: Paquetes de Lunous OS
 Label: Lunous OS
 Origin: Lunous OS
 Suite: trixie
 MD5Sum:
- 8b080436b0c0099e6f63d40565910d8c             1579 Release
- 6d54ea3eddad658a82bef209d8bb133a             7076 main/binary-amd64/Packages
- e0a5ff47e8ff5f2c4c45b7c275b5dff7             2731 main/binary-amd64/Packages.gz
- 7df808db84ef5cc0e59aa97865a535b1             2696 main/binary-amd64/Packages.xz
+ 21f2953f764b708bfd43433651a18b86             1951 Release
+ f8f50b357814c5bfe3d954ccfbbf6af1             8149 main/binary-amd64/Packages
+ 3c2e81a737f06311b3cb85906bf7ad73             2930 main/binary-amd64/Packages.gz
+ ce126b3003fb8eddbe12734b4b2ce5a6             2860 main/binary-amd64/Packages.xz
 SHA1:
- 7467b1b0d66040ec52194c70b811571096a1711b             1579 Release
- cb2b9455fdfc85797c967e6a2d7770e9064cb805             7076 main/binary-amd64/Packages
- 6133a7189f36b899e14baa91ca24a30929259625             2731 main/binary-amd64/Packages.gz
- 6be7c613103cd82897d2e91743a6ba4332e9517e             2696 main/binary-amd64/Packages.xz
+ d4ae709c8e7f5aa4c17b7daedaf881dc2f08fa3b             1951 Release
+ ff17780b328df91195ab7a557c9db4f8750ac457             8149 main/binary-amd64/Packages
+ fe442b103592bda2f9a94831a3d57806b8c3d84e             2930 main/binary-amd64/Packages.gz
+ 1a9e33d34cc08fd90dc4a5ceb7777968783137db             2860 main/binary-amd64/Packages.xz
 SHA256:
- bedbe8832bb3614ebd949215b1f2b8a3f87a5daba3c251aa578a4503249e4c3b             1579 Release
- b2921f50cd118c419b31e77b67586eb3d932d6b3ab2b3a3eccefa6d5a4c0bee4             7076 main/binary-amd64/Packages
- 9486b06401cdf583c44ad40932758ce71d745d55acb732c7a1446ac8f343422e             2731 main/binary-amd64/Packages.gz
- 68a0328932aca582667e647764f5964daebdba97e947d4b15e235d5cc17a0f24             2696 main/binary-amd64/Packages.xz
+ 093bfd58b176df070ce455ac69f676daf83db152d14c16a342d585ce60c5430e             1951 Release
+ 86df5f8a6368a08f9ff334009fd40bf97aa0e2184b59a50d00117077ef58d9ef             8149 main/binary-amd64/Packages
+ b5b960cdf1158297eaf5e9c202cc4d653b0b97f9d9349ab39d176bcd3f423f2c             2930 main/binary-amd64/Packages.gz
+ 139c35e2b1ad644379d2ae2f39cf7550116d49d0c50a8a879c47c3e5533c9bfa             2860 main/binary-amd64/Packages.xz
 SHA512:
- a41fa4419d0f1f571aa7c8b7995ef22db6f877a3971064dfa129322f8a25f389ef357fbd337a54065c7cfe3b0bad7e0fd52f77daf4138789da96671a8e172ce2             1579 Release
- f7e9f749bec6475c7dad06b68ff56285f34496208ee8bb79bfdaddd2626d0b67aa8f8fbdbbe5f19d0d0fd9411a1961564142a9edf9c95c3d5affc5129cf56bec             7076 main/binary-amd64/Packages
- ed97902b6ca60155e793a3ec3630fbcfcdfd9e9048937b97212c17f53f942357c5adb869d94410fb8256e39ee90da1ee93ad8e1a01dea4885369369743ad33a3             2731 main/binary-amd64/Packages.gz
- faf1de9017ac541c6881e47a98f37f68e7b03b9b92c2d2de217c973685a1c3ab3cd114767bb78ff7e10095e35a89656e131704d0b797bd5747085955ef645039             2696 main/binary-amd64/Packages.xz
+ 0798a82dfe0e9b7d4f1f15ba570be821baeef8eac04f097fa5dd5fbefbce9d7441cef84af05f7252caf24479dad692ed5e794d3090dca3e9495a0cddc399be7b             1951 Release
+ d8d16c9de92688f47ac32353c8c192aff69d7a4f04f012a135ddf150dc9517b027f9b54379dcb9fad111bf15f350c22ba2a578b7ea69b6de6476625166b5da9a             8149 main/binary-amd64/Packages
+ dcfb1607f6d47734c32bf094ca6d1eaaaf158426acae95208dae047e356c29f007a52c164f5926ace8d61026550858e5b28757f8b1413b584a769a99abfae9e4             2930 main/binary-amd64/Packages.gz
+ ee136fd37fa591ec8f0773c463619aded3d58b94d6cdd909bd460afd74db1c84abca3eb8ce9907a3fc58859ba7e5b1a2ba641f0df4084a71cb89a402ca747f67             2860 main/binary-amd64/Packages.xz
