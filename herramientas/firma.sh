@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Sourced: prepares a throw-away GnuPG home with the Lunous signing key.
 # Key source (first found): $LUNOUS_GPG_PRIVATE_KEY (armored key text, e.g. a CI secret),
 # $LUNOUS_GPG_KEY_FILE (path to lunous-private-key.asc), or ./lunous-private-key.asc.

@@ -49,7 +49,8 @@ jobs:
           done
       - name: Instalar los paquetes (prueba)
         run: |
-          apt-get install -y -q --no-install-recommends ./dist/*.deb
+          apt-get install -y -q --no-install-recommends \
+            -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold ./dist/*.deb
           dpkg -l 'lunous-*'
           dpkg-divert --list | grep lunous
           readlink /etc/issue /etc/default/zramswap /etc/lightdm/lightdm-gtk-greeter.conf
