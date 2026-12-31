@@ -86,6 +86,29 @@ Description: Lunous OS - sistema base
  configuración inicial de usuario (/etc/skel) y el repositorio apt de
  Lunous con su llave de firma.
 
+Package: lunous-base
+Architecture: all
+Version: 1.0.6
+Priority: optional
+Section: misc
+Maintainer: Lunous OS <ckrisalex3@gmail.com>
+Installed-Size: 440
+Depends: base-files, lunous-themes (>= 1.0.2), lunous-tuning (>= 1.0.2), lunous-update (>= 1.0.3), systemd-timesyncd, open-vm-tools, openbox, tint2, rofi, dunst, libnotify-bin, xwallpaper, x11-xserver-utils, lxpolkit
+Recommends: xcape, picom, fastfetch
+Filename: pool/main/l/lunous-base/lunous-base_1.0.6_all.deb
+Size: 100652
+MD5sum: d77fbadac6ff695382d8135c085b19b4
+SHA1: e9a6ed516126a4a860f582eb7c78b25c30cf7858
+SHA256: a70ca199ed72994a440a44e828576f6462d8e245d37b0d140c87b9832ca4056b
+SHA512: a94eb2534aa2a30e54605585489202ccfe06b3c08b07f8fea315854a1ba274392cf59f78facf3736c715d1dacce0ab2e03dff1d04399a90875febeda2f387e3b
+Homepage: https://github.com/redere1234/lunous-os
+Description: Lunous OS - sistema base
+ Sesión y panel de Lunous OS (Openbox + tint2), scripts lunous-*,
+ identidad del sistema (os-release, issue, motd), sincronización de hora,
+ configuración de GRUB,
+ configuración inicial de usuario (/etc/skel) y el repositorio apt de
+ Lunous con su llave de firma.
+
 Package: lunous-fondos-extra
 Architecture: all
 Version: 1.0.2
@@ -207,6 +230,28 @@ MD5sum: 9d8d2dd1b22ce985c7cc80eb1f10845e
 SHA1: f353bda71f9410be17c619dd609049784a1ce7c2
 SHA256: e5a2c2a3bbc0a2c3df5d9c646ae7e14754c3f47191f2882966da4a25302b8fc2
 SHA512: edef224d614e0c1f41d6abbe6431da6235f11090d7493f12f20038707ab58107da574953e6e378174c8030083c2a46e35ed4fdfd4377dab5237e291d8d46a9bc
+Homepage: https://github.com/redere1234/lunous-os
+Description: Lunous OS - actualizador del sistema
+ «Actualizar Lunous»: busca e instala actualizaciones de Debian y de Lunous
+ desde el repositorio firmado de Lunous, o sin conexión desde un archivo
+ .lunous firmado (doble clic en el gestor de archivos). Incluye la orden
+ lunous-update, una ventana sencilla (yad), una regla polkit para el grupo
+ sudo y un aviso diario en el escritorio si hay actualizaciones.
+
+Package: lunous-update
+Architecture: all
+Version: 1.0.3
+Priority: optional
+Section: admin
+Maintainer: Lunous OS <ckrisalex3@gmail.com>
+Installed-Size: 120
+Depends: apt, gpgv, tar, coreutils, pkexec, polkitd, yad, libnotify-bin, shared-mime-info, desktop-file-utils
+Filename: pool/main/l/lunous-update/lunous-update_1.0.3_all.deb
+Size: 7716
+MD5sum: 89d9e679c67f31810e556dbb6ede89f3
+SHA1: c293aaef32d066666c8190223685f2e712cedc17
+SHA256: 1340f5bd40b2b56a9c9458d47894a00c893630c04d405c20c7dd97df213600af
+SHA512: 929ce5d3964c76a069c653ac33ee7f4a23a6c666304b6f7a19c902d54fefde095cc857d6065a6131dba79796984ba7cb9a6c880f74b0286c06a0023e5ff1fed6
 Homepage: https://github.com/redere1234/lunous-os
 Description: Lunous OS - actualizador del sistema
  «Actualizar Lunous»: busca e instala actualizaciones de Debian y de Lunous
