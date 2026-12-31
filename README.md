@@ -6,7 +6,7 @@ instalador Calamares y tema nocturno azul/plata/violeta. Usa unos 335 MB de RAM 
 
 - **Descargar la ISO:** [Releases](https://github.com/redere1234/lunous-os/releases) (cada lunes se publica una ISO nueva con las últimas actualizaciones de seguridad de Debian).
 - **Repositorio apt firmado:** <https://redere1234.github.io/lunous-os/>
-- Huella de la llave de firma: `575B 86D1 6DA1 56F7 C8A1  4B61 203A 8316 D4FA 5E3C`
+- Huella de la llave de firma: `A9F8 9874 E4BA 48F9 F1B9 C2C8 6F0A 8339 E17F C26D`
 
 ## Actualizar Lunous OS
 
