@@ -109,6 +109,29 @@ Description: Lunous OS - sistema base
  configuración inicial de usuario (/etc/skel) y el repositorio apt de
  Lunous con su llave de firma.
 
+Package: lunous-base
+Architecture: all
+Version: 1.0.7
+Priority: optional
+Section: misc
+Maintainer: Lunous OS <ckrisalex3@gmail.com>
+Installed-Size: 444
+Depends: base-files, lunous-themes (>= 1.0.2), lunous-tuning (>= 1.0.2), lunous-update (>= 1.0.4), lunous-hora (>= 1.0.0), lunous-utilidades (>= 1.0.0), systemd-timesyncd, open-vm-tools, openbox, tint2, rofi, dunst, libnotify-bin, xwallpaper, x11-xserver-utils, lxpolkit
+Recommends: xcape, picom, fastfetch
+Filename: pool/main/l/lunous-base/lunous-base_1.0.7_all.deb
+Size: 101100
+MD5sum: 43d39afd7f7a9c36ed6d0b9f83552e24
+SHA1: f14d941c03f6891e311bf25ec5437693706aeabf
+SHA256: e3bfd24257344ee3c9c73672fef833179e8b13e3f0d14bfb5445b542eed93660
+SHA512: 1b3d3701514b209a0c2cac1f39fec9f39458f2082a4bd100db0575ae31adcec2c4b80403bba3cbe9a3add5ab3a18f4c67d5abaca4c35c59bc284c0234cc3a91e
+Homepage: https://github.com/redere1234/lunous-os
+Description: Lunous OS - sistema base
+ Sesión y panel de Lunous OS (Openbox + tint2), scripts lunous-*,
+ identidad del sistema (os-release, issue, motd), sincronización de hora,
+ configuración de GRUB,
+ configuración inicial de usuario (/etc/skel) y el repositorio apt de
+ Lunous con su llave de firma.
+
 Package: lunous-fondos-extra
 Architecture: all
 Version: 1.0.2
@@ -127,6 +150,29 @@ Homepage: https://github.com/redere1234/lunous-os
 Description: Lunous OS - fondos de pantalla adicionales
  Fondos «Nebulosa» y «Amanecer» y la herramienta «Cambiar fondo»
  (lunous-fondo), que guarda la elección en ~/.config/lunous/tema.conf.
+
+Package: lunous-hora
+Architecture: all
+Version: 1.0.0
+Priority: optional
+Section: admin
+Maintainer: Lunous OS <ckrisalex3@gmail.com>
+Installed-Size: 104
+Depends: systemd, systemd-timesyncd, tzdata, curl, util-linux, util-linux-extra, pkexec, polkitd, yad, libnotify-bin
+Filename: pool/main/l/lunous-hora/lunous-hora_1.0.0_all.deb
+Size: 5952
+MD5sum: aa32a636605135a36cb4d2e9e8c7bd74
+SHA1: 251ad36e7a1845937957b6a60a8f35858c278a7a
+SHA256: c59d1638406d17d1025bdfeb1174d91d1a0bc4f6c6c9fca50e9d833c5c839ea4
+SHA512: 36ab635a3df03772e3e30b2dd77c801a04d8b721820b77faef112386a03482d9bb2a10af16e6fa891f5d9c344b04ab716554360f4d615a9640fb5883b083fe68
+Homepage: https://github.com/redere1234/lunous-os
+Description: Lunous OS - fecha y hora
+ Mantiene la hora del sistema correcta aunque la red bloquee NTP:
+ sincroniza con systemd-timesyncd y, si no responde, con la cabecera
+ Date de servidores HTTP; corrige la hora al arrancar, al conectar
+ la red y antes de buscar actualizaciones. Incluye la ventana
+ «Fecha y hora» (zona horaria, hora automática o manual y reloj de
+ hardware en hora local para equipos con Windows).
 
 Package: lunous-themes
 Architecture: all
@@ -259,4 +305,50 @@ Description: Lunous OS - actualizador del sistema
  .lunous firmado (doble clic en el gestor de archivos). Incluye la orden
  lunous-update, una ventana sencilla (yad), una regla polkit para el grupo
  sudo y un aviso diario en el escritorio si hay actualizaciones.
+
+Package: lunous-update
+Architecture: all
+Version: 1.0.4
+Priority: optional
+Section: admin
+Maintainer: Lunous OS <ckrisalex3@gmail.com>
+Installed-Size: 120
+Depends: apt, gpgv, tar, coreutils, pkexec, polkitd, yad, libnotify-bin, shared-mime-info, desktop-file-utils
+Recommends: lunous-hora
+Filename: pool/main/l/lunous-update/lunous-update_1.0.4_all.deb
+Size: 7956
+MD5sum: fb9a46cef3f136f68b0d7605eda0438b
+SHA1: 6d871729b67167ae58c71450264b20d0cc0c6e60
+SHA256: 25ac7d16f36f3808fc86d2e097158f9ec420622cb2559e9b8054c3571f8ac44f
+SHA512: 0f7e81a6a10ea417f6f101bacac6b1e101192c1d5b1ccf333012fa9a83bc61f557fb66b5fe08396d521adbeb6eff6d4db75f0700a8b8da863afd11794a2890fa
+Homepage: https://github.com/redere1234/lunous-os
+Description: Lunous OS - actualizador del sistema
+ «Actualizar Lunous»: busca e instala actualizaciones de Debian y de Lunous
+ desde el repositorio firmado de Lunous, o sin conexión desde un archivo
+ .lunous firmado (doble clic en el gestor de archivos). Incluye la orden
+ lunous-update, una ventana sencilla (yad), una regla polkit para el grupo
+ sudo y un aviso diario en el escritorio si hay actualizaciones.
+
+Package: lunous-utilidades
+Architecture: all
+Version: 1.0.0
+Priority: optional
+Section: metapackages
+Maintainer: Lunous OS <ckrisalex3@gmail.com>
+Installed-Size: 4
+Depends: curl, wget, nano, less, bash-completion, htop, lxtask, lxappearance, arandr, mousepad, xarchiver, unzip, zip, 7zip, ntfs-3g, exfatprogs, mtools, gvfs-backends, galculator, viewnior, blueman, gnome-disk-utility
+Filename: pool/main/l/lunous-utilidades/lunous-utilidades_1.0.0_all.deb
+Size: 1124
+MD5sum: a218eb90968c11c58fcabf1e6f97599d
+SHA1: 72f6bdc67aa802737a08c81a01f7eecc8933eefa
+SHA256: 978d08454db7bb9767d1015f3e127e7776531f604c44cb8e4c2caddcd0181183
+SHA512: 8549e4c58a5569ab084ea0ea068372a54a200b6a9dc9efbbe11ff55a3ac40103e9bf3375975a078e03d63e5b507ba0fade42839bbe50871695f3f82011986b91
+Homepage: https://github.com/redere1234/lunous-os
+Description: Lunous OS - utilidades básicas
+ Las herramientas que trae cualquier escritorio básico y que Lunous OS no
+ tenía: editor de texto, visor de imágenes, calculadora, archivos
+ comprimidos (zip, 7z), administrador de tareas, pantallas (arandr),
+ apariencia, Bluetooth, discos, memorias USB NTFS/exFAT/FAT, teléfonos
+ y carpetas de red (gvfs), y en la terminal curl, wget, nano, less, htop y
+ autocompletado.
 
