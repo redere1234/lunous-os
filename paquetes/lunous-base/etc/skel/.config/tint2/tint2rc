@@ -1,7 +1,7 @@
 # Lunous OS 1.3 - top bar: floating chips over the wallpaper
 #   [ Lunous ]            [ 18:39 ]            [ wifi · bt · vol · bat · notif · power ]
 panel_items = PFCFSEBPP
-panel_size = 100% 40
+panel_size = 100% 44
 panel_margin = 10 8
 panel_padding = 0 0 8
 panel_background_id = 1
@@ -43,7 +43,7 @@ border_color = #ffffff 12
 button = new
 button_icon = lunous-logo
 button_text = Lunous
-button_font = Inter Semi-Bold 10
+button_font = Inter Semi-Bold 11
 button_font_color = #d6dbea 100
 button_padding = 12 6 8
 button_background_id = 2
@@ -55,7 +55,7 @@ button_rclick_command = lunous-control
 
 # [ 18:39 ] clock chip (click: Fecha y hora)
 time1_format = %H:%M
-time1_font = Inter Semi-Bold 10
+time1_font = Inter Semi-Bold 11
 clock_font_color = #d6dbea 100
 clock_padding = 16 6
 clock_background_id = 2
@@ -84,7 +84,7 @@ execp_lclick_command = pavucontrol
 execp_rclick_command = lunous-volume mute
 execp_uwheel_command = lunous-volume up
 execp_dwheel_command = lunous-volume down
-execp_font = Inter 9
+execp_font = Inter 10
 execp_font_color = #c0c9df 100
 execp_padding = 10 4 6
 execp_background_id = 2
@@ -94,7 +94,7 @@ execp_centered = 1
 battery_tooltip = 1
 battery_low_status = 15
 battery_low_cmd = notify-send -u critical "Batería baja" "Conecta el cargador"
-bat1_font = Inter 9
+bat1_font = Inter 10
 bat2_font = Inter 1
 battery_font_color = #c0c9df 100
 bat1_format = %p
@@ -127,4 +127,4 @@ tooltip_hide_timeout = 0.1
 tooltip_padding = 10 6
 tooltip_background_id = 4
 tooltip_font_color = #d6dbea 100
-tooltip_font = Inter 9
+tooltip_font = Inter 10

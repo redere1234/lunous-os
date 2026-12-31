@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 PKG=lunous-tuning
-if [ "$1" = remove ] || [ "$1" = purge ] || [ "$1" = abort-install ] || [ "$1" = disappear ]; then
+if [ "${1:-}" = remove ] || [ "${1:-}" = purge ] || [ "${1:-}" = abort-install ] || [ "${1:-}" = disappear ]; then
   for f in /etc/default/zramswap ; do
     if dpkg-divert --listpackage "$f" | grep -qx "$PKG"; then
       [ -L "$f" ] && rm -f "$f"

@@ -1,6 +1,6 @@
 #!/bin/sh
 set -e
-if [ "$1" = configure ]; then
+if [ "${1:-}" = configure ]; then
   chmod 755 /etc/NetworkManager/dispatcher.d/90-lunous-hora 2>/dev/null || true
   systemctl enable systemd-timesyncd.service lunous-hora-sync.timer >/dev/null 2>&1 || true
   timedatectl set-ntp true >/dev/null 2>&1 || true

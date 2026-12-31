@@ -1,11 +1,11 @@
 #!/bin/sh
 set -e
-if [ "$1" = configure ]; then
+if [ "${1:-}" = configure ]; then
   # our conffiles are FILE.lunous; FILE (diverted from Debian's package) points at them
   for f in /etc/default/zramswap; do
     if [ -e "$f.lunous" ] && [ "$(readlink "$f" 2>/dev/null)" != "${f##*/}.lunous" ]; then ln -sfn "${f##*/}.lunous" "$f"; fi
   done
-  if [ -z "$2" ]; then
+  if [ -z "${2:-}" ]; then
     # first install only: later the user's own choices win
     for u in apt-daily.timer apt-daily-upgrade.timer man-db.timer e2scrub_all.timer NetworkManager-wait-online.service; do
       systemctl disable "$u" >/dev/null 2>&1 || true

@@ -32,11 +32,11 @@ estado() {
   echo "Reloj hardware:  $([ "$rtc" = yes ] && echo 'hora local (Windows)' || echo UTC)"
 }
 
-Y=(yad --window-icon="$ICON" --title="$TITLE" --center)
+Y=(yad --window-icon="$ICON" --title="$TITLE" --center --borders=18 --margins=18)
 resultado() {  # muestra la salida de una orden root en un cuadro
   local out rc; out=$(como_root "$@" 2>&1); rc=$?
-  if [ $rc = 0 ]; then "${Y[@]}" --image=dialog-information --width=420 --text="$out" --button="Aceptar!gtk-ok:0" 2>/dev/null
-  else "${Y[@]}" --image=dialog-error --width=420 --text="<b>No se pudo aplicar.</b>\n\n$out" --button="Aceptar!gtk-ok:0" 2>/dev/null; fi
+  if [ $rc = 0 ]; then "${Y[@]}" --image=dialog-information --width=460 --height=260 --text="<big><b>Cambio aplicado</b></big>\n\n$out" --button="Aceptar!gtk-ok:0" 2>/dev/null
+  else "${Y[@]}" --image=dialog-error --width=460 --height=280 --text="<big><b>No se pudo aplicar el cambio</b></big>\n\n$out" --button="Aceptar!gtk-ok:0" 2>/dev/null; fi
   return $rc
 }
 
@@ -48,7 +48,7 @@ gui() {
     rtc=$(timedatectl show -p LocalRTC --value 2>/dev/null)
     # lista de zonas con la actual primero (yad CB: el primero es el elegido)
     zonas="$tz"; while read -r z; do [ "$z" = "$tz" ] || zonas="$zonas!$z"; done < <(timedatectl list-timezones 2>/dev/null)
-    res=$("${Y[@]}" --form --width=520 --separator='|' \
+    res=$("${Y[@]}" --form --width=560 --height=520 --separator='|' \
       --text="<big><b>$(date '+%H:%M')</b></big>  $(date '+%A %d de %B de %Y')\n$(estado | sed -n 's/^Hora automática: */Hora automática: /p')" \
       --field="Zona horaria:CB" "$zonas" \
       --field="Hora automática (internet):CHK" "$([ "$ntp" = yes ] && echo TRUE || echo FALSE)" \

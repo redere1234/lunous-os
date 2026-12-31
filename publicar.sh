@@ -39,7 +39,14 @@ rm -rf .sitio
 
 if [ -n "$LUNOUS_VER" ]; then
   echo "== 3/3 Creando lunous-extras-$LUNOUS_VER.lunous"
-  debs=(); for p in "${LUNOUS_PKGS[@]}"; do debs+=(dist/${p}_*.deb); done
+  debs=()
+  shopt -s nullglob
+  for p in "${LUNOUS_PKGS[@]}"; do
+    matches=(dist/${p}_*.deb)
+    [ ${#matches[@]} -gt 0 ] || { echo "No se encontró el paquete construido: $p" >&2; exit 2; }
+    debs+=("${matches[@]}")
+  done
+  shopt -u nullglob
   ./herramientas/crear-lunous.sh -n lunous-extras -v "$LUNOUS_VER" -d "$LUNOUS_DESC" -o "lunous-extras-$LUNOUS_VER.lunous" "${debs[@]}"
   echo "Comparte lunous-extras-$LUNOUS_VER.lunous: en Lunous se instala con doble clic o «lunous-update archivo.lunous»."
 else

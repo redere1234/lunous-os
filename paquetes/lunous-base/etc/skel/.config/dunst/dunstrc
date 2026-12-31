@@ -1,7 +1,7 @@
 [global]
     monitor = 0
     follow = mouse
-    width = (300, 380)
+    width = (320, 400)
     height = 120
     origin = top-right
     offset = 18x62
@@ -13,8 +13,8 @@
     frame_width = 1
     frame_color = "#293651"
     separator_color = frame
-    corner_radius = 14
-    font = Inter 10
+    corner_radius = 16
+    font = Inter 11
     markup = full
     format = "<b>%s</b>\n%b"
     icon_position = left

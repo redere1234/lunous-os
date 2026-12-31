@@ -47,3 +47,8 @@ link, *:link { color: #b8a7ff; }
 #login_window #login_button { border-radius: 20px; padding: 6px 18px; background-image: linear-gradient(to right, #765ce0, #b8a7ff); border: none; }
 #content_frame { padding-bottom: 14px; }
 #buttonbox_frame { background: transparent; border: none; }
+window, dialog { background: #0d1124; color: #d6dbea; }
+listview, textview, textview text { background: #10172b; color: #d6dbea; }
+row { padding: 5px 8px; border-radius: 8px; }
+row:selected { background: rgba(150,124,246,0.28); color: #ffffff; }
+entry, combobox button { background: #10172b; }

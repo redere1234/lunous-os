@@ -3,14 +3,14 @@
   glass: #121a31f0; card: #1b2540; text: #d6dbea; dim: #98a4c3; accent: #967cf6; edge: #ffffff1c;
   background-color: transparent; text-color: @text; font: "Inter 10.5";
 }
-window { background-color: @glass; border: 1px; border-color: @edge; border-radius: 18px; width: 740px; location: center; y-offset: 40px; }
-mainbox { padding: 18px 18px 0 18px; spacing: 16px; children: [inputbar, listview, message]; }
-inputbar { background-color: #ffffff08; border: 2px; border-color: #967cf6aa; border-radius: 24px; padding: 11px 18px; spacing: 12px; children: [icon-search, entry]; }
+window { background-color: @glass; border: 1px; border-color: @edge; border-radius: 22px; width: 760px; location: center; y-offset: 18px; }
+mainbox { padding: 20px 20px 0 20px; spacing: 18px; children: [inputbar, listview, message]; }
+inputbar { background-color: #ffffff08; border: 2px; border-color: #967cf6aa; border-radius: 26px; padding: 12px 20px; spacing: 12px; children: [icon-search, entry]; }
 icon-search { expand: false; filename: "system-search"; size: 18px; vertical-align: 0.5; }
 entry { placeholder: "Busca apps o ajustes…"; placeholder-color: @dim; vertical-align: 0.5; cursor-color: @accent; }
-listview { columns: 5; lines: 4; spacing: 6px; cycle: true; dynamic: true; scrollbar: false; fixed-height: true; fixed-columns: true; padding: 0 0 6px 0; }
-element { orientation: vertical; padding: 14px 4px 12px; border-radius: 14px; spacing: 9px; border: 1px; border-color: transparent; }
-element-icon { size: 46px; horizontal-align: 0.5; }
+listview { columns: 6; lines: 4; spacing: 8px; cycle: true; dynamic: true; scrollbar: false; fixed-height: true; fixed-columns: true; padding: 0 0 8px 0; }
+element { orientation: vertical; padding: 16px 4px 14px; border-radius: 16px; spacing: 10px; border: 1px; border-color: transparent; }
+element-icon { size: 52px; horizontal-align: 0.5; }
 element-text { horizontal-align: 0.5; vertical-align: 0.5; text-color: inherit; }
 element normal.normal, element alternate.normal { background-color: transparent; }
 element normal.active, element alternate.active { text-color: @accent; }

@@ -147,6 +147,10 @@ cmd_install() {
   fi
   grep -E 'Good signature|Firma correcta' "$w/gpgv.log" | sed 's/^gpgv: */  /'
   mkdir "$w/x"
+  if tar -tf "$w/contenido.tar" 2>/dev/null |
+     grep -Ev '^(manifiesto|SHA256SUMS|paquetes/[A-Za-z0-9.+_~-]+\.deb)$'; then
+    die "el archivo contiene rutas no permitidas" 4
+  fi
   tar -xf "$w/contenido.tar" -C "$w/x" --no-same-owner --no-same-permissions 2>&1 || die "el contenido está dañado" 4
   [ -f "$w/x/manifiesto" ] && [ -f "$w/x/SHA256SUMS" ] || die "falta el manifiesto del paquete" 4
   ( cd "$w/x" && sha256sum --quiet --strict -c SHA256SUMS ) || die "las sumas SHA-256 no coinciden" 4

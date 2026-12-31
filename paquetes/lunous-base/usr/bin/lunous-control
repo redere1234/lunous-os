@@ -5,7 +5,7 @@ ICON=/usr/share/icons/hicolor/32x32/apps/lunous-logo.png
 TITLE="Centro de control"
 
 error() {
-  yad --window-icon="$ICON" --title="$TITLE" --center --image=dialog-error \
+  yad --window-icon="$ICON" --title="$TITLE" --center --borders=18 --margins=18 --image=dialog-error \
     --text="$1" --button="Aceptar!gtk-ok:0" 2>/dev/null
 }
 
@@ -24,7 +24,7 @@ abrir() {
 abrir_mas() {
   local seleccion
   seleccion=$(yad --list --window-icon="$ICON" --title="Ajustes del sistema" --center \
-    --width=560 --height=440 --no-headers --print-column=1 --separator='' \
+    --width=560 --height=460 --borders=18 --margins=18 --no-headers --print-column=1 --separator='' \
     --text="<big><b>Más ajustes</b></big>\nElige una sección para abrirla." \
     --column="Ajuste" --column="Descripción" \
     "Actualizar Lunous" "Actualizaciones del sistema" \
@@ -99,7 +99,7 @@ if command -v picom >/dev/null 2>&1; then
 fi
 
 while :; do
-  set -- --form --window-icon="$ICON" --title="$TITLE" --center --width=620 \
+  set -- --form --window-icon="$ICON" --title="$TITLE" --center --width=600 --height=520 --borders=20 --margins=20 \
     --text="<big><b>Ajustes rápidos</b></big>\nRed, sonido, apariencia y rendimiento" --separator='|'
   [ "$wifi_disponible" -eq 1 ] && set -- "$@" --field="Wi-Fi:CHK" "$wifi_inicial"
   set -- "$@" --field="Volumen:NUM" "$volumen!0..100!1"

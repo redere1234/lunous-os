@@ -2,7 +2,7 @@
 # lunous-tuning: take over files of other packages with dpkg-divert (copy, no rename: no window without the file)
 set -e
 PKG=lunous-tuning
-if [ "$1" = install ] || [ "$1" = upgrade ]; then
+if [ "${1:-}" = install ] || [ "${1:-}" = upgrade ]; then
   for f in /etc/default/zramswap ; do
     if ! dpkg-divert --listpackage "$f" | grep -qx "$PKG"; then
       if [ -e "$f" ] && [ ! -L "$f" ] && [ ! -e "$f.debian" ]; then cp -a "$f" "$f.debian"; fi

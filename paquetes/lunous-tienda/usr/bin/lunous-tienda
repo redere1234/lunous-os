@@ -5,13 +5,13 @@ set -u
 CAT=/usr/share/lunous-tienda/catalogo
 ROOTH=/usr/libexec/lunous-tienda/lunous-tienda-root
 ICON=system-software-install
-Y=(yad --window-icon="$ICON" --title="Tienda Lunous" --center)
+Y=(yad --window-icon="$ICON" --title="Tienda Lunous" --center --borders=16 --margins=16)
 instalado() { dpkg-query -W -f='${Status}' "$1" 2>/dev/null | grep -q "install ok installed"; }
 como_root() { if [ "$(id -u)" = 0 ]; then "$ROOTH" "$@"; else pkexec "$ROOTH" "$@"; fi; }
 ejecutar() {  # ejecutar instalar|quitar NOMBRE  (progreso con registro)
   local rcf; rcf=$(mktemp)
   { como_root "$1" "$2" 2>&1; echo $? > "$rcf"; } | stdbuf -oL sed -u 's/^/#/' |
-    "${Y[@]}" --progress --pulsate --auto-close --width=520 --text="<b>${1^} $2…</b>" \
+    "${Y[@]}" --progress --pulsate --auto-close --width=560 --text="<big><b>${1^} $2…</b></big>" \
       --enable-log="Detalles" --log-height=200 --button="Cerrar!window-close:0" 2>/dev/null
   local rc; rc=$(cat "$rcf" 2>/dev/null); rm -f "$rcf"
   if [ "${rc:-1}" = 0 ]; then
@@ -28,7 +28,7 @@ while :; do
     if instalado "$primero"; then est="✔ Instalado"; else est="Disponible"; fi
     filas+=("$cat" "$nom" "$desc" "$est")
   done < "$CAT"
-  sel=$("${Y[@]}" --list --width=820 --height=540 --search-column=2 \
+  sel=$("${Y[@]}" --list --width=780 --height=520 --search-column=2 --tooltip-column=3 \
     --text="<big><b>Tienda Lunous</b></big>\nElige un programa y pulsa Instalar. Se descarga solo lo que pidas." \
     --column="Categoría" --column="Programa" --column="Descripción" --column="Estado" "${filas[@]}" \
     --print-column=2 --separator='' \

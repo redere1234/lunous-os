@@ -8,7 +8,7 @@ mkdir -p "$HOME/.config/lunous"; touch "$MARCA"
 . /usr/lib/os-release 2>/dev/null
 abrir() { command -v "$1" >/dev/null 2>&1 && setsid -f "$@" >/dev/null 2>&1; }
 while :; do
-  yad --window-icon="$ICON" --title="Bienvenido a Lunous OS" --center --width=560 --image="$ICON" \
+  yad --window-icon="$ICON" --title="Bienvenido a Lunous OS" --center --width=580 --height=430 --borders=20 --margins=20 --image="$ICON" \
     --text="<big><b>Bienvenido a ${PRETTY_NAME:-Lunous OS}</b></big>
 
 Ligero, nocturno y tuyo. Empieza por aquí:
@@ -21,10 +21,10 @@ Ligero, nocturno y tuyo. Empieza por aquí:
     --button="Fecha y hora!preferences-system-time:5" \
     --button="Listo!gtk-ok:0" 2>/dev/null
   case $? in
-    2) abrir lunous-tienda ;;
-    3) abrir lunous-update --gui ;;
-    4) abrir lunous-fondo || abrir lxappearance ;;
-    5) abrir lunous-hora --gui ;;
+    2) abrir lunous-tienda; exit 0 ;;
+    3) abrir lunous-update --gui; exit 0 ;;
+    4) abrir lunous-fondo || abrir lxappearance; exit 0 ;;
+    5) abrir lunous-hora --gui; exit 0 ;;
     *) exit 0 ;;
   esac
 done

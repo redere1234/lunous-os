@@ -7,7 +7,7 @@ FONDO=/usr/share/backgrounds/lunous/lunous-eclipse.png
 [ -r "$FONDO" ] || FONDO=/usr/share/backgrounds/lunous/lunous-eclipse.png
 # Lunous 1.1 look: existing users get the new panel, launcher, notifications and compositor
 # settings once (their old files are kept in ~/.config/lunous/respaldo-aspecto-N)
-ASPECTO=6
+ASPECTO=8
 actual=$(cat "$HOME/.config/lunous/aspecto" 2>/dev/null); case "$actual" in ''|*[!0-9]*) actual=0 ;; esac
 if [ "$actual" -lt "$ASPECTO" ]; then
   R="$HOME/.config/lunous/respaldo-aspecto-$actual"; mkdir -p "$R"

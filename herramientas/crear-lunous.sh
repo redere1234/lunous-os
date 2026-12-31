@@ -12,8 +12,14 @@ while getopts n:v:d:o: o; do case $o in n) NOMBRE=$OPTARG;; v) VER=$OPTARG;; d) 
 shift $((OPTIND-1))
 [ -n "$NOMBRE" ] && [ -n "$VER" ] && [ -n "$OUTF" ] && [ $# -gt 0 ] || { sed -n 2,7p "$0"; exit 2; }
 . "$HERE/herramientas/firma.sh"; lunous_firma_preparar
-w=$(mktemp -d); mkdir "$w/paquetes"
-for d in "$@"; do cp "$d" "$w/paquetes/"; done
+w=$(mktemp -d)
+trap 'rm -rf -- "$w"; gpgconf --kill all 2>/dev/null || true' EXIT HUP INT TERM
+mkdir "$w/paquetes"
+for d in "$@"; do
+  [ -f "$d" ] || { echo "ERROR: no existe el paquete $d" >&2; exit 2; }
+  [ "$(dpkg-deb -f "$d" Package 2>/dev/null)" ] || { echo "ERROR: no es un archivo Debian válido: $d" >&2; exit 2; }
+  cp -- "$d" "$w/paquetes/"
+done
 {
   echo "Formato: 1"; echo "Nombre: $NOMBRE"; echo "Version: $VER"; echo "Descripcion: ${DESC:-$NOMBRE}"
   echo "Fecha: ${LUNOUS_FECHA:-$(date -u +%Y-%m-%dT%H:%MZ)}"; echo "Paquetes:"

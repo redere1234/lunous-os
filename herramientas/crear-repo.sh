@@ -7,13 +7,17 @@
 # Indexes are also served by hash (Acquire-By-Hash), so a half-refreshed CDN never mixes files.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")/.." && pwd)
+[ "${1:-}" ] || { echo "Uso: crear-repo.sh DIR_SITIO paquete.deb..." >&2; exit 2; }
 SITE=$(realpath -m "$1"); shift
+[ "$#" -gt 0 ] || { echo "Indica al menos un paquete .deb" >&2; exit 2; }
 . "$HERE/herramientas/firma.sh"; lunous_firma_preparar
 SUITE=trixie; COMP=main
 mkdir -p "$SITE/pool/$COMP" "$SITE/dists/$SUITE/$COMP/binary-amd64"
 NUEVOS=0
 for deb in "$@"; do
+  [ -f "$deb" ] || { echo "ERROR: no existe el paquete $deb" >&2; exit 2; }
   n=$(dpkg-deb -f "$deb" Package); v=$(dpkg-deb -f "$deb" Version); a=$(dpkg-deb -f "$deb" Architecture)
+  [ -n "$n" ] && [ -n "$v" ] && [ -n "$a" ] || { echo "ERROR: metadatos incompletos en $deb" >&2; exit 2; }
   dst="$SITE/pool/$COMP/${n:0:1}/$n/${n}_${v}_${a}.deb"
   if [ -e "$dst" ]; then
     cmp -s "$deb" "$dst" || echo "AVISO: $n $v ya está publicado; se conserva el archivo publicado (sube la versión para cambiarlo)."
@@ -34,6 +38,7 @@ for f in Packages Packages.gz Packages.xz; do
     h=$(${alg##*:} "dists/$SUITE/$COMP/binary-amd64/$f" | cut -d' ' -f1); cp -f "dists/$SUITE/$COMP/binary-amd64/$f" "$d/$h"
   done
 done
+release_file=$(mktemp /tmp/lunous-Release.XXXXXX)
 apt-ftparchive \
   -o APT::FTPArchive::Release::Origin="Lunous OS" -o APT::FTPArchive::Release::Label="Lunous OS" \
   -o APT::FTPArchive::Release::Suite=$SUITE -o APT::FTPArchive::Release::Codename=$SUITE \
@@ -41,8 +46,9 @@ apt-ftparchive \
   -o APT::FTPArchive::Release::Description="Paquetes de Lunous OS" \
   ${LUNOUS_RELEASE:+-o APT::FTPArchive::Release::Version="$LUNOUS_RELEASE"} \
   -o APT::FTPArchive::Release::Acquire-By-Hash=yes \
-  release "dists/$SUITE" > /tmp/lunous-Release.$$
-mv /tmp/lunous-Release.$$ "dists/$SUITE/Release"
+  release "dists/$SUITE" > "$release_file"
+[ -s "$release_file" ] || { rm -f "$release_file"; echo "ERROR: no se pudo generar Release" >&2; exit 1; }
+mv "$release_file" "dists/$SUITE/Release"
 rm -f "dists/$SUITE/InRelease" "dists/$SUITE/Release.gpg"
 lunous_gpg --clearsign -o "dists/$SUITE/InRelease" "dists/$SUITE/Release"
 lunous_gpg --armor --detach-sign -o "dists/$SUITE/Release.gpg" "dists/$SUITE/Release"

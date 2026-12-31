@@ -88,6 +88,13 @@ switch:checked { background-image: linear-gradient(to right, #765ce0, #b8a7ff); 
 checkbutton check, radiobutton radio, check, radio { border: 1px solid #33415d; background-color: #0d1124; }
 /* yad windows (Tienda, Actualizar, Centro de control, Bienvenida) */
 .dialog-action-area button, .dialog-action-box button { min-width: 78px; padding: 6px 12px; }
+window, dialog { background: #0d1124; color: #d6dbea; }
+window decoration { box-shadow: 0 12px 40px rgba(0,0,0,0.38); border-radius: 16px; }
+dialog .dialog-vbox, dialog .dialog-action-area { background: transparent; }
+list, textview, textview text { background: #10172b; color: #d6dbea; }
+row { padding: 5px 8px; border-radius: 8px; }
+row:selected { background: rgba(150,124,246,0.28); color: #ffffff; }
+entry, combobox button { background: #10172b; }
 /* LightDM greeter in the Eclipse style */
 #login_window, #restart_dialog, #shutdown_dialog { border-radius: 20px; border-color: rgba(255,255,255,0.1); padding: 14px; }
 #login_window entry { border-radius: 20px; padding: 6px 14px; border: 2px solid rgba(150,124,246,0.55); }

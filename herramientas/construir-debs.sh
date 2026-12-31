@@ -7,10 +7,18 @@ HERE=$(cd "$(dirname "$0")/.." && pwd)
 OUT=$(realpath -m "${1:-$HERE/dist}"); shift || true
 mkdir -p "$OUT"
 EPOCH=${SOURCE_DATE_EPOCH:-$(git -C "$HERE" log -1 --format=%ct 2>/dev/null || date +%s)}
-PKGS=("$@"); [ ${#PKGS[@]} -gt 0 ] || PKGS=($(cd "$HERE/paquetes" && ls -d */ | tr -d /))
+TEMP_DIRS=()
+cleanup() { ((${#TEMP_DIRS[@]})) && rm -rf -- "${TEMP_DIRS[@]}"; }
+trap cleanup EXIT HUP INT TERM
+PKGS=("$@")
+if [ ${#PKGS[@]} -eq 0 ]; then
+  mapfile -t PKGS < <(find "$HERE/paquetes" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort)
+fi
 for p in "${PKGS[@]}"; do
   src="$HERE/paquetes/$p"; [ -f "$src/DEBIAN/control" ] || { echo "no es un paquete: $p" >&2; exit 1; }
-  t=$(mktemp -d); cp -a "$src/." "$t/"
+  t=$(mktemp -d)
+  TEMP_DIRS+=("$t")
+  cp -a "$src/." "$t/"
   # permissions: dirs 755, files 644, scripts/binaries 755
   find "$t" -type d -exec chmod 755 {} +; find "$t" -type f -exec chmod 644 {} +
   for d in usr/bin usr/sbin usr/libexec; do [ -d "$t/$d" ] && find "$t/$d" -type f -exec chmod 755 {} +; done
@@ -23,6 +31,8 @@ for p in "${PKGS[@]}"; do
   sed -i '/^Installed-Size:/d' "$t/DEBIAN/control"; sed -i "/^Architecture:/a Installed-Size: $size" "$t/DEBIAN/control"
   find "$t" -exec touch -h -d "@$EPOCH" {} +
   name=$(sed -n 's/^Package: //p' "$t/DEBIAN/control"); ver=$(sed -n 's/^Version: //p' "$t/DEBIAN/control"); arch=$(sed -n 's/^Architecture: //p' "$t/DEBIAN/control")
+  [ -n "$name" ] && [ -n "$ver" ] && [ -n "$arch" ] || { echo "control incompleto: $src/DEBIAN/control" >&2; exit 1; }
   SOURCE_DATE_EPOCH=$EPOCH dpkg-deb --root-owner-group -Zxz --build "$t" "$OUT/${name}_${ver}_${arch}.deb" >/dev/null
-  rm -rf "$t"; echo "$OUT/${name}_${ver}_${arch}.deb"
+  rm -rf -- "$t"
+  echo "$OUT/${name}_${ver}_${arch}.deb"
 done
