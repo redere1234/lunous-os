@@ -1,6 +1,7 @@
 # --- base / live ---
 linux-image-amd64 initramfs-tools live-boot live-config live-config-systemd systemd-sysv dbus dbus-user-session
 sudo user-setup locales tzdata keyboard-configuration console-setup ca-certificates zram-tools
+systemd-timesyncd open-vm-tools
 polkitd pkexec udisks2 gvfs upower
 # --- firmware for ~2010 laptops ---
 firmware-linux-free firmware-iwlwifi firmware-realtek firmware-atheros firmware-misc-nonfree firmware-brcm80211 intel-microcode

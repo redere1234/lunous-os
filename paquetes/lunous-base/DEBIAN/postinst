@@ -13,5 +13,8 @@ if [ "$1" = configure ]; then
   if [ -e /boot/grub/grub.cfg ] && [ ! -d /run/live/medium ] && command -v update-grub >/dev/null; then
     update-grub >/dev/null 2>&1 || true
   fi
+  if [ -d /run/systemd/system ]; then
+    systemctl enable --now systemd-timesyncd.service >/dev/null
+  fi
 fi
 exit 0

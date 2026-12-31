@@ -40,14 +40,20 @@ resumen() {
 cmd_refresh() {
   echo "Buscando actualizaciones…"
   apt-get "${APTOPTS[@]}" update 2>&1; local rc=${PIPESTATUS[0]}
+  if [ "$rc" != 0 ]; then
+    echo "ERROR: no se pudo actualizar la lista de paquetes; no se guardó una lista nueva."
+    return "$rc"
+  fi
   guardar; resumen
-  [ "$rc" = 0 ] || echo "AVISO: no se pudo consultar algún repositorio (¿sin conexión?). La lista puede estar incompleta."
   return 0
 }
 
 cmd_upgrade() {
   echo "Actualizando la lista de paquetes…"
-  apt-get "${APTOPTS[@]}" update 2>&1 || echo "AVISO: no se pudo consultar algún repositorio (¿sin conexión?)."
+  if ! apt-get "${APTOPTS[@]}" update 2>&1; then
+    echo "ERROR: no se pudo actualizar la lista de paquetes; no se instalaron actualizaciones."
+    return 1
+  fi
   echo "Instalando actualizaciones…"
   apt-get "${APTOPTS[@]}" -y full-upgrade 2>&1; local rc=${PIPESTATUS[0]}
   guardar

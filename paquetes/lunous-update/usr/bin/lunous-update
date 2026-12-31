@@ -2,7 +2,7 @@
 # lunous-update: actualizaciones de Lunous OS (en línea desde el repositorio de Lunous y Debian,
 # o sin conexión desde un archivo .lunous firmado). Interfaz de terminal y gráfica (yad).
 set -u
-VERSION=1.0.2
+VERSION=1.0.3
 ROOTH=/usr/libexec/lunous-update/lunous-update-root
 KEYRING=/usr/share/keyrings/lunous-archive-keyring.gpg
 STATE=/var/lib/lunous-update
@@ -101,7 +101,15 @@ gui_lista() {
     --button="Actualizar todo!$ICON:3" --button="Cerrar!window-close:1" >/dev/null 2>&1
   [ $? = 3 ] && gui_actualizar
 }
-gui_buscar() { gui_run "Buscando actualizaciones…" refresh; gui_lista; }
+gui_buscar() {
+  if ! gui_run "Buscando actualizaciones…" refresh; then
+    "${Y[@]}" --image=dialog-error --width=420 \
+      --text="<b>No se pudo buscar actualizaciones.</b>\n\nRevisa la conexión y la fecha/hora del sistema." \
+      --button="Aceptar!gtk-ok:0" 2>/dev/null
+    return
+  fi
+  gui_lista
+}
 gui_actualizar() {
   if gui_run "Instalando actualizaciones de Debian y Lunous…" upgrade; then
     "${Y[@]}" --image=lunous-logo --width=380 --text="<b>Actualización completada.</b>\n\nLunous OS está al día." --button="Aceptar!gtk-ok:0" 2>/dev/null
