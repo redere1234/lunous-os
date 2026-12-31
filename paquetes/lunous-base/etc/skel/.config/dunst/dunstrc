@@ -1,20 +1,20 @@
 [global]
     monitor = 0
     follow = mouse
-    width = (280, 360)
+    width = (300, 380)
     height = 120
     origin = bottom-right
-    offset = 14x48
+    offset = 18x66
     progress_bar = true
     progress_bar_frame_width = 0
     highlight = "#967cf6"
-    padding = 12
-    horizontal_padding = 14
+    padding = 14
+    horizontal_padding = 16
     frame_width = 1
     frame_color = "#3a4175"
     separator_color = frame
-    corner_radius = 10
-    font = DejaVu Sans 10
+    corner_radius = 14
+    font = Inter 10
     markup = full
     format = "<b>%s</b>\n%b"
     icon_position = left

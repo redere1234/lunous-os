@@ -1,0 +1,9 @@
+#!/bin/sh
+# Lunous OS: lock the screen (light-locker shows the LightDM login screen).
+if command -v light-locker-command >/dev/null 2>&1; then
+  pgrep -u "$(id -u)" -x light-locker >/dev/null 2>&1 || { light-locker --no-late-locking >/dev/null 2>&1 & sleep 1; }
+  light-locker-command -l >/dev/null 2>&1 && exit 0
+fi
+# fallback: the display manager's own lock
+dm-tool lock >/dev/null 2>&1 || { [ "${1:-}" = --antes-de-suspender ] || notify-send -i dialog-error "No se pudo bloquear la pantalla" "Instala light-locker."; }
+exit 0

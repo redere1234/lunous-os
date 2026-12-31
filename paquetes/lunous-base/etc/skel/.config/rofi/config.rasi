@@ -2,10 +2,11 @@ configuration {
   modi: "drun,run,window";
   show-icons: true;
   icon-theme: "Papirus-Dark";
-  font: "DejaVu Sans 11";
+  font: "Inter 11";
   display-drun: "Aplicaciones";
   display-run: "Ejecutar";
   display-window: "Ventanas";
   drun-display-format: "{name}";
+  window-format: "{w}  ·  {t}";
 }
 @theme "lunous"

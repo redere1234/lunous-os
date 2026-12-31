@@ -15,12 +15,12 @@ headerbar:backdrop { background: #10152b; }
 .sidebar, placessidebar, placessidebar list { background-color: #131830; }
 *:selected, .view:selected, treeview:selected, row:selected, iconview:selected, selection,
 entry selection, textview text selection { background-color: #967cf6; color: #0d1124; }
-button { background-image: none; background-color: #1f2544; border: 1px solid #2c3360; color: #d6dbea; box-shadow: none; text-shadow: none; border-radius: 6px; }
+button { min-height: 22px; padding: 4px 12px; background-image: none; background-color: #1f2544; border: 1px solid #2c3360; color: #d6dbea; box-shadow: none; text-shadow: none; border-radius: 10px; }
 button:hover { background-color: #2a3158; border-color: #967cf6; }
 button:active, button:checked { background-color: #967cf6; color: #0d1124; border-color: #967cf6; }
 button.suggested-action { background-color: #967cf6; color: #0d1124; border-color: #a891ff; }
 button.destructive-action { background-color: #c0506a; color: #fff; }
-entry, spinbutton { background-color: #0d1124; color: #d6dbea; border: 1px solid #2c3360; border-radius: 6px; box-shadow: none; }
+entry, spinbutton { min-height: 26px; padding: 0 10px; background-color: #0d1124; color: #d6dbea; border: 1px solid #2c3360; border-radius: 6px; box-shadow: none; }
 entry:focus, spinbutton:focus { border-color: #967cf6; }
 menubar, menu, .menu, .context-menu, menuitem { background-color: #131830; color: #d6dbea; }
 menu menuitem:hover, .menu menuitem:hover, menubar > menuitem:hover { background-color: #967cf6; color: #0d1124; }
@@ -46,3 +46,19 @@ link, *:link { color: #b8a7ff; }
 #login_window #login_button { background-color: #967cf6; color: #0d1124; font-weight: bold; }
 #content_frame { padding-bottom: 14px; }
 #buttonbox_frame { background: transparent; border: none; }
+/* Lunous 1.1: softer, roomier widgets */
+* { -gtk-outline-radius: 8px; }
+menu, .menu, .context-menu { border-radius: 10px; padding: 6px; border: 1px solid #2c3360; }
+menu menuitem, .menu menuitem { padding: 6px 12px; border-radius: 6px; }
+row { padding: 2px 0; }
+row:hover { background-color: #1a2040; }
+popover, .popover { border-radius: 12px; border: 1px solid #2c3360; }
+tooltip, tooltip.background { border-radius: 8px; }
+scale trough, progressbar trough { background-color: #262c52; border-radius: 6px; min-height: 6px; }
+scale slider { background-color: #d6dbea; border-radius: 50%; min-width: 16px; min-height: 16px; border: none; }
+switch { border-radius: 14px; background-color: #262c52; border: none; }
+switch slider { border-radius: 50%; background-color: #d6dbea; border: none; }
+combobox button, combobox box button { border-radius: 10px; }
+.titlebar button.titlebutton { min-width: 22px; min-height: 22px; padding: 2px; border-radius: 50%; background: transparent; border: none; }
+.titlebar button.titlebutton:hover { background-color: #2a3158; }
+.titlebar button.titlebutton.close:hover { background-color: #c0506a; color: #fff; }

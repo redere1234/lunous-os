@@ -12,4 +12,4 @@ case "$1" in
     echo /usr/share/icons/Papirus-Dark/24x24/panel/audio-volume-$i.svg
     echo "$v%"; exit 0 ;;
 esac
-[ "$1" != status ] && command -v notify-send >/dev/null && notify-send -t 900 -h string:x-dunst-stack-tag:vol -h int:value:$(wpctl get-volume $S | awk '{printf "%d",$2*100}') "Volumen"
+[ "$1" != status ] && command -v notify-send >/dev/null && notify-send -t 900 -h string:x-dunst-stack-tag:vol -h "int:value:$(wpctl get-volume $S | awk '{printf "%d",$2*100}')" "Volumen"
