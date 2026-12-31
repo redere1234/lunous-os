@@ -1,0 +1,151 @@
+Package: lunous-base
+Architecture: all
+Version: 1.0.2
+Priority: optional
+Section: misc
+Maintainer: Lunous OS <ckrisalex3@gmail.com>
+Installed-Size: 256
+Depends: base-files, lunous-themes (>= 1.0.2), lunous-tuning (>= 1.0.2), lunous-update (>= 1.0.2), openbox, tint2, rofi, dunst, libnotify-bin, xwallpaper, x11-xserver-utils, lxpolkit
+Recommends: xcape, picom, fastfetch
+Filename: pool/main/l/lunous-base/lunous-base_1.0.2_all.deb
+Size: 98492
+MD5sum: d11b94293aef1bb403d08068e0269466
+SHA1: 3a5eebee6dbfb41d68e43187a7c3d44039612bf0
+SHA256: d311b405928758de7918505f74c53bb88e87903c505f3d92b7ce95db73f621cb
+SHA512: 6d6a5eff4e7862423896a0f2f139375484b580d9eaecf370fe28b4590c3db8bef46f5587a8e1c9cb7e5da1bd7ee0eeb4b75d9a201d0fa16a85d491d3facbd7f9
+Homepage: https://github.com/redere1234/lunous-os
+Description: Lunous OS - sistema base
+ Sesión y panel de Lunous OS (Openbox + tint2), scripts lunous-*,
+ identidad del sistema (os-release, issue, motd), configuración de GRUB,
+ configuración inicial de usuario (/etc/skel) y el repositorio apt de
+ Lunous con su llave de firma.
+
+Package: lunous-fondos-extra
+Architecture: all
+Version: 1.0.2
+Priority: optional
+Section: misc
+Maintainer: Lunous OS <ckrisalex3@gmail.com>
+Installed-Size: 148
+Depends: lunous-themes, yad, xwallpaper
+Filename: pool/main/l/lunous-fondos-extra/lunous-fondos-extra_1.0.2_all.deb
+Size: 133812
+MD5sum: 607bad5d4842716cc48f3c8f6491e4f9
+SHA1: 681fcac8f8b155c548b6bab902e54392a16f72d2
+SHA256: 627c42c588f78e857c1a2d804475668e83d02b5efa881dd819d9b0c5ae7dd9f5
+SHA512: 442369c9c7e383ef808fecf0241b70fca049724e3d0e5ce0a2c50e64782380208075255b9b89b95588f7f70d249b54aa399b9aae05b85e773b1a92ac073de8fd
+Homepage: https://github.com/redere1234/lunous-os
+Description: Lunous OS - fondos de pantalla adicionales
+ Fondos «Nebulosa» y «Amanecer» y la herramienta «Cambiar fondo»
+ (lunous-fondo), que guarda la elección en ~/.config/lunous/tema.conf.
+
+Package: lunous-themes
+Architecture: all
+Version: 1.0.2
+Priority: optional
+Section: misc
+Maintainer: Lunous OS <ckrisalex3@gmail.com>
+Installed-Size: 160
+Depends: papirus-icon-theme, lightdm-gtk-greeter
+Filename: pool/main/l/lunous-themes/lunous-themes_1.0.2_all.deb
+Size: 63704
+MD5sum: 12ccf7e41a88d6bb5a57ab52cd888420
+SHA1: 645e06beabe3f7dd7df911136b0d6ee29877040a
+SHA256: 9acea180bd894bba08ed87eea6cedbe429479c815d343f0dddd4b0ca6e043ba0
+SHA512: fdf643cd71551dbd3198ad49e6f6fb3c96c124a6ab12a8e347b79a25fa3b761c6ff9bdcc2b64c3c757258d11f30b001da6d8fdc2cc618892b42a5cd9f0a6c825
+Homepage: https://github.com/redere1234/lunous-os
+Description: Lunous OS - temas y fondos
+ Fondos de pantalla, tema GTK/Openbox «Lunous», carpetas violeta de Papirus,
+ aspecto de la pantalla de inicio de sesión (LightDM) y ajustes GTK
+ iniciales del usuario. El fondo predeterminado se elige en
+ /etc/lunous/tema.conf (cada usuario puede usar ~/.config/lunous/tema.conf).
+
+Package: lunous-themes
+Architecture: all
+Version: 1.0.3
+Priority: optional
+Section: misc
+Maintainer: Lunous OS <ckrisalex3@gmail.com>
+Installed-Size: 336
+Depends: papirus-icon-theme, lightdm-gtk-greeter
+Filename: pool/main/l/lunous-themes/lunous-themes_1.0.3_all.deb
+Size: 237428
+MD5sum: 29b504e2f47f587be420cc59a2d903e5
+SHA1: cce75e3b6c7142a2817c190940aec0947434ca8b
+SHA256: 248cf59bef98041917b2437e859fd072dc7896f5b6d9d5d6a4f1f873c822b927
+SHA512: 969a42a0d717dbf951757a3b029fee504efe06edb449edcda775950331b1996f7edbc722e18f1bc988fd6dcd93fbd9167baaff7a2ea2b86e6d1f82cbcde9e5fd
+Homepage: https://github.com/redere1234/lunous-os
+Description: Lunous OS - temas y fondos
+ Fondos de pantalla, tema GTK/Openbox «Lunous», carpetas violeta de Papirus,
+ aspecto de la pantalla de inicio de sesión (LightDM) y ajustes GTK
+ iniciales del usuario. El fondo predeterminado se elige en
+ /etc/lunous/tema.conf (cada usuario puede usar ~/.config/lunous/tema.conf).
+
+Package: lunous-tuning
+Architecture: all
+Version: 1.0.2
+Priority: optional
+Section: misc
+Maintainer: Lunous OS <ckrisalex3@gmail.com>
+Installed-Size: 20
+Depends: zram-tools, earlyoom, systemd, procps
+Filename: pool/main/l/lunous-tuning/lunous-tuning_1.0.2_all.deb
+Size: 2760
+MD5sum: f848a90b48dc48d23b16104b034b7797
+SHA1: 316b41e0a8a4f4e1f6f3922475388eae27e53905
+SHA256: a0222f4bf95442a58141a17f17994a4d967426437208dbd26d730589a5241dd0
+SHA512: f2646ea6a6ab9cef2c688f7efa7a753cd597007a2ce4a7a9a3bdcf5380d0283ca26a42b7e6bb1668c94814e66afdfb1e9b5c7b4d77b081a6df4ed5627f1b7258
+Homepage: https://github.com/redere1234/lunous-os
+Description: Lunous OS - optimizaciones del sistema
+ Ajustes para equipos con poca memoria o discos lentos, todos como archivos
+ de configuración: swap comprimida en RAM (zram, zstd), sysctl (swappiness,
+ vfs_cache_pressure, page-cluster), límite de tamaño del diario de systemd,
+ earlyoom (evita que el equipo se congele sin memoria), fstrim semanal,
+ servicios innecesarios desactivados y exclusión de documentación/idiomas
+ al instalar paquetes.
+
+Package: lunous-tuning
+Architecture: all
+Version: 1.0.3
+Priority: optional
+Section: misc
+Maintainer: Lunous OS <ckrisalex3@gmail.com>
+Installed-Size: 20
+Depends: zram-tools, earlyoom, systemd, procps
+Filename: pool/main/l/lunous-tuning/lunous-tuning_1.0.3_all.deb
+Size: 2892
+MD5sum: 11ad402633b8f5de3daca18cbdf37d81
+SHA1: bb2ed642201d5115d1ee4c1ce64c02e80c7ca553
+SHA256: 7de41c3a2aeb686c43f4a5d10adc1191f7479a55b2e2ce28d823e424f0b4881d
+SHA512: a72b1cbd43d12edca99f4de9f8095b0da99cedd20c38be1735bac848fcc1e9f5e4853446f600e843a96e009fddfb6f4010752434d3c3771b46065d83c3b1484e
+Homepage: https://github.com/redere1234/lunous-os
+Description: Lunous OS - optimizaciones del sistema
+ Ajustes para equipos con poca memoria o discos lentos, todos como archivos
+ de configuración: swap comprimida en RAM (zram, zstd), sysctl (swappiness,
+ vfs_cache_pressure, page-cluster), límite de tamaño del diario de systemd,
+ earlyoom (evita que el equipo se congele sin memoria), fstrim semanal,
+ servicios innecesarios desactivados y exclusión de documentación/idiomas
+ al instalar paquetes.
+
+Package: lunous-update
+Architecture: all
+Version: 1.0.2
+Priority: optional
+Section: admin
+Maintainer: Lunous OS <ckrisalex3@gmail.com>
+Installed-Size: 56
+Depends: apt, gpgv, tar, coreutils, pkexec, polkitd, yad, libnotify-bin, shared-mime-info, desktop-file-utils
+Filename: pool/main/l/lunous-update/lunous-update_1.0.2_all.deb
+Size: 7676
+MD5sum: 9d8d2dd1b22ce985c7cc80eb1f10845e
+SHA1: f353bda71f9410be17c619dd609049784a1ce7c2
+SHA256: e5a2c2a3bbc0a2c3df5d9c646ae7e14754c3f47191f2882966da4a25302b8fc2
+SHA512: edef224d614e0c1f41d6abbe6431da6235f11090d7493f12f20038707ab58107da574953e6e378174c8030083c2a46e35ed4fdfd4377dab5237e291d8d46a9bc
+Homepage: https://github.com/redere1234/lunous-os
+Description: Lunous OS - actualizador del sistema
+ «Actualizar Lunous»: busca e instala actualizaciones de Debian y de Lunous
+ desde el repositorio firmado de Lunous, o sin conexión desde un archivo
+ .lunous firmado (doble clic en el gestor de archivos). Incluye la orden
+ lunous-update, una ventana sencilla (yad), una regla polkit para el grupo
+ sudo y un aviso diario en el escritorio si hay actualizaciones.
+

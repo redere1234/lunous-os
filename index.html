@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lunous OS · repositorio apt</title>
+<style>body{background:#0d1124;color:#d6dbea;font-family:DejaVu Sans,system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 18px;line-height:1.55}
+h1{color:#fff}a{color:#b8a7ff}code,pre{background:#161b38;border-radius:6px;padding:2px 6px}pre{padding:12px;overflow:auto}.m{color:#967cf6}</style></head>
+<body><h1><span class="m">☾</span> Lunous OS — repositorio apt</h1>
+<p>Repositorio firmado con los paquetes de Lunous OS (Debian 13 «trixie»). Lunous OS ya viene configurado: usa <b>Actualizar Lunous</b> en el menú o <code>lunous-update</code> en la terminal.</p>
+<h2>Configuración manual</h2>
+<pre>sudo wget -O /usr/share/keyrings/lunous-archive-keyring.gpg https://redere1234.github.io/lunous-os/lunous-archive-keyring.gpg
+sudo tee /etc/apt/sources.list.d/lunous.sources &lt;&lt;'FIN'
+Types: deb
+URIs: https://redere1234.github.io/lunous-os/
+Suites: trixie
+Components: main
+Signed-By: /usr/share/keyrings/lunous-archive-keyring.gpg
+FIN
+sudo apt update</pre>
+<p>Huella de la llave: <code>575B 86D1 6DA1 56F7 C8A1  4B61 203A 8316 D4FA 5E3C</code></p>
+<p><a href="https://github.com/redere1234/lunous-os">Código fuente y descargas de la ISO</a> · <a href="dists/trixie/main/binary-amd64/Packages">Lista de paquetes</a></p>
+</body></html>
