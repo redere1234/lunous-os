@@ -1,0 +1,99 @@
+#!/bin/bash
+# lunous-hora-root: parte privilegiada de «Fecha y hora» (pkexec, sudo o systemd).
+#   sync [--rapido]          sincroniza: NTP (timesyncd) y, si falla, la cabecera Date de HTTP
+#   zona ZONA                cambia la zona horaria (p. ej. America/Santo_Domingo)
+#   auto si|no               hora automática (NTP) encendida o apagada
+#   fijar "AAAA-MM-DD HH:MM[:SS]"   fija la hora a mano (apaga la hora automática)
+#   rtc local|utc            reloj de hardware en hora local (Windows) o en UTC
+set -u
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
+[ "$(id -u)" = 0 ] || { echo "ERROR: se necesitan permisos de administrador"; exit 1; }
+
+# Servidores HTTP (no HTTPS: con la hora mal, TLS falla por certificados «aún no válidos»).
+SERVIDORES=(http://deb.debian.org/debian/ http://security.debian.org/ http://www.google.com/generate_204 http://cloudflare.com/ http://detectportal.firefox.com/success.txt)
+MAX_DESFASE=60   # segundos tolerados antes de corregir con HTTP
+
+ntp_activo() { [ "$(timedatectl show -p NTP --value 2>/dev/null)" = yes ]; }
+ntp_sincronizado() { [ "$(timedatectl show -p NTPSynchronized --value 2>/dev/null)" = yes ]; }
+
+hora_http() {  # imprime la hora UTC (epoch) que da el primer servidor que responda
+  local u d e
+  for u in "${SERVIDORES[@]}"; do
+    d=$(curl -sI -m 6 --connect-timeout 4 -o /dev/null -w '' -D - "$u" 2>/dev/null | tr -d '\r' | sed -n 's/^[Dd]ate: *//p' | head -n1)
+    [ -n "$d" ] || continue
+    e=$(date -u -d "$d" +%s 2>/dev/null) || continue
+    # descarta respuestas absurdas (antes de 2025 o después de 2100)
+    [ "$e" -gt 1735689600 ] && [ "$e" -lt 4102444800 ] && { echo "$e"; return 0; }
+  done
+  return 1
+}
+
+guardar_rtc() { hwclock --systohc >/dev/null 2>&1 || true; }
+
+cmd_sync() {
+  local rapido=0; [ "${1:-}" = --rapido ] && rapido=1
+  if ntp_activo; then
+    if ! ntp_sincronizado; then
+      systemctl restart systemd-timesyncd.service >/dev/null 2>&1 || true
+      local espera=20 i; [ $rapido = 1 ] && espera=8
+      for ((i = 0; i < espera; i++)); do ntp_sincronizado && break; sleep 1; done
+    fi
+  fi
+  local remota ahora dif
+  if ! remota=$(hora_http); then
+    if ntp_sincronizado; then echo "Hora sincronizada por NTP: $(date '+%F %T %Z')"; guardar_rtc; return 0; fi
+    echo "ERROR: no se pudo obtener la hora de internet (sin conexión o todos los servidores bloqueados)."
+    return 2
+  fi
+  ahora=$(date -u +%s); dif=$(( remota - ahora )); dif=${dif#-}
+  if [ "$dif" -gt "$MAX_DESFASE" ]; then
+    date -u -s "@$remota" >/dev/null || { echo "ERROR: no se pudo cambiar la hora."; return 3; }
+    guardar_rtc
+    echo "Hora corregida (desfase de ${dif} s): $(date '+%F %T %Z')"
+  else
+    echo "La hora es correcta: $(date '+%F %T %Z')"
+    ntp_sincronizado || guardar_rtc
+  fi
+  return 0
+}
+
+cmd_zona() {
+  local z=${1:-}
+  [[ "$z" =~ ^[A-Za-z0-9_+-]+(/[A-Za-z0-9_+-]+)*$ ]] && [ -f "/usr/share/zoneinfo/$z" ] || { echo "ERROR: zona horaria no válida: $z"; return 2; }
+  timedatectl set-timezone "$z" && echo "$z" > /etc/timezone && echo "Zona horaria: $z"
+}
+
+cmd_auto() {
+  case "${1:-}" in
+    si) timedatectl set-ntp true && echo "Hora automática activada"; cmd_sync --rapido || true ;;
+    no) timedatectl set-ntp false && echo "Hora automática desactivada" ;;
+    *) echo "uso: auto si|no"; return 2 ;;
+  esac
+}
+
+cmd_fijar() {
+  local t=${1:-}
+  [[ "$t" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}\ [0-9]{2}:[0-9]{2}(:[0-9]{2})?$ ]] || { echo "ERROR: formato de hora no válido: $t"; return 2; }
+  date -d "$t" >/dev/null 2>&1 || { echo "ERROR: fecha no válida: $t"; return 2; }
+  timedatectl set-ntp false >/dev/null 2>&1 || true
+  timedatectl set-time "$t" 2>/dev/null || date -s "$t" >/dev/null || { echo "ERROR: no se pudo fijar la hora"; return 3; }
+  guardar_rtc
+  echo "Hora fijada: $(date '+%F %T %Z') (hora automática desactivada)"
+}
+
+cmd_rtc() {
+  case "${1:-}" in
+    local) timedatectl set-local-rtc 1 --adjust-system-clock && echo "Reloj de hardware en hora local (compatible con Windows)" ;;
+    utc) timedatectl set-local-rtc 0 --adjust-system-clock && echo "Reloj de hardware en UTC" ;;
+    *) echo "uso: rtc local|utc"; return 2 ;;
+  esac
+}
+
+case "${1:-}" in
+  sync) shift; cmd_sync "$@" ;;
+  zona) shift; cmd_zona "$@" ;;
+  auto) shift; cmd_auto "$@" ;;
+  fijar) shift; cmd_fijar "$@" ;;
+  rtc) shift; cmd_rtc "$@" ;;
+  *) echo "uso: lunous-hora-root sync [--rapido] | zona ZONA | auto si|no | fijar \"AAAA-MM-DD HH:MM\" | rtc local|utc"; exit 2 ;;
+esac

@@ -5,6 +5,11 @@ rm -f /usr/share/applications/lunous-install.desktop /usr/local/bin/lunous-insta
 for f in /home/*/.config/tint2/tint2rc /home/*/.config/openbox/menu.xml; do
   [ -f "$f" ] && sed -i '/lunous-install/d' "$f"
 done
+# dual boot with Windows: Windows keeps the hardware clock in local time; do the same so both
+# systems show the right hour (lunous-hora can change it later in «Fecha y hora»).
+if [ -d /boot/efi/EFI/Microsoft ] || { command -v os-prober >/dev/null && os-prober 2>/dev/null | grep -qi windows; }; then
+  printf '0.0 0 0.0\n0\nLOCAL\n' > /etc/adjtime
+fi
 rm -f /etc/sudoers.d/live* /etc/lightdm/lightdm.conf.d/*live* /etc/live/config.conf.d/* 2>/dev/null
 # Debian sources: Calamares (sources-final) writes /etc/apt/sources.list later, so drop the build-time
 # duplicate. The Lunous repository (/etc/apt/sources.list.d/lunous.sources, package lunous-base) and its

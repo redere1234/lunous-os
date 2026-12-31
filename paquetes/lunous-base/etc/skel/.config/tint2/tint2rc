@@ -147,7 +147,7 @@ clock_font_color = #e6e9f5 100
 clock_padding = 10 0
 clock_background_id = 4
 clock_tooltip = %A %d de %B de %Y
-clock_lclick_command = 
+clock_lclick_command = lunous-hora --gui
 clock_rclick_command = 
 
 tooltip_show_timeout = 0.4

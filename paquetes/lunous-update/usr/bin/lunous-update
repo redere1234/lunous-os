@@ -2,7 +2,7 @@
 # lunous-update: actualizaciones de Lunous OS (en línea desde el repositorio de Lunous y Debian,
 # o sin conexión desde un archivo .lunous firmado). Interfaz de terminal y gráfica (yad).
 set -u
-VERSION=1.0.3
+VERSION=1.0.4
 ROOTH=/usr/libexec/lunous-update/lunous-update-root
 KEYRING=/usr/share/keyrings/lunous-archive-keyring.gpg
 STATE=/var/lib/lunous-update
@@ -104,8 +104,9 @@ gui_lista() {
 gui_buscar() {
   if ! gui_run "Buscando actualizaciones…" refresh; then
     "${Y[@]}" --image=dialog-error --width=420 \
-      --text="<b>No se pudo buscar actualizaciones.</b>\n\nRevisa la conexión y la fecha/hora del sistema." \
-      --button="Aceptar!gtk-ok:0" 2>/dev/null
+      --text="<b>No se pudo buscar actualizaciones.</b>\n\nRevisa la conexión a internet. Si la fecha u hora del equipo\nestá mal, corrígela en «Fecha y hora» y vuelve a buscar." \
+      --button="Fecha y hora…!preferences-system-time:2" --button="Aceptar!gtk-ok:0" 2>/dev/null
+    [ $? = 2 ] && command -v lunous-hora >/dev/null && { lunous-hora --gui; gui_buscar; }
     return
   fi
   gui_lista

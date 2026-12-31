@@ -14,6 +14,7 @@ for p in "${PKGS[@]}"; do
   # permissions: dirs 755, files 644, scripts/binaries 755
   find "$t" -type d -exec chmod 755 {} +; find "$t" -type f -exec chmod 644 {} +
   for d in usr/bin usr/sbin usr/libexec; do [ -d "$t/$d" ] && find "$t/$d" -type f -exec chmod 755 {} +; done
+  [ -d "$t/etc/NetworkManager/dispatcher.d" ] && find "$t/etc/NetworkManager/dispatcher.d" -type f -exec chmod 755 {} +
   for s in preinst postinst prerm postrm config; do [ -f "$t/DEBIAN/$s" ] && chmod 755 "$t/DEBIAN/$s"; done
   # conffiles: everything under /etc
   if [ -d "$t/etc" ]; then (cd "$t" && find etc -type f | sort | sed 's#^#/#') > "$t/DEBIAN/conffiles"; else rm -f "$t/DEBIAN/conffiles"; fi

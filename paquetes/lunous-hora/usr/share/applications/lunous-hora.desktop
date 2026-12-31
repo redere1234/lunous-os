@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Fecha y hora
+Comment=Zona horaria, hora automática o manual
+Exec=lunous-hora --gui
+Icon=preferences-system-time
+Categories=Settings;System;
+Terminal=false

@@ -1,0 +1,9 @@
+[Unit]
+Description=Lunous OS: corregir la hora con internet (NTP o HTTP)
+Wants=network-online.target
+After=network-online.target systemd-timesyncd.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/lunous-hora/lunous-hora-root sync
+TimeoutStartSec=90

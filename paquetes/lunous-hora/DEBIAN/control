@@ -1,0 +1,15 @@
+Package: lunous-hora
+Version: 1.0.0
+Architecture: all
+Maintainer: Lunous OS <ckrisalex3@gmail.com>
+Section: admin
+Priority: optional
+Depends: systemd, systemd-timesyncd, tzdata, curl, util-linux, util-linux-extra, pkexec, polkitd, yad, libnotify-bin
+Homepage: https://github.com/redere1234/lunous-os
+Description: Lunous OS - fecha y hora
+ Mantiene la hora del sistema correcta aunque la red bloquee NTP:
+ sincroniza con systemd-timesyncd y, si no responde, con la cabecera
+ Date de servidores HTTP; corrige la hora al arrancar, al conectar
+ la red y antes de buscar actualizaciones. Incluye la ventana
+ «Fecha y hora» (zona horaria, hora automática o manual y reloj de
+ hardware en hora local para equipos con Windows).

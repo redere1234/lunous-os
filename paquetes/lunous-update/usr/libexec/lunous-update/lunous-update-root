@@ -37,7 +37,15 @@ resumen() {
   echo "Actualizaciones disponibles: ${n:-0} (Lunous: ${l:-0}, Debian: $(( ${n:-0} - ${l:-0} )))"
 }
 
+# apt rechaza los índices si la hora del sistema está mal («Release file … is not valid yet»):
+# corrige la hora con internet antes de cada búsqueda.
+corregir_hora() {
+  local h=/usr/libexec/lunous-hora/lunous-hora-root
+  [ -x "$h" ] && "$h" sync --rapido 2>&1 | sed 's/^/  /' || true
+}
+
 cmd_refresh() {
+  corregir_hora
   echo "Buscando actualizaciones…"
   apt-get "${APTOPTS[@]}" update 2>&1; local rc=${PIPESTATUS[0]}
   if [ "$rc" != 0 ]; then
@@ -49,6 +57,7 @@ cmd_refresh() {
 }
 
 cmd_upgrade() {
+  corregir_hora
   echo "Actualizando la lista de paquetes…"
   if ! apt-get "${APTOPTS[@]}" update 2>&1; then
     echo "ERROR: no se pudo actualizar la lista de paquetes; no se instalaron actualizaciones."

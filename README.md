@@ -48,7 +48,9 @@ Todo lo propio de Lunous está empaquetado en `paquetes/` (se construyen con `he
 | `lunous-base` | scripts `lunous-*`, sesión y panel, identidad (os-release, issue, motd), sincronización de hora (NTP/VMware), GRUB, `/etc/skel`, repositorio apt y llave |
 | `lunous-themes` | fondos, tema GTK/Openbox, carpetas violeta de Papirus, pantalla de inicio de sesión; el fondo se elige en `/etc/lunous/tema.conf` |
 | `lunous-tuning` | zram (zstd), sysctl, diario limitado a 50 MB, earlyoom, fstrim semanal, servicios innecesarios desactivados, sin manuales ni traducciones extra |
-| `lunous-update` | `lunous-update`, ventana «Actualizar Lunous», tipo de archivo `.lunous`, regla polkit, aviso diario |
+| `lunous-update` | `lunous-update`, ventana «Actualizar Lunous», tipo de archivo `.lunous`, regla polkit, aviso diario; corrige la hora antes de buscar |
+| `lunous-hora` | ventana «Fecha y hora» (`lunous-hora`, clic en el reloj del panel o Centro de control): zona horaria, hora automática o manual, reloj en hora local para equipos con Windows; corrige la hora al arrancar, al conectar la red y cada 6 h, por NTP o, si la red bloquea NTP, por HTTP |
+| `lunous-utilidades` | editor de texto, visor de imágenes, calculadora, zip/7z, administrador de tareas, pantallas, apariencia, Bluetooth, discos, USB NTFS/exFAT, teléfonos y red (gvfs), curl, wget, nano, htop |
 | `lunous-fondos-extra` | fondos adicionales y «Cambiar fondo» (`lunous-fondo`) |
 
 Los archivos de `/etc` son *conffiles*: si los cambias, una actualización no pisa tus cambios.

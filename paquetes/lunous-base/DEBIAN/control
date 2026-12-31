@@ -1,10 +1,10 @@
 Package: lunous-base
-Version: 1.0.6
+Version: 1.0.7
 Architecture: all
 Maintainer: Lunous OS <ckrisalex3@gmail.com>
 Section: misc
 Priority: optional
-Depends: base-files, lunous-themes (>= 1.0.2), lunous-tuning (>= 1.0.2), lunous-update (>= 1.0.3), systemd-timesyncd, open-vm-tools, openbox, tint2, rofi, dunst, libnotify-bin, xwallpaper, x11-xserver-utils, lxpolkit
+Depends: base-files, lunous-themes (>= 1.0.2), lunous-tuning (>= 1.0.2), lunous-update (>= 1.0.4), lunous-hora (>= 1.0.0), lunous-utilidades (>= 1.0.0), systemd-timesyncd, open-vm-tools, openbox, tint2, rofi, dunst, libnotify-bin, xwallpaper, x11-xserver-utils, lxpolkit
 Recommends: xcape, picom, fastfetch
 Homepage: https://github.com/redere1234/lunous-os
 Description: Lunous OS - sistema base
