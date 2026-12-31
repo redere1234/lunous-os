@@ -1,0 +1,15 @@
+#!/bin/sh
+# lunous-clima temp|estado|detalle: weather for the desktop card (wttr.in, cached 30 min).
+# City: ~/.config/lunous/ciudad (empty = by IP address).
+C="$HOME/.cache/lunous-clima"; mkdir -p "$(dirname "$C")"
+ciudad=$(sed -n 1p "$HOME/.config/lunous/ciudad" 2>/dev/null | sed 's/ /+/g')
+if [ ! -s "$C" ] || [ -n "$(find "$C" -mmin +29 2>/dev/null)" ]; then
+  curl -fsS -m 8 "https://wttr.in/${ciudad}?format=%t|%C|%h|%l&lang=es&m" -o "$C.tmp" 2>/dev/null && grep -q '|' "$C.tmp" && mv -f "$C.tmp" "$C"
+  rm -f "$C.tmp"
+fi
+IFS='|' read -r t e h l < "$C" 2>/dev/null || { [ "$1" = temp ] && echo "--°"; [ "$1" = estado ] && echo "Sin conexión"; exit 0; }
+case "$1" in
+  temp) echo "$t" | sed 's/^+//; s/C$//' ;;
+  estado) echo "$e" ;;
+  detalle) echo "Humedad $h · ${l%%,*}" ;;
+esac

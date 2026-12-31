@@ -21,8 +21,9 @@
       <item label="Discos"><action name="Execute"><command>gnome-disks</command></action></item>
       <item label="Teclado: Latinoamericano"><action name="Execute"><command>setxkbmap -layout latam,us -option grp:alt_shift_toggle</command></action></item>
       <item label="Teclado: Inglés (EE. UU.)"><action name="Execute"><command>setxkbmap -layout us,latam -option grp:alt_shift_toggle</command></action></item>
-      <item label="Recargar escritorio"><action name="Reconfigure"/><action name="Execute"><command>killall -SIGUSR1 tint2</command></action></item>
+      <item label="Recargar escritorio"><action name="Reconfigure"/><action name="Execute"><command>killall -SIGUSR1 tint2</command></action><action name="Execute"><command>lunous-escritorio</command></action></item>
     </menu>
+    <item label="Notas del escritorio" icon="/usr/share/icons/Papirus-Dark/16x16/apps/accessories-text-editor.svg"><action name="Execute"><command>lunous-notas</command></action></item>
     <item label="Captura de pantalla" icon="/usr/share/icons/Papirus-Dark/16x16/apps/accessories-screenshot.svg"><action name="Execute"><command>lunous-captura --zona</command></action></item>
     <item label="Bloquear pantalla" icon="/usr/share/icons/Papirus-Dark/16x16/actions/system-lock-screen.svg"><action name="Execute"><command>lunous-bloquear</command></action></item>
     <item label="Actualizar Lunous" icon="/usr/share/icons/Papirus-Dark/16x16/apps/system-software-update.svg"><action name="Execute"><command>lunous-update --gui</command></action></item>

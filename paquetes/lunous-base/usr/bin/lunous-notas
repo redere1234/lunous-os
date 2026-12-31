@@ -1,0 +1,4 @@
+#!/bin/sh
+# open the desktop notes in the text editor
+f="$HOME/.config/lunous/notas.txt"; mkdir -p "$(dirname "$f")"; [ -f "$f" ] || : > "$f"
+exec mousepad "$f"

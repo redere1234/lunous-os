@@ -1,4 +1,4 @@
 #!/bin/sh
-# toggle the rofi app launcher
+# toggle the start menu (rofi app grid)
 pkill -x rofi && exit 0
-exec rofi -show drun -show-icons
+exec rofi -show drun -show-icons -mesg "$(id -un)   ·   Enter para abrir · Esc para cerrar · Super+X apagar"

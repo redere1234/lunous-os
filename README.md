@@ -2,11 +2,17 @@
 
 Distribución ligera basada en **Debian 13 «trixie»** (amd64) para equipos con pocos recursos:
 escritorio Openbox + tint2 + rofi, Firefox ESR en español, LightDM, NetworkManager, PipeWire,
-instalador Calamares y tema nocturno azul/plata/violeta (panel flotante redondeado, lanzador en cuadrícula, esquinas redondeadas, fuente Inter). Usa unos 335 MB de RAM en reposo.
+instalador Calamares y tema nocturno azul/plata/violeta (escritorio estilo «Eclipse»: barra superior en píldoras, dock flotante, íconos y widgets en el escritorio —reloj, clima, notas y uso del PC—, menú de inicio en cuadrícula con búsqueda, esquinas redondeadas y fuente Inter). Usa unos 335 MB de RAM en reposo.
 
 - **Descargar la ISO:** [Releases](https://github.com/redere1234/lunous-os/releases) (cada lunes se publica una ISO nueva con las últimas actualizaciones de seguridad de Debian).
 - **Repositorio apt firmado:** <https://redere1234.github.io/lunous-os/>
 - Huella de la llave de firma: `A9F8 9874 E4BA 48F9 F1B9 C2C8 6F0A 8339 E17F C26D`
+
+## Reinicio después de actualizar
+
+Cada actualización que instala algo termina pidiendo reiniciar («Reiniciar ahora» o «Más tarde»), para que
+el núcleo, los servicios y el escritorio carguen los cambios de forma segura. Si eliges «Más tarde», un aviso
+te lo recuerda cada pocas horas hasta que reinicies.
 
 ## Publicación segura
 
