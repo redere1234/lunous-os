@@ -86,7 +86,7 @@ cp "$A/grub-bg.png" "$WORK/boot/grub/themes/lunous/background.png"
 cat > "$WORK/boot/grub/themes/lunous/theme.txt" <<'THM'
 title-text: ""
 desktop-image: "background.png"
-desktop-color: "#0d1124"
+desktop-color: "#0d0a16"
 terminal-font: "DejaVu Sans Regular 18"
 + boot_menu {
   left = 25%
@@ -94,7 +94,7 @@ terminal-font: "DejaVu Sans Regular 18"
   width = 50%
   height = 30%
   item_font = "DejaVu Sans Regular 18"
-  item_color = "#d6dbea"
+  item_color = "#ece6ff"
   selected_item_color = "#ffffff"
   item_height = 34
   item_spacing = 6
@@ -108,13 +108,13 @@ terminal-font: "DejaVu Sans Regular 18"
   align = "center"
   id = "__timeout__"
   text = "Iniciando en %d s"
-  color = "#6c7399"
+  color = "#8f86ad"
   font = "DejaVu Sans Regular 18"
 }
 THM
 # selection highlight (violet) for the theme
-convert -size 8x34 xc:'#967cf6' "$WORK/boot/grub/themes/lunous/select_c.png"
-for p in w e n s nw ne sw se; do convert -size 1x1 xc:'#967cf6' "$WORK/boot/grub/themes/lunous/select_$p.png"; done
+convert -size 8x34 xc:'#b98cff' "$WORK/boot/grub/themes/lunous/select_c.png"
+for p in w e n s nw ne sw se; do convert -size 1x1 xc:'#b98cff' "$WORK/boot/grub/themes/lunous/select_$p.png"; done
 cat > "$WORK/boot/grub/grub.cfg" <<CFG
 set default=0
 set timeout=5
