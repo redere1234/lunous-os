@@ -23,6 +23,7 @@
     <keybind key="A-F1"><action name="Execute"><command>lunous-launcher</command></action></keybind>
     <keybind key="W-space"><action name="Execute"><command>lunous-launcher</command></action></keybind>
     <keybind key="W-d"><action name="Execute"><command>lunous-launcher</command></action></keybind>
+    <keybind key="W-i"><action name="Execute"><command>lunous-control</command></action></keybind>
     <keybind key="A-F2"><action name="Execute"><command>rofi -show run</command></action></keybind>
     <keybind key="W-Return"><action name="Execute"><command>x-terminal-emulator</command></action></keybind>
     <keybind key="C-A-t"><action name="Execute"><command>x-terminal-emulator</command></action></keybind>

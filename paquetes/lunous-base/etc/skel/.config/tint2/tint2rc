@@ -58,6 +58,21 @@ launcher_item_app = /usr/share/applications/firefox-esr.desktop
 launcher_item_app = /usr/share/applications/pcmanfm.desktop
 launcher_item_app = /usr/share/applications/lxterminal.desktop
 
+# Quick settings
+execp = new
+execp_command = lunous-control --status
+execp_interval = 30
+execp_has_icon = 1
+execp_icon_w = 20
+execp_icon_h = 20
+execp_tooltip = Centro de control
+execp_lclick_command = lunous-control
+execp_font = DejaVu Sans 9
+execp_font_color = #d6dbea 100
+execp_padding = 8 2 4
+execp_background_id = 4
+execp_centered = 1
+
 # Taskbar
 taskbar_mode = single_desktop
 taskbar_padding = 4 0 4

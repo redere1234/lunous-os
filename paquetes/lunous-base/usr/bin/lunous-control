@@ -1,0 +1,143 @@
+#!/bin/sh
+set -u
+
+ICON=/usr/share/icons/hicolor/32x32/apps/lunous-logo.png
+TITLE="Centro de control"
+
+error() {
+  yad --window-icon="$ICON" --title="$TITLE" --center --image=dialog-error \
+    --text="$1" --button="Aceptar!gtk-ok:0" 2>/dev/null
+}
+
+estado() {
+  printf '%s\n%s\n' "$ICON" "Ajustes"
+}
+
+abrir() {
+  if ! command -v "$1" >/dev/null 2>&1; then
+    error "No se encontró la aplicación «$1»."
+    return 1
+  fi
+  "$@" >/dev/null 2>&1 &
+}
+
+case "${1:-}" in
+  --status) estado; exit 0 ;;
+  -h|--help)
+    echo "Uso: lunous-control [--status]"
+    exit 0
+    ;;
+  "") ;;
+  *) echo "Opción desconocida: $1" >&2; exit 2 ;;
+esac
+
+wifi_disponible=1
+wifi_inicial=FALSE
+if command -v nmcli >/dev/null 2>&1; then
+  case "$(nmcli radio wifi 2>/dev/null || true)" in
+    enabled) wifi_inicial=TRUE ;;
+    disabled) wifi_inicial=FALSE ;;
+    *) wifi_disponible=0 ;;
+  esac
+else
+  wifi_disponible=0
+fi
+
+volumen=50
+if command -v wpctl >/dev/null 2>&1; then
+  valor=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null | awk '{printf "%d", $2*100}')
+  case "$valor" in ''|*[!0-9]*) ;; *) [ "$valor" -le 100 ] && volumen=$valor ;; esac
+fi
+
+brillo=
+if command -v brightnessctl >/dev/null 2>&1; then
+  brillo=$(brightnessctl -m 2>/dev/null | awk -F, 'NR == 1 {gsub(/%/, "", $5); print $5}')
+  case "$brillo" in ''|*[!0-9]*) brillo= ;; esac
+fi
+
+while :; do
+  set -- --form --window-icon="$ICON" --title="$TITLE" --center --width=520 \
+    --text="<big><b>Ajustes rápidos</b></big>\nRed, sonido y energía" --separator='|'
+  [ "$wifi_disponible" -eq 1 ] && set -- "$@" --field="Wi-Fi:CHK" "$wifi_inicial"
+  set -- "$@" --field="Volumen:NUM" "$volumen!0..100!1"
+  [ -n "$brillo" ] && set -- "$@" --field="Brillo:NUM" "$brillo!1..100!1"
+  set -- "$@" \
+    --button="Red…:2" \
+    --button="Sonido…:3" \
+    --button="Actualizar…:4" \
+    --button="Energía…:5" \
+    --button="Aplicar!gtk-apply:0" \
+    --button="Cerrar!window-close:1"
+
+  if resultado=$(yad "$@" 2>/dev/null); then
+    rc=0
+  else
+    rc=$?
+  fi
+
+  case "$rc" in
+    2) abrir nm-connection-editor || :; exit 0 ;;
+    3) abrir pavucontrol || :; exit 0 ;;
+    4) abrir lunous-update --gui || :; exit 0 ;;
+    5) abrir lunous-power || :; exit 0 ;;
+    0) ;;
+    *) exit 0 ;;
+  esac
+
+  if [ "$wifi_disponible" -eq 1 ]; then
+    IFS='|' read -r wifi volumen brillo_nuevo <<EOF
+$resultado
+EOF
+  else
+    IFS='|' read -r volumen brillo_nuevo <<EOF
+$resultado
+EOF
+    wifi=$wifi_inicial
+  fi
+  errores=
+
+  if [ "$wifi_disponible" -eq 1 ]; then
+    case "$wifi" in
+      TRUE|true|sí|Sí|1) wifi_nuevo=TRUE ;;
+      FALSE|false|no|No|0) wifi_nuevo=FALSE ;;
+      *) wifi_nuevo=$wifi_inicial ;;
+    esac
+    if [ "$wifi_nuevo" != "$wifi_inicial" ]; then
+      if nmcli radio wifi "$([ "$wifi_nuevo" = TRUE ] && echo on || echo off)"; then
+        wifi_inicial=$wifi_nuevo
+      else
+        errores="${errores}\n• No se pudo cambiar el estado de Wi-Fi."
+      fi
+    fi
+  fi
+
+  case "$volumen" in
+    ''|*[!0-9]*) errores="${errores}\n• El volumen indicado no es válido." ;;
+    *)
+      if [ "$volumen" -gt 100 ]; then
+        errores="${errores}\n• El volumen debe estar entre 0 y 100."
+      elif ! command -v wpctl >/dev/null 2>&1 || ! wpctl set-volume @DEFAULT_AUDIO_SINK@ "$volumen%"; then
+        errores="${errores}\n• No se pudo cambiar el volumen."
+      fi
+      ;;
+  esac
+
+  if [ -n "$brillo" ] && [ -n "${brillo_nuevo:-}" ] && [ "$brillo_nuevo" != "$brillo" ]; then
+    case "$brillo_nuevo" in
+      *[!0-9]*) errores="${errores}\n• El brillo indicado no es válido." ;;
+      *)
+        if [ "$brillo_nuevo" -lt 1 ] || [ "$brillo_nuevo" -gt 100 ]; then
+          errores="${errores}\n• El brillo debe estar entre 1 y 100."
+        elif ! brightnessctl set "$brillo_nuevo%"; then
+          errores="${errores}\n• No se pudo cambiar el brillo."
+        else
+          brillo=$brillo_nuevo
+        fi
+        ;;
+    esac
+  fi
+
+  if [ -n "$errores" ]; then
+    error "<b>No se pudieron aplicar algunos cambios.</b>$errores"
+  fi
+done

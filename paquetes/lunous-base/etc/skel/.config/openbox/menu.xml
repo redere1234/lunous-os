@@ -8,6 +8,7 @@
     <item label="Terminal" icon="/usr/share/icons/Papirus-Dark/16x16/apps/utilities-terminal.svg"><action name="Execute"><command>x-terminal-emulator</command></action></item>
     <item label="Archivos" icon="/usr/share/icons/Papirus-Dark/16x16/apps/system-file-manager.svg"><action name="Execute"><command>pcmanfm</command></action></item>
     <separator/>
+    <item label="Centro de control" icon="/usr/share/icons/hicolor/32x32/apps/lunous-logo.png"><action name="Execute"><command>lunous-control</command></action></item>
     <menu id="lunous-settings" label="Configuración">
       <item label="Red"><action name="Execute"><command>nm-connection-editor</command></action></item>
       <item label="Sonido"><action name="Execute"><command>pavucontrol</command></action></item>

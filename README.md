@@ -31,6 +31,12 @@ Los miembros del grupo `sudo` no necesitan contraseña para actualizar (regla po
 instala desde las fuentes apt firmadas o desde archivos `.lunous` firmados por Lunous.
 Una vez al día el sistema consulta si hay actualizaciones y, si las hay, muestra un aviso en el escritorio.
 
+## Centro de control
+
+Abre el centro de control desde el icono de Lunous en el panel, desde el menú del escritorio o con
+**Super+I**. Desde allí puedes ajustar el volumen y, en equipos compatibles, el brillo; también
+ofrece accesos directos a la configuración de red, sonido, actualizaciones y energía.
+
 ## Paquetes de Lunous
 
 Todo lo propio de Lunous está empaquetado en `paquetes/` (se construyen con `herramientas/construir-debs.sh`):
