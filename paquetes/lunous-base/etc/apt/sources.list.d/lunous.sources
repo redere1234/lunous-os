@@ -1,0 +1,6 @@
+# Repositorio oficial de Lunous OS (paquetes firmados con la llave de Lunous)
+Types: deb
+URIs: https://redere1234.github.io/lunous-os/
+Suites: trixie
+Components: main
+Signed-By: /usr/share/keyrings/lunous-archive-keyring.gpg

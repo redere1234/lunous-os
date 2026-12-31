@@ -1,0 +1,11 @@
+Package: lunous-fondos-extra
+Version: 1.0.2
+Architecture: all
+Maintainer: Lunous OS <ckrisalex3@gmail.com>
+Section: misc
+Priority: optional
+Depends: lunous-themes, yad, xwallpaper
+Homepage: https://github.com/redere1234/lunous-os
+Description: Lunous OS - fondos de pantalla adicionales
+ Fondos «Nebulosa» y «Amanecer» y la herramienta «Cambiar fondo»
+ (lunous-fondo), que guarda la elección en ~/.config/lunous/tema.conf.

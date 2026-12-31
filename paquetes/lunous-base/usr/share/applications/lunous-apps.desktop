@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Aplicaciones
+Comment=Abrir el lanzador de Lunous (tecla Super)
+Exec=lunous-launcher
+Icon=lunous-logo
+NoDisplay=true

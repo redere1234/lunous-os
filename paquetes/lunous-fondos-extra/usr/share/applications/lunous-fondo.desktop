@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Cambiar fondo
+Comment=Elegir el fondo de pantalla de Lunous
+Exec=lunous-fondo
+Icon=preferences-desktop-wallpaper
+Terminal=false
+Categories=Settings;DesktopSettings;

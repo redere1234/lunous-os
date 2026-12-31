@@ -1,0 +1,22 @@
+#!/bin/sh
+# Lunous OS: run tint2 and restart it if it crashes (tint2 can crash during early X startup).
+CONF="$HOME/.config/tint2/tint2rc"
+mkdir -p "$HOME/.cache"; RUN="$HOME/.cache/tint2rc-lunous"
+cp "$CONF" "$RUN"
+# no battery: drop the battery module
+if ! ls /sys/class/power_supply/BAT* >/dev/null 2>&1; then
+  sed -i -e 's/^panel_items = .*/panel_items = LTSEC/' -e '/^battery_low_cmd/d' "$RUN"
+fi
+# live session: installer launcher next to the others
+if [ -d /run/live/medium ] && [ -f /usr/share/applications/lunous-install.desktop ] && ! grep -q lunous-install "$RUN"; then
+  last=$(grep -n '^launcher_item_app' "$RUN" | tail -1 | cut -d: -f1)
+  [ -n "$last" ] && sed -i "${last}a launcher_item_app = /usr/share/applications/lunous-install.desktop" "$RUN"
+fi
+sleep 1
+n=0
+while xset q >/dev/null 2>&1 && [ $n -lt 20 ]; do
+  start=$(date +%s)
+  tint2 -c "$RUN"
+  [ $(( $(date +%s) - start )) -gt 60 ] && n=0 || n=$((n+1))
+  sleep 1
+done

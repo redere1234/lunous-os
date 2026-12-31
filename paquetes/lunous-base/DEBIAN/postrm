@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+PKG=lunous-base
+if [ "$1" = remove ] || [ "$1" = purge ] || [ "$1" = abort-install ] || [ "$1" = disappear ]; then
+  for f in /etc/issue /etc/issue.net /usr/lib/os-release; do
+    if dpkg-divert --listpackage "$f" | grep -qx "$PKG"; then
+      [ -L "$f" ] && rm -f "$f"
+      dpkg-divert --package "$PKG" --no-rename --remove --divert "$f.debian" "$f" >/dev/null
+      [ -e "$f.debian" ] && mv -f "$f.debian" "$f"
+    fi
+  done
+  [ -d /run/systemd/system ] && systemctl daemon-reload >/dev/null 2>&1 || true
+fi
+exit 0

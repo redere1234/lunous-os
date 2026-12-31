@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+  # our conffiles are FILE.lunous; FILE (diverted from Debian's package) points at them
+  for f in /etc/issue /etc/issue.net; do
+    if [ -e "$f.lunous" ] && [ "$(readlink "$f" 2>/dev/null)" != "${f##*/}.lunous" ]; then ln -sfn "${f##*/}.lunous" "$f"; fi
+  done
+  # new users get the Lunous prompt (idempotent)
+  if [ -f /etc/skel/.bashrc ] && ! grep -q 'lunous/bashrc' /etc/skel/.bashrc && ! grep -q '^# Lunous OS' /etc/skel/.bashrc; then
+    printf '\n[ -r /usr/share/lunous/bashrc ] && . /usr/share/lunous/bashrc\n' >> /etc/skel/.bashrc
+  fi
+  # installed systems: regenerate the boot menu with the Lunous look
+  if [ -e /boot/grub/grub.cfg ] && [ ! -d /run/live/medium ] && command -v update-grub >/dev/null; then
+    update-grub >/dev/null 2>&1 || true
+  fi
+fi
+exit 0

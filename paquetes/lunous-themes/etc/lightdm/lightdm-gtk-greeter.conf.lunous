@@ -1,0 +1,11 @@
+[greeter]
+background=/usr/share/backgrounds/lunous/lunous-login.png
+user-background=false
+theme-name=Lunous
+icon-theme-name=Papirus-Dark
+font-name=DejaVu Sans 11
+default-user-image=/usr/share/pixmaps/lunous-logo.png
+indicators=~host;~spacer;~clock;~spacer;~layout;~session;~power
+clock-format=%A %d de %B, %H:%M
+position=50%,center 55%,center
+round-user-image=true

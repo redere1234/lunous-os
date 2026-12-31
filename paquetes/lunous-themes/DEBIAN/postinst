@@ -1,0 +1,24 @@
+#!/bin/sh
+set -e
+papirus_violeta() {
+  P=/usr/share/icons/Papirus
+  [ -d "$P" ] || return 0
+  # violet folders as the default folder icons
+  find "$P" -path '*/places/*' -name 'folder-violet*.svg' | while read -r f; do
+    d=$(dirname "$f"); b=$(basename "$f"); ln -sf "$b" "$d/$(echo "$b" | sed "s/-violet//")"; done
+  find "$P" -path '*/places/*' -name 'user-violet-*.svg' | while read -r f; do
+    d=$(dirname "$f"); b=$(basename "$f"); ln -sf "$b" "$d/$(echo "$b" | sed 's/violet-//')"; done
+  for t in Papirus Papirus-Dark; do
+    [ -d /usr/share/icons/$t ] && gtk-update-icon-cache -f -q /usr/share/icons/$t 2>/dev/null || true
+  done
+}
+case "$1" in
+  configure)
+  # our conffiles are FILE.lunous; FILE (diverted from Debian's package) points at them
+  for f in /etc/lightdm/lightdm-gtk-greeter.conf; do
+    if [ -e "$f.lunous" ] && [ "$(readlink "$f" 2>/dev/null)" != "${f##*/}.lunous" ]; then ln -sfn "${f##*/}.lunous" "$f"; fi
+  done
+  papirus_violeta ;;
+  triggered) papirus_violeta ;;
+esac
+exit 0

@@ -1,0 +1,6 @@
+#!/bin/sh
+# launch the Calamares installer (live session only)
+if [ ! -d /run/live/medium ]; then
+  notify-send -i lunous-logo "Lunous OS" "Lunous OS ya está instalado en este equipo."; exit 0
+fi
+exec sudo -E calamares >/tmp/calamares.log 2>&1

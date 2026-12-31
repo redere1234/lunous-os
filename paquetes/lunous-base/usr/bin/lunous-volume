@@ -1,0 +1,15 @@
+#!/bin/sh
+# volume helper for tint2 + keys (PipeWire / wpctl)
+S=@DEFAULT_AUDIO_SINK@
+case "$1" in
+  up) wpctl set-volume -l 1.0 $S 5%+ ;;
+  down) wpctl set-volume $S 5%- ;;
+  mute) wpctl set-mute $S toggle ;;
+  status|"")
+    out=$(wpctl get-volume $S 2>/dev/null) || { echo /usr/share/icons/Papirus-Dark/24x24/panel/audio-volume-muted.svg; echo "--"; exit 0; }
+    v=$(echo "$out" | awk '{printf "%d", $2*100}')
+    case "$out" in *MUTED*) i=muted ;; *) if [ "$v" -ge 66 ]; then i=high; elif [ "$v" -ge 33 ]; then i=medium; elif [ "$v" -gt 0 ]; then i=low; else i=muted; fi ;; esac
+    echo /usr/share/icons/Papirus-Dark/24x24/panel/audio-volume-$i.svg
+    echo "$v%"; exit 0 ;;
+esac
+[ "$1" != status ] && command -v notify-send >/dev/null && notify-send -t 900 -h string:x-dunst-stack-tag:vol -h int:value:$(wpctl get-volume $S | awk '{printf "%d",$2*100}') "Volumen"

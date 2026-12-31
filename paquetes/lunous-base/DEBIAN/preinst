@@ -1,0 +1,13 @@
+#!/bin/sh
+# lunous-base: take over files of other packages with dpkg-divert (copy, no rename: no window without the file)
+set -e
+PKG=lunous-base
+if [ "$1" = install ] || [ "$1" = upgrade ]; then
+  for f in /etc/issue /etc/issue.net /usr/lib/os-release; do
+    if ! dpkg-divert --listpackage "$f" | grep -qx "$PKG"; then
+      if [ -e "$f" ] && [ ! -L "$f" ] && [ ! -e "$f.debian" ]; then cp -a "$f" "$f.debian"; fi
+      dpkg-divert --package "$PKG" --no-rename --add --divert "$f.debian" "$f" >/dev/null
+    fi
+  done
+fi
+exit 0

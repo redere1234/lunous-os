@@ -1,0 +1,4 @@
+#!/bin/sh
+# toggle the rofi app launcher
+pkill -x rofi && exit 0
+exec rofi -show drun -show-icons

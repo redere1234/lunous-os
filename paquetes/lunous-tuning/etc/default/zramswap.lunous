@@ -1,0 +1,4 @@
+# Lunous OS (lunous-tuning): swap comprimida en RAM
+ALGO=zstd
+PERCENT=50
+PRIORITY=100

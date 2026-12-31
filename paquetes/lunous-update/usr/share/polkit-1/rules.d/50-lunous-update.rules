@@ -1,0 +1,8 @@
+// Lunous OS: members of the sudo group may update the system from their own desktop session
+// without typing a password. The helper only installs from the signed apt sources or from
+// .lunous files signed with the Lunous key.
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.lunous.update" && subject.isInGroup("sudo") && subject.local && subject.active) {
+        return polkit.Result.YES;
+    }
+});

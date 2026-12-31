@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Instalar actualización de Lunous
+Comment=Instalar una actualización sin conexión (.lunous)
+Exec=lunous-update --gui %f
+Icon=system-software-update
+Terminal=false
+NoDisplay=true
+MimeType=application/x-lunous-update;

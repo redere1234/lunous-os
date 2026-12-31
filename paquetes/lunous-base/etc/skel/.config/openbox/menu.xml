@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openbox_menu xmlns="http://openbox.org/3.4/menu">
+  <menu id="root-menu" label="Lunous OS">
+    <separator label="Lunous OS"/>
+    <item label="Aplicaciones…" icon="/usr/share/icons/Papirus-Dark/16x16/apps/applications-all.svg"><action name="Execute"><command>lunous-launcher</command></action></item>
+    <separator/>
+    <item label="Navegador web" icon="/usr/share/icons/Papirus-Dark/16x16/apps/firefox-esr.svg"><action name="Execute"><command>firefox-esr</command></action></item>
+    <item label="Terminal" icon="/usr/share/icons/Papirus-Dark/16x16/apps/utilities-terminal.svg"><action name="Execute"><command>x-terminal-emulator</command></action></item>
+    <item label="Archivos" icon="/usr/share/icons/Papirus-Dark/16x16/apps/system-file-manager.svg"><action name="Execute"><command>pcmanfm</command></action></item>
+    <separator/>
+    <menu id="lunous-settings" label="Configuración">
+      <item label="Red"><action name="Execute"><command>nm-connection-editor</command></action></item>
+      <item label="Sonido"><action name="Execute"><command>pavucontrol</command></action></item>
+      <item label="Teclado: Latinoamericano"><action name="Execute"><command>setxkbmap -layout latam,us -option grp:alt_shift_toggle</command></action></item>
+      <item label="Teclado: Inglés (EE. UU.)"><action name="Execute"><command>setxkbmap -layout us,latam -option grp:alt_shift_toggle</command></action></item>
+      <item label="Recargar escritorio"><action name="Reconfigure"/><action name="Execute"><command>killall -SIGUSR1 tint2</command></action></item>
+    </menu>
+    <item label="Actualizar Lunous" icon="/usr/share/icons/Papirus-Dark/16x16/apps/system-software-update.svg"><action name="Execute"><command>lunous-update --gui</command></action></item>
+    <separator/>
+    <item label="Salir…" icon="/usr/share/icons/Papirus-Dark/16x16/actions/system-shutdown.svg"><action name="Execute"><command>lunous-power</command></action></item>
+  </menu>
+</openbox_menu>

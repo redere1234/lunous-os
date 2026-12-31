@@ -1,0 +1,72 @@
+name: Comprobar pull request
+
+# Construye y prueba los paquetes de un pull request. No publica nada ni usa secretos.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  paquetes:
+    name: Paquetes
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    steps:
+      - name: Herramientas
+        run: |
+          apt-get update -q
+          apt-get install -y -q --no-install-recommends git ca-certificates dpkg-dev apt-utils gnupg gpgv xz-utils \
+            shellcheck curl
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Sintaxis de los scripts
+        run: |
+          set -e
+          for f in *.sh herramientas/*.sh paquetes/*/usr/bin/* paquetes/*/usr/libexec/*/* paquetes/*/DEBIAN/*inst paquetes/*/DEBIAN/*rm; do
+            [ -f "$f" ] || continue
+            head -1 "$f" | grep -q '^#!' || continue
+            if head -1 "$f" | grep -q bash; then bash -n "$f"; else sh -n "$f"; fi
+          done
+          shellcheck -S error herramientas/*.sh paquetes/lunous-update/usr/bin/lunous-update paquetes/lunous-update/usr/libexec/lunous-update/lunous-update-root
+      - name: Construir paquetes .deb
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          ./herramientas/construir-debs.sh dist
+          for d in dist/*.deb; do echo "== $d"; dpkg-deb -I "$d" | sed -n '/Package:/,/Description:/p'; done
+      - name: ¿Se subió la versión?
+        run: |
+          curl -fsSL https://redere1234.github.io/lunous-os/dists/trixie/main/binary-amd64/Packages -o publicado || { echo "Repositorio no disponible; se omite"; exit 0; }
+          for d in dist/*.deb; do
+            n=$(dpkg-deb -f "$d" Package); v=$(dpkg-deb -f "$d" Version)
+            if awk -v n="$n" -v v="$v" '$1=="Package:"{p=$2} $1=="Version:"&&p==n&&$2==v{f=1} END{exit !f}' publicado; then
+              if ! git diff --quiet "origin/${GITHUB_BASE_REF}" -- "paquetes/$n"; then
+                echo "::warning::$n cambió pero su versión $v ya está publicada: sube Version en paquetes/$n/DEBIAN/control o no se publicará."
+              fi
+            fi
+          done
+      - name: Instalar los paquetes (prueba)
+        run: |
+          apt-get install -y -q --no-install-recommends ./dist/*.deb
+          dpkg -l 'lunous-*'
+          dpkg-divert --list | grep lunous
+          readlink /etc/issue /etc/default/zramswap /etc/lightdm/lightdm-gtk-greeter.conf
+          lunous-update --version
+      - name: Formato .lunous con una llave de prueba
+        run: |
+          export GNUPGHOME=$(mktemp -d)
+          gpg --batch --passphrase '' --quick-generate-key "Prueba <prueba@example.com>" ed25519 sign never
+          gpg --armor --export-secret-keys > /tmp/prueba.asc; gpg --export > /tmp/prueba.gpg
+          LUNOUS_GPG_KEY_FILE=/tmp/prueba.asc ./herramientas/crear-lunous.sh -n prueba -v 0 -o /tmp/p.lunous dist/lunous-tuning_*.deb
+          gpgv --keyring /tmp/prueba.gpg --output - /tmp/p.lunous | tar -xO manifiesto
+          python3 -c "d=bytearray(open('/tmp/p.lunous','rb').read()); d[len(d)//2]^=1; open('/tmp/mal.lunous','wb').write(d)" 2>/dev/null || \
+            { cp /tmp/p.lunous /tmp/mal.lunous; printf 'X' | dd of=/tmp/mal.lunous bs=1 seek=2000 conv=notrunc; }
+          if gpgv --keyring /tmp/prueba.gpg --output /dev/null /tmp/mal.lunous; then echo "::error::un .lunous alterado pasó la verificación"; exit 1; fi
+          echo "OK: el archivo alterado se rechaza"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paquetes-pr-${{ github.event.pull_request.number }}
+          path: dist/*.deb
+          retention-days: 7

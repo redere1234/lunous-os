@@ -1,0 +1,37 @@
+[global]
+    monitor = 0
+    follow = mouse
+    width = (280, 360)
+    height = 120
+    origin = bottom-right
+    offset = 14x48
+    progress_bar = true
+    progress_bar_frame_width = 0
+    highlight = "#967cf6"
+    padding = 12
+    horizontal_padding = 14
+    frame_width = 1
+    frame_color = "#3a4175"
+    separator_color = frame
+    corner_radius = 10
+    font = DejaVu Sans 10
+    markup = full
+    format = "<b>%s</b>\n%b"
+    icon_position = left
+    max_icon_size = 48
+    icon_theme = Papirus-Dark
+    enable_recursive_icon_lookup = true
+    mouse_left_click = close_current
+[urgency_low]
+    background = "#161b33f0"
+    foreground = "#d6dbea"
+    timeout = 4
+[urgency_normal]
+    background = "#161b33f0"
+    foreground = "#d6dbea"
+    timeout = 7
+[urgency_critical]
+    background = "#2a1530f0"
+    foreground = "#ffffff"
+    frame_color = "#c0506a"
+    timeout = 0

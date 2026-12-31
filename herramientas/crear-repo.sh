@@ -1,0 +1,40 @@
+#!/bin/bash
+# crear-repo.sh DIR_SITIO paquete.deb...  -> adds the packages to the apt repository in DIR_SITIO
+# (GitHub Pages tree) and re-signs it (InRelease + Release.gpg). A version that is already
+# published is never replaced, so clients never see two different files with the same version.
+set -euo pipefail
+HERE=$(cd "$(dirname "$0")/.." && pwd)
+SITE=$(realpath -m "$1"); shift
+. "$HERE/herramientas/firma.sh"; lunous_firma_preparar
+SUITE=trixie; COMP=main
+mkdir -p "$SITE/pool/$COMP" "$SITE/dists/$SUITE/$COMP/binary-amd64"
+NUEVOS=0
+for deb in "$@"; do
+  n=$(dpkg-deb -f "$deb" Package); v=$(dpkg-deb -f "$deb" Version); a=$(dpkg-deb -f "$deb" Architecture)
+  dst="$SITE/pool/$COMP/${n:0:1}/$n/${n}_${v}_${a}.deb"
+  if [ -e "$dst" ]; then
+    cmp -s "$deb" "$dst" || echo "AVISO: $n $v ya está publicado; se conserva el archivo publicado (sube la versión para cambiarlo)."
+    continue
+  fi
+  mkdir -p "$(dirname "$dst")"; cp "$deb" "$dst"; echo "publicado: $n $v"; NUEVOS=$((NUEVOS+1))
+done
+if [ "$NUEVOS" = 0 ] && [ -f "$SITE/dists/$SUITE/InRelease" ] && [ -z "${LUNOUS_FORZAR:-}" ]; then
+  echo "sin paquetes nuevos: el repositorio no cambia (LUNOUS_FORZAR=1 para volver a firmarlo)"; exit 0
+fi
+cd "$SITE"
+apt-ftparchive packages "pool/$COMP" > "dists/$SUITE/$COMP/binary-amd64/Packages"
+gzip -9nkf "dists/$SUITE/$COMP/binary-amd64/Packages"; xz -9kf "dists/$SUITE/$COMP/binary-amd64/Packages"
+apt-ftparchive \
+  -o APT::FTPArchive::Release::Origin="Lunous OS" -o APT::FTPArchive::Release::Label="Lunous OS" \
+  -o APT::FTPArchive::Release::Suite=$SUITE -o APT::FTPArchive::Release::Codename=$SUITE \
+  -o APT::FTPArchive::Release::Architectures="amd64 all" -o APT::FTPArchive::Release::Components=$COMP \
+  -o APT::FTPArchive::Release::Description="Paquetes de Lunous OS" \
+  release "dists/$SUITE" > /tmp/lunous-Release.$$
+mv /tmp/lunous-Release.$$ "dists/$SUITE/Release"
+rm -f "dists/$SUITE/InRelease" "dists/$SUITE/Release.gpg"
+lunous_gpg --clearsign -o "dists/$SUITE/InRelease" "dists/$SUITE/Release"
+lunous_gpg --armor --detach-sign -o "dists/$SUITE/Release.gpg" "dists/$SUITE/Release"
+gpg --export "$LUNOUS_FPR" > lunous-archive-keyring.gpg; gpg --armor --export "$LUNOUS_FPR" > lunous-archive-keyring.asc
+touch .nojekyll
+cp "$HERE/herramientas/index.html" index.html 2>/dev/null || true
+echo "repositorio listo en $SITE ($(find pool -name '*.deb' | wc -l) paquetes)"

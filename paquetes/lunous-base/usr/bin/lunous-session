@@ -1,0 +1,32 @@
+#!/bin/sh
+# Lunous OS: starts the desktop pieces once Openbox is up.
+# Theme settings: /etc/lunous/tema.conf (package lunous-themes), user override ~/.config/lunous/tema.conf
+FONDO=/usr/share/backgrounds/lunous/lunous-wallpaper.png
+[ -r /etc/lunous/tema.conf ] && . /etc/lunous/tema.conf
+[ -r "$HOME/.config/lunous/tema.conf" ] && . "$HOME/.config/lunous/tema.conf"
+[ -r "$FONDO" ] || FONDO=/usr/share/backgrounds/lunous/lunous-wallpaper.png
+xwallpaper --zoom "$FONDO" &
+xset s 600 600 &
+# user services (update notifier) can reach this display
+dbus-update-activation-environment --systemd DISPLAY XAUTHORITY 2>/dev/null &
+command -v xcape >/dev/null && xcape -e 'Super_L=Alt_L|F1' &
+# compositor: skipped in virtual machines and when ~/.config/lunous/no-compositor exists
+if [ ! -e "$HOME/.config/lunous/no-compositor" ] && ! systemd-detect-virt -q; then
+  picom -b --config "$HOME/.config/picom/picom.conf" &
+fi
+# live session only: add the installer to the user's own menu (the packaged /etc/skel stays pristine)
+if [ -d /run/live/medium ] && [ -x /usr/local/bin/lunous-install ]; then
+  M="$HOME/.config/openbox/menu.xml"
+  if [ -f "$M" ] && ! grep -q lunous-install "$M"; then
+    sed -i 's#^\(    <item label="Actualizar Lunous".*\)#    <item label="Instalar Lunous OS" icon="/usr/share/pixmaps/lunous-logo.png"><action name="Execute"><command>lunous-install</command></action></item>\n\1#' "$M"
+    openbox --reconfigure 2>/dev/null
+  fi
+fi
+lunous-panel &
+dunst &
+nm-applet &
+lxpolkit &
+xdg-user-dirs-update &
+if [ -d /run/live/medium ]; then
+  (sleep 6; notify-send -i lunous-logo "Bienvenido a Lunous OS" "Sesión en vivo. Para instalar en el disco usa «Instalar Lunous OS» en el panel o en el menú (clic derecho).") &
+fi

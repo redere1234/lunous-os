@@ -1,0 +1,9 @@
+[Unit]
+Description=Lunous OS: revisar el aviso de actualizaciones
+
+[Timer]
+OnStartupSec=15min
+OnUnitActiveSec=6h
+
+[Install]
+WantedBy=timers.target

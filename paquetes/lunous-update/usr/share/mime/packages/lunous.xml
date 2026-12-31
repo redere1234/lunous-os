@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-lunous-update">
+    <comment>Lunous OS update</comment>
+    <comment xml:lang="es">Actualización de Lunous OS</comment>
+    <generic-icon name="system-software-update"/>
+    <glob pattern="*.lunous"/>
+  </mime-type>
+</mime-info>

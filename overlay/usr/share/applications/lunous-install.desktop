@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Instalar Lunous OS
+Comment=Instalar Lunous OS en el disco
+Exec=lunous-install
+Icon=system-software-install
+Terminal=false
+Categories=System;

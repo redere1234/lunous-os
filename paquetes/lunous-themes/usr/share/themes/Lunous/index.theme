@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Lunous
+Comment=Lunous OS night theme
+[X-GNOME-Metatheme]
+GtkTheme=Lunous
+MetacityTheme=Lunous
+IconTheme=Papirus-Dark

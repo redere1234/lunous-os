@@ -1,0 +1,17 @@
+# --- base / live ---
+linux-image-amd64 initramfs-tools live-boot live-config live-config-systemd systemd-sysv dbus dbus-user-session
+sudo user-setup locales tzdata keyboard-configuration console-setup ca-certificates zram-tools
+polkitd pkexec udisks2 gvfs upower
+# --- firmware for ~2010 laptops ---
+firmware-linux-free firmware-iwlwifi firmware-realtek firmware-atheros firmware-misc-nonfree firmware-brcm80211 intel-microcode
+# --- network / audio ---
+network-manager network-manager-gnome wpasupplicant
+pipewire pipewire-pulse pipewire-alsa wireplumber pavucontrol
+# --- X / desktop ---
+xserver-xorg-core xserver-xorg-input-libinput xserver-xorg-video-vesa xserver-xorg-video-fbdev xauth x11-xserver-utils x11-xkb-utils xdg-utils xdg-user-dirs libgl1-mesa-dri
+lightdm lightdm-gtk-greeter openbox tint2 rofi dunst libnotify-bin picom lxpolkit
+lxterminal pcmanfm papirus-icon-theme librsvg2-common fonts-dejavu-core brightnessctl fastfetch
+# --- browser ---
+firefox-esr firefox-esr-l10n-es-es
+# --- installer ---
+e2fsprogs dosfstools squashfs-tools qml6-module-qtquick qml6-module-qtquick-window qml6-module-qtqml-workerscript calamares calamares-settings-debian grub-pc-bin grub-efi-amd64-bin grub-common efibootmgr os-prober cryptsetup rsync

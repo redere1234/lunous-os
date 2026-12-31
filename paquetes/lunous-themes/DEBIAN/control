@@ -1,0 +1,13 @@
+Package: lunous-themes
+Version: 1.0.3
+Architecture: all
+Maintainer: Lunous OS <ckrisalex3@gmail.com>
+Section: misc
+Priority: optional
+Depends: papirus-icon-theme, lightdm-gtk-greeter
+Homepage: https://github.com/redere1234/lunous-os
+Description: Lunous OS - temas y fondos
+ Fondos de pantalla, tema GTK/Openbox «Lunous», carpetas violeta de Papirus,
+ aspecto de la pantalla de inicio de sesión (LightDM) y ajustes GTK
+ iniciales del usuario. El fondo predeterminado se elige en
+ /etc/lunous/tema.conf (cada usuario puede usar ~/.config/lunous/tema.conf).

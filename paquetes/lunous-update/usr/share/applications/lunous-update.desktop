@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Actualizar Lunous
+GenericName=Actualizaciones del sistema
+Comment=Buscar e instalar actualizaciones de Lunous OS y Debian
+Exec=lunous-update --gui
+Icon=system-software-update
+Terminal=false
+Categories=System;Settings;
+Keywords=actualizar;actualizaciones;update;paquetes;lunous;

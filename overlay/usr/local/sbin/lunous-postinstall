@@ -1,0 +1,14 @@
+#!/bin/sh
+# Lunous OS: run by Calamares (shellprocess@lunous) inside the installed system.
+# Removes live-only bits that are not part of any package.
+rm -f /usr/share/applications/lunous-install.desktop /usr/local/bin/lunous-install
+for f in /home/*/.config/tint2/tint2rc /home/*/.config/openbox/menu.xml; do
+  [ -f "$f" ] && sed -i '/lunous-install/d' "$f"
+done
+rm -f /etc/sudoers.d/live* /etc/lightdm/lightdm.conf.d/*live* /etc/live/config.conf.d/* 2>/dev/null
+# Debian sources: Calamares (sources-final) writes /etc/apt/sources.list later, so drop the build-time
+# duplicate. The Lunous repository (/etc/apt/sources.list.d/lunous.sources, package lunous-base) and its
+# keyring (/usr/share/keyrings/lunous-archive-keyring.gpg) are KEPT.
+rm -f /etc/apt/sources.list.d/0000lunous-sources.list /etc/apt/sources.list.d/debian.sources
+rm -f /usr/local/sbin/lunous-postinstall
+exit 0

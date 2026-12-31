@@ -1,0 +1,8 @@
+[Unit]
+Description=Lunous OS: avisar si hay actualizaciones
+ConditionPathExists=/var/lib/lunous-update/pendientes
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/lunous-update --notificar
+TimeoutStartSec=5min

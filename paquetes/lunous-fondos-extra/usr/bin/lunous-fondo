@@ -1,0 +1,12 @@
+#!/bin/sh
+# lunous-fondo [IMAGEN]: change the desktop wallpaper (saved in ~/.config/lunous/tema.conf)
+D=/usr/share/backgrounds/lunous
+f=${1:-}
+if [ -z "$f" ]; then
+  f=$(yad --file --title="Cambiar fondo" --window-icon=preferences-desktop-wallpaper --center --width=760 --height=480 \
+      --filename="$D/" --add-preview --file-filter="Imágenes | *.png *.jpg *.jpeg *.webp" 2>/dev/null) || exit 0
+fi
+[ -r "$f" ] || { echo "No se puede leer: $f" >&2; exit 1; }
+mkdir -p "$HOME/.config/lunous"
+printf '# elegido con lunous-fondo\nFONDO=%s\n' "$f" > "$HOME/.config/lunous/tema.conf"
+xwallpaper --zoom "$f"

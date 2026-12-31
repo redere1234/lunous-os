@@ -1,0 +1,173 @@
+#!/bin/bash
+# lunous-update: actualizaciones de Lunous OS (en línea desde el repositorio de Lunous y Debian,
+# o sin conexión desde un archivo .lunous firmado). Interfaz de terminal y gráfica (yad).
+set -u
+VERSION=1.0.2
+ROOTH=/usr/libexec/lunous-update/lunous-update-root
+KEYRING=/usr/share/keyrings/lunous-archive-keyring.gpg
+STATE=/var/lib/lunous-update
+LISTA=$STATE/pendientes
+ICON=system-software-update
+TITLE="Actualizar Lunous"
+
+ayuda() {
+  cat <<EOF
+Uso: lunous-update [OPCIÓN] [ARCHIVO.lunous]
+
+  (sin opciones)          buscar actualizaciones (en terminal) o abrir la ventana
+  -b, --buscar            buscar actualizaciones y listar las disponibles
+  -a, --actualizar        instalar todas las actualizaciones (Debian y Lunous)
+  -i, --instalar ARCHIVO  instalar una actualización sin conexión (.lunous)
+  ARCHIVO.lunous          igual que --instalar
+  -v, --verificar ARCHIVO solo comprobar la firma y mostrar el contenido
+  -g, --gui [ARCHIVO]     abrir la ventana «Actualizar Lunous»
+  -y, --si                no preguntar (con --actualizar o --instalar)
+      --notificar         avisar en el escritorio si hay actualizaciones (temporizador)
+  -V, --version           versión
+EOF
+}
+
+como_root() { if [ "$(id -u)" = 0 ]; then "$ROOTH" "$@"; else pkexec "$ROOTH" "$@"; fi; }
+
+lista_txt() {
+  [ -s "$LISTA" ] || { echo "Tu sistema está al día."; return; }
+  printf '%-34s %-22s %-22s %s\n' "PAQUETE" "INSTALADA" "NUEVA" "ORIGEN"
+  while IFS=$'\t' read -r p o n s; do printf '%-34s %-22s %-22s %s\n' "$p" "$o" "$n" "$s"; done < "$LISTA"
+}
+cuantas() { grep -c . "$LISTA" 2>/dev/null || echo 0; }
+
+confirmar() { [ "$SI" = 1 ] && return 0; read -r -p "$1 [S/n] " r; case "${r,,}" in ""|s|si|sí|y|yes) return 0;; *) return 1;; esac; }
+
+# user-side signature check (no root needed); prints the manifest
+verificar() {
+  local f=$1 t; [ -f "$f" ] || { echo "No se encuentra: $f" >&2; return 2; }
+  t=$(mktemp -d); trap 'rm -rf "$t"' RETURN
+  if ! gpgv --keyring "$KEYRING" --output "$t/c.tar" "$f" >"$t/log" 2>&1; then
+    echo "FIRMA NO VÁLIDA: el archivo fue modificado o no lo publicó Lunous." >&2; sed 's/^gpgv: /  /' "$t/log" >&2; return 3
+  fi
+  tar -xOf "$t/c.tar" manifiesto 2>/dev/null || { echo "El archivo no tiene manifiesto." >&2; return 4; }
+}
+
+cli_buscar() { como_root refresh || return; echo; lista_txt; }
+cli_actualizar() {
+  como_root refresh >/dev/null || return
+  [ "$(cuantas)" -gt 0 ] || { echo "Tu sistema está al día."; return 0; }
+  lista_txt; echo
+  confirmar "¿Instalar $(cuantas) actualización(es)?" || return 1
+  como_root upgrade
+}
+cli_instalar() {
+  local f; f=$(readlink -f -- "$1")
+  echo "Archivo: $f"; verificar "$f" || return $?
+  echo; confirmar "¿Instalar esta actualización?" || return 1
+  como_root install "$f"
+}
+
+# ---------------- desktop notification (user timer) ----------------
+notificar() {
+  [ -s "$LISTA" ] || exit 0
+  local n l key last; n=$(cuantas); l=$(grep -c $'\tLunous$' "$LISTA")
+  key=$(md5sum < "$LISTA" | cut -c1-32); mkdir -p "$HOME/.cache/lunous-update"; last="$HOME/.cache/lunous-update/avisado"
+  # same list already announced in the last 24 h: stay quiet
+  if [ -f "$last" ] && [ "$(cat "$last")" = "$key" ] && [ -n "$(find "$last" -mmin -1440)" ]; then exit 0; fi
+  echo "$key" > "$last"
+  local a; a=$(notify-send -a "$TITLE" -i "$ICON" -A abrir="Abrir" "Actualizaciones disponibles" \
+        "Hay $n actualización(es) ($l de Lunous). Ábrelas con «Actualizar Lunous»." 2>/dev/null)
+  [ "$a" = abrir ] && setsid -f lunous-update --gui >/dev/null 2>&1
+  exit 0
+}
+
+# ---------------- GUI (yad) ----------------
+Y=(yad --window-icon="$ICON" --title="$TITLE" --center)
+gui_run() {  # gui_run "texto" refresh|upgrade|install [archivo]
+  local txt=$1 auto=""; shift
+  [ "$1" = refresh ] && auto=--auto-close
+  local rcf; rcf=$(mktemp)
+  { como_root "$@" 2>&1; echo $? > "$rcf"; } | stdbuf -oL sed -u 's/^/#/' | \
+    "${Y[@]}" --progress --pulsate --width=560 --text="<b>$txt</b>" --enable-log="Detalles" --log-expanded \
+      --log-height=220 $auto --button="Cerrar!window-close:0" 2>/dev/null
+  local rc; rc=$(cat "$rcf" 2>/dev/null); rm -f "$rcf"; return "${rc:-1}"
+}
+gui_lista() {
+  if [ ! -s "$LISTA" ]; then
+    "${Y[@]}" --image=lunous-logo --width=380 --text="<b>Tu sistema está al día.</b>\n\nNo hay actualizaciones pendientes." --button="Aceptar!gtk-ok:0" 2>/dev/null
+    return 0
+  fi
+  local rows=() p o n s
+  while IFS=$'\t' read -r p o n s; do rows+=("$p" "$o" "$n" "$s"); done < "$LISTA"
+  "${Y[@]}" --list --width=640 --height=380 --no-selection \
+    --text="<b>Hay $(cuantas) actualización(es) disponible(s)</b> ($(grep -c $'\tLunous$' "$LISTA") de Lunous)" \
+    --column="Paquete" --column="Instalada" --column="Nueva" --column="Origen" "${rows[@]}" \
+    --button="Actualizar todo!$ICON:3" --button="Cerrar!window-close:1" >/dev/null 2>&1
+  [ $? = 3 ] && gui_actualizar
+}
+gui_buscar() { gui_run "Buscando actualizaciones…" refresh; gui_lista; }
+gui_actualizar() {
+  if gui_run "Instalando actualizaciones de Debian y Lunous…" upgrade; then
+    "${Y[@]}" --image=lunous-logo --width=380 --text="<b>Actualización completada.</b>\n\nLunous OS está al día." --button="Aceptar!gtk-ok:0" 2>/dev/null
+  else
+    "${Y[@]}" --image=dialog-error --width=400 --text="<b>La actualización no terminó bien.</b>\n\nRevisa los detalles e inténtalo de nuevo." --button="Aceptar!gtk-ok:0" 2>/dev/null
+  fi
+}
+gui_archivo() {
+  local f=${1:-}
+  if [ -z "$f" ]; then
+    f=$("${Y[@]}" --file --width=720 --height=480 --text="Elige una actualización de Lunous (.lunous)" \
+        --file-filter="Actualizaciones de Lunous | *.lunous" --file-filter="Todos los archivos | *" 2>/dev/null) || return 0
+  fi
+  f=$(readlink -f -- "$f"); local man
+  if ! man=$(verificar "$f" 2>&1); then
+    "${Y[@]}" --image=dialog-error --width=460 --text="<b>No se puede instalar $(basename -- "$f")</b>\n\nLa firma no es válida: el archivo fue modificado o no lo publicó Lunous.\nNo se instaló nada." --button="Aceptar!gtk-ok:0" 2>/dev/null
+    return 3
+  fi
+  printf '%s\n' "$man" | "${Y[@]}" --text-info --width=560 --height=360 --image=lunous-logo \
+    --text="<b>Firma de Lunous verificada ✔</b>\n$(basename -- "$f")" \
+    --button="Instalar!$ICON:0" --button="Cancelar!window-close:1" >/dev/null 2>&1 || return 0
+  if gui_run "Instalando $(basename -- "$f")…" install "$f"; then
+    "${Y[@]}" --image=lunous-logo --width=380 --text="<b>Actualización instalada.</b>" --button="Aceptar!gtk-ok:0" 2>/dev/null
+  else
+    "${Y[@]}" --image=dialog-error --width=400 --text="<b>No se pudo instalar la actualización.</b>\n\nRevisa los detalles." --button="Aceptar!gtk-ok:0" 2>/dev/null
+  fi
+}
+gui_main() {
+  [ -n "${1:-}" ] && { gui_archivo "$1"; return; }
+  while :; do
+    local ver ult n
+    ver=$(. /etc/os-release; echo "$PRETTY_NAME")
+    if [ -f "$STATE/ultima-busqueda" ]; then ult=$(date -d "@$(cat "$STATE/ultima-busqueda")" '+%d/%m/%Y %H:%M'); n="$(cuantas) pendiente(s)"
+    else ult="nunca"; n="—"; fi
+    "${Y[@]}" --image=lunous-logo --width=480 \
+      --text="<big><b>Actualizar Lunous</b></big>\n\n$ver\nÚltima búsqueda: $ult\nActualizaciones: $n" \
+      --button="Buscar actualizaciones!view-refresh:2" --button="Actualizar todo!$ICON:3" \
+      --button="Instalar desde archivo…!document-open:4" --button="Cerrar!window-close:1" 2>/dev/null
+    case $? in 2) gui_buscar ;; 3) gui_actualizar ;; 4) gui_archivo ;; *) return 0 ;; esac
+  done
+}
+
+SI=0; ACCION=""; ARG=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -h|--help|--ayuda) ayuda; exit 0 ;;
+    -V|--version) echo "lunous-update $VERSION"; exit 0 ;;
+    -y|--si|--yes) SI=1 ;;
+    -b|--buscar|--check) ACCION=buscar ;;
+    -a|--actualizar|--upgrade) ACCION=actualizar ;;
+    -i|--instalar|--install) ACCION=instalar; ARG=${2:-}; shift ;;
+    -v|--verificar|--verify) ACCION=verificar; ARG=${2:-}; shift ;;
+    -g|--gui) ACCION=gui ;;
+    --notificar) ACCION=notificar ;;
+    -*) echo "Opción desconocida: $1" >&2; ayuda >&2; exit 2 ;;
+    *) ARG=$1; [ -z "$ACCION" ] && ACCION=instalar ;;
+  esac
+  shift
+done
+if [ -z "$ACCION" ]; then [ -t 1 ] && ACCION=buscar || ACCION=gui; fi
+case "$ACCION" in
+  buscar) cli_buscar ;;
+  actualizar) cli_actualizar ;;
+  instalar) [ -n "$ARG" ] || { echo "Falta el archivo .lunous" >&2; exit 2; }
+            if [ -t 0 ] || [ "$SI" = 1 ]; then cli_instalar "$ARG"; else gui_archivo "$ARG"; fi ;;
+  verificar) verificar "$ARG" ;;
+  notificar) notificar ;;
+  gui) gui_main "$ARG" ;;
+esac

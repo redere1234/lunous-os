@@ -1,0 +1,17 @@
+/* Lunous night palette for Calamares */
+QWidget { background-color: #161b33; color: #d6dbea; }
+QLabel { background: transparent; }
+QPushButton { background-color: #1f2544; border: 1px solid #2c3360; border-radius: 6px; padding: 5px 14px; color: #d6dbea; }
+QPushButton:hover { border-color: #967cf6; }
+QPushButton:pressed, QPushButton:checked { background-color: #967cf6; color: #0d1124; }
+QPushButton:disabled { color: #4a5180; border-color: #1f2544; }
+QLineEdit, QComboBox, QSpinBox, QListView, QTreeView, QTableView, QTextBrowser, QPlainTextEdit, QListWidget {
+  background-color: #10152b; color: #d6dbea; border: 1px solid #2c3360; border-radius: 6px;
+  selection-background-color: #967cf6; selection-color: #0d1124; }
+QComboBox QAbstractItemView { background-color: #131830; color: #d6dbea; selection-background-color: #967cf6; selection-color: #0d1124; }
+QRadioButton, QCheckBox { background: transparent; }
+QProgressBar { background-color: #10152b; border: 1px solid #2c3360; border-radius: 6px; text-align: center; }
+QProgressBar::chunk { background-color: #967cf6; border-radius: 6px; }
+QScrollBar:vertical { background: transparent; width: 10px; }
+QScrollBar::handle:vertical { background: #3a4175; border-radius: 5px; min-height: 20px; }
+#sidebarApp, #sidebarMenuApp { background-color: #0d1124; }

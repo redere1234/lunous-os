@@ -1,0 +1,99 @@
+#!/bin/bash
+# lunous-update-root: privileged half of lunous-update. Runs as root (pkexec or sudo).
+#   refresh            apt update + write the list of pending updates
+#   upgrade            apt update + full-upgrade (Debian and Lunous)
+#   install FILE       verify a .lunous file with the Lunous keyring and install its packages
+# It only installs software from the configured, signed apt sources or from a .lunous
+# file signed with the Lunous key, so polkit can allow it for the sudo group without a password.
+set -u
+export DEBIAN_FRONTEND=noninteractive PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export LANG=${LANG:-es_DO.UTF-8}
+KEYRING=/usr/share/keyrings/lunous-archive-keyring.gpg
+STATE=/var/lib/lunous-update
+CACHE=/var/cache/lunous-update
+APTOPTS=(-o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold -o Dpkg::Use-Pty=0 -o APT::Color=0 -o quiet=1)
+
+die() { echo "ERROR: $*"; exit "${2:-1}"; }
+[ "$(id -u)" = 0 ] || die "se necesitan permisos de administrador"
+mkdir -p "$STATE" "$CACHE"; chmod 755 "$STATE"; chmod 700 "$CACHE"
+
+# pending updates, one per line: package<TAB>installed<TAB>new<TAB>Lunous|Debian
+pendientes() {
+  apt-get -s -o Debug::NoLocking=1 -o APT::Color=0 full-upgrade 2>/dev/null | awk '
+    /^Inst / {
+      name=$2; old="nuevo"
+      if ($3 ~ /^\[/) { old=$3; gsub(/[\[\]]/, "", old) }
+      rest=substr($0, index($0, "(") + 1); split(rest, a, " ")
+      src=(rest ~ /Lunous/) ? "Lunous" : "Debian"
+      printf "%s\t%s\t%s\t%s\n", name, old, a[1], src
+    }'
+}
+guardar() {
+  pendientes > "$STATE/pendientes.tmp" && mv -f "$STATE/pendientes.tmp" "$STATE/pendientes"
+  chmod 644 "$STATE/pendientes"; date +%s > "$STATE/ultima-busqueda"
+}
+resumen() {
+  local n l; n=$(grep -c . "$STATE/pendientes" 2>/dev/null); l=$(grep -c $'\tLunous$' "$STATE/pendientes" 2>/dev/null)
+  echo "Actualizaciones disponibles: ${n:-0} (Lunous: ${l:-0}, Debian: $(( ${n:-0} - ${l:-0} )))"
+}
+
+cmd_refresh() {
+  echo "Buscando actualizaciones…"
+  apt-get "${APTOPTS[@]}" update 2>&1; local rc=${PIPESTATUS[0]}
+  guardar; resumen
+  [ "$rc" = 0 ] || echo "AVISO: no se pudo consultar algún repositorio (¿sin conexión?). La lista puede estar incompleta."
+  return 0
+}
+
+cmd_upgrade() {
+  echo "Actualizando la lista de paquetes…"
+  apt-get "${APTOPTS[@]}" update 2>&1 || echo "AVISO: no se pudo consultar algún repositorio (¿sin conexión?)."
+  echo "Instalando actualizaciones…"
+  apt-get "${APTOPTS[@]}" -y full-upgrade 2>&1; local rc=${PIPESTATUS[0]}
+  guardar
+  if [ "$rc" = 0 ]; then echo "Listo: el sistema está actualizado."; else echo "ERROR: apt terminó con código $rc."; fi
+  return "$rc"
+}
+
+cmd_install() {
+  local src=${1:-}; [ -n "$src" ] && [ -f "$src" ] || die "no se encuentra el archivo: $src" 2
+  [ -r "$KEYRING" ] || die "falta la llave de Lunous ($KEYRING)" 2
+  local w; w=$(mktemp -d "$CACHE/archivo.XXXXXX") || die "no se pudo crear un directorio temporal"
+  trap 'rm -rf "$w"' EXIT
+  chmod 755 "$w"
+  # work on a private copy so the file cannot change between the check and the install
+  cp -- "$src" "$w/paquete.lunous" || die "no se pudo leer el archivo" 2
+  echo "Comprobando la firma de $(basename -- "$src")…"
+  if ! gpgv --keyring "$KEYRING" --output "$w/contenido.tar" "$w/paquete.lunous" >"$w/gpgv.log" 2>&1; then
+    sed 's/^gpgv: /  /' "$w/gpgv.log"
+    die "la firma NO es válida: el archivo fue modificado o no lo publicó Lunous. No se instaló nada." 3
+  fi
+  grep -E 'Good signature|Firma correcta' "$w/gpgv.log" | sed 's/^gpgv: */  /'
+  mkdir "$w/x"
+  tar -xf "$w/contenido.tar" -C "$w/x" --no-same-owner --no-same-permissions 2>&1 || die "el contenido está dañado" 4
+  [ -f "$w/x/manifiesto" ] && [ -f "$w/x/SHA256SUMS" ] || die "falta el manifiesto del paquete" 4
+  ( cd "$w/x" && sha256sum --quiet --strict -c SHA256SUMS ) || die "las sumas SHA-256 no coinciden" 4
+  local debs=() f
+  while read -r _ f; do
+    [[ "$f" =~ ^paquetes/[A-Za-z0-9.+_~-]+\.deb$ ]] || die "nombre de archivo no permitido en el manifiesto: $f" 4
+    debs+=("$w/x/$f")
+  done < "$w/x/SHA256SUMS"
+  [ "${#debs[@]}" -gt 0 ] || die "el archivo no contiene paquetes" 4
+  echo "Contenido:"; sed 's/^/  /' "$w/x/manifiesto"
+  echo "Instalando ${#debs[@]} paquete(s)…"
+  apt-get "${APTOPTS[@]}" -y --no-download install "${debs[@]}" 2>&1; local rc=${PIPESTATUS[0]}
+  if [ "$rc" != 0 ]; then
+    echo "Reintentando con descarga de dependencias…"
+    apt-get "${APTOPTS[@]}" -y install "${debs[@]}" 2>&1; rc=${PIPESTATUS[0]}
+  fi
+  guardar
+  if [ "$rc" = 0 ]; then echo "Listo: actualización instalada."; else echo "ERROR: apt terminó con código $rc."; fi
+  return "$rc"
+}
+
+case "${1:-}" in
+  refresh) cmd_refresh ;;
+  upgrade) cmd_upgrade ;;
+  install) shift; cmd_install "$@" ;;
+  *) echo "uso: lunous-update-root refresh|upgrade|install ARCHIVO.lunous"; exit 2 ;;
+esac

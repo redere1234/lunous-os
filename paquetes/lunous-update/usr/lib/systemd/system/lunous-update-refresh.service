@@ -1,0 +1,11 @@
+[Unit]
+Description=Lunous OS: buscar actualizaciones (apt update)
+Documentation=man:apt-get(8)
+After=network-online.target
+ConditionACPower=true
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/lunous-update/lunous-update-root refresh
+Nice=19
+IOSchedulingClass=idle

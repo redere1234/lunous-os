@@ -1,0 +1,15 @@
+* {
+  night: #0d1124f2; surface: #161b33; raised: #1f2544; silver: #d6dbea; violet: #967cf6; dim: #6c7399;
+  background-color: transparent; text-color: @silver;
+}
+window { background-color: @night; border: 1px; border-color: #3a4175; border-radius: 14px; width: 560px; padding: 18px; location: center; }
+mainbox { spacing: 12px; children: [inputbar, listview]; }
+inputbar { background-color: @raised; border-radius: 10px; padding: 10px 14px; children: [prompt, entry]; spacing: 10px; }
+prompt { text-color: @violet; }
+entry { placeholder: "Buscar…"; placeholder-color: @dim; }
+listview { lines: 8; columns: 1; spacing: 4px; scrollbar: false; fixed-height: false; }
+element { padding: 8px 12px; border-radius: 8px; spacing: 12px; }
+element-icon { size: 24px; }
+element normal.normal, element alternate.normal { background-color: transparent; }
+element selected.normal { background-color: @violet; text-color: #0d1124; }
+element-text { text-color: inherit; vertical-align: 0.5; }

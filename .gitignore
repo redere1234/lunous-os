@@ -1,0 +1,11 @@
+# nunca subir llaves privadas ni artefactos de construcción
+*.asc
+!herramientas/*.asc
+lunous-keys/
+*private*
+dist/
+out/
+isowork/
+.sitio/
+/*.iso
+/*.lunous

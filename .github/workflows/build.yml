@@ -1,0 +1,116 @@
+name: Construir y publicar
+
+# - Cada lunes 08:00 UTC: reconstruye la ISO con las últimas actualizaciones de seguridad de Debian 13.
+# - Al hacer push a main (por ejemplo, al aceptar un pull request) y a mano (workflow_dispatch).
+# Publica los paquetes nuevos en el repositorio apt firmado (rama gh-pages -> GitHub Pages)
+# y la ISO + .sha256 en GitHub Releases. La firma usa el secreto LUNOUS_GPG_PRIVATE_KEY.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      iso:
+        description: "Construir también la ISO"
+        type: boolean
+        default: true
+  schedule:
+    - cron: "0 8 * * 1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar-lunous
+  cancel-in-progress: false
+
+jobs:
+  paquetes:
+    name: Paquetes y repositorio apt
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    steps:
+      - name: Herramientas
+        run: |
+          apt-get update -q
+          apt-get install -y -q --no-install-recommends git ca-certificates dpkg-dev apt-utils gnupg xz-utils
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Construir paquetes .deb
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          ./herramientas/construir-debs.sh dist
+          ls -l dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paquetes-deb
+          path: dist/*.deb
+          retention-days: 14
+      - name: Publicar en el repositorio apt firmado (gh-pages)
+        env:
+          LUNOUS_GPG_PRIVATE_KEY: ${{ secrets.LUNOUS_GPG_PRIVATE_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$LUNOUS_GPG_PRIVATE_KEY" ]; then echo "::error::Falta el secreto LUNOUS_GPG_PRIVATE_KEY"; exit 1; fi
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$url" gh-pages >/dev/null 2>&1; then
+            git clone -q --depth 1 --branch gh-pages "$url" sitio
+          else
+            mkdir sitio && git -C sitio init -q -b gh-pages && git -C sitio remote add origin "$url"
+          fi
+          ./herramientas/crear-repo.sh sitio dist/*.deb
+          cd sitio
+          git add -A
+          if git diff --cached --quiet; then echo "El repositorio apt no cambia."; exit 0; fi
+          git commit -q -m "Repositorio apt $(date -u +%F) (${GITHUB_SHA::7})"
+          git push -q origin gh-pages
+          echo "Publicado: https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/" >> "$GITHUB_STEP_SUMMARY"
+
+  iso:
+    name: ISO (Debian 13 + seguridad)
+    needs: paquetes
+    if: github.event_name != 'workflow_dispatch' || inputs.iso
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    container:
+      image: debian:trixie
+      options: --privileged
+    steps:
+      - name: Herramientas
+        run: |
+          apt-get update -q
+          apt-get install -y -q --no-install-recommends git ca-certificates mmdebstrap xorriso squashfs-tools \
+            isolinux syslinux-common grub-common mtools dosfstools imagemagick apt-utils dpkg-dev \
+            fonts-dejavu-core gnupg xz-utils gh
+          df -h / | tail -1
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: paquetes-deb
+          path: dist
+      - name: Construir la ISO
+        run: |
+          export ROOT=/srv/lunous/chroot POOL=/srv/lunous/pool DEBS_DIR="$PWD/dist"
+          ./01-bootstrap.sh
+          ./02-customize.sh
+          ./03-iso.sh
+          rm -rf /srv/lunous/chroot
+      - name: Publicar en Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          V=$(. paquetes/lunous-base/usr/lib/os-release; echo "$VERSION_ID")
+          D=$(date -u +%Y%m%d)
+          TAG="v$V-$D"
+          ISO="out/lunous-os-$V-amd64.iso"
+          ls -l "$ISO" "$ISO.sha256"
+          NOTAS="Lunous OS $V para PC (amd64), construida el $(date -u +%F) con las últimas actualizaciones de Debian 13 (incluida la seguridad).
+
+          Verificar la descarga: \`sha256sum -c lunous-os-$V-amd64.iso.sha256\`"
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Lunous OS $V ($(date -u +%F))" --notes "$NOTAS"
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" "$ISO" "$ISO.sha256" --clobber
+          echo "ISO: https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG" >> "$GITHUB_STEP_SUMMARY"

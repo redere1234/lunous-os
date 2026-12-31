@@ -1,0 +1,8 @@
+#!/bin/sh
+choice=$(printf '  Apagar\n  Reiniciar\n  Suspender\n  Cerrar sesión\n' | rofi -dmenu -i -p "Lunous" -theme-str 'window {width: 300px;} listview {lines: 4;}')
+case "$choice" in
+  *Apagar) systemctl poweroff ;;
+  *Reiniciar) systemctl reboot ;;
+  *Suspender) systemctl suspend ;;
+  *Cerrar*) openbox --exit ;;
+esac
