@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Centro de control
+Comment=Red, sonido, energía, fecha, pantalla y tienda
+Exec=lunous-control
+Icon=preferences-system
+Categories=Settings;
+Terminal=false

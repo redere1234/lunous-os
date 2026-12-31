@@ -1,24 +1,32 @@
 #!/bin/sh
-# Lunous OS: run tint2 and restart it if it crashes (tint2 can crash during early X startup).
-CONF="$HOME/.config/tint2/tint2rc"
-mkdir -p "$HOME/.cache"; RUN="$HOME/.cache/tint2rc-lunous"
-# user config missing or broken: use the packaged default
-[ -s "$CONF" ] || { mkdir -p "$(dirname "$CONF")"; cp /etc/skel/.config/tint2/tint2rc "$CONF"; }
-cp "$CONF" "$RUN"
-# no battery: drop the battery module
-if ! ls /sys/class/power_supply/BAT* >/dev/null 2>&1; then
-  sed -i -e 's/^panel_items = .*/panel_items = LTSEC/' -e '/^battery_low_cmd/d' "$RUN"
-fi
-# live session: installer launcher next to the others
-if [ -d /run/live/medium ] && [ -f /usr/share/applications/lunous-install.desktop ] && ! grep -q lunous-install "$RUN"; then
-  last=$(grep -n '^launcher_item_app' "$RUN" | tail -1 | cut -d: -f1)
-  [ -n "$last" ] && sed -i "${last}a launcher_item_app = /usr/share/applications/lunous-install.desktop" "$RUN"
-fi
+# Lunous OS: top bar + dock (two tint2 instances), each restarted if it crashes
+# (tint2 can crash during early X startup).
+mkdir -p "$HOME/.cache" "$HOME/.config/tint2"
+preparar() {  # preparar NOMBRE -> prints the runtime copy of ~/.config/tint2/NOMBRE
+  conf="$HOME/.config/tint2/$1"
+  [ -s "$conf" ] || cp "/etc/skel/.config/tint2/$1" "$conf"
+  run="$HOME/.cache/tint2-lunous-$1"; cp "$conf" "$run"
+  if ! ls /sys/class/power_supply/BAT* >/dev/null 2>&1; then
+    # no battery: drop the battery chip
+    sed -i -e '/^panel_items = /s/B//' -e '/^battery_low_cmd/d' "$run"
+  fi
+  # live session: installer next to the other launchers
+  if [ -d /run/live/medium ] && [ -f /usr/share/applications/lunous-install.desktop ] && grep -q '^launcher_item_app' "$run" && ! grep -q lunous-install "$run"; then
+    last=$(grep -n '^launcher_item_app' "$run" | tail -1 | cut -d: -f1)
+    sed -i "${last}a launcher_item_app = /usr/share/applications/lunous-install.desktop" "$run"
+  fi
+  echo "$run"
+}
+vigilar() {  # vigilar FILE: run tint2 on FILE, restarting it (at most 20 quick crashes)
+  n=0
+  while xset q >/dev/null 2>&1 && [ $n -lt 20 ]; do
+    start=$(date +%s)
+    tint2 -c "$1"
+    if [ $(( $(date +%s) - start )) -gt 60 ]; then n=0; else n=$((n+1)); fi
+    sleep 1
+  done
+}
 sleep 1
-n=0
-while xset q >/dev/null 2>&1 && [ $n -lt 20 ]; do
-  start=$(date +%s)
-  tint2 -c "$RUN"
-  [ $(( $(date +%s) - start )) -gt 60 ] && n=0 || n=$((n+1))
-  sleep 1
-done
+vigilar "$(preparar tint2rc)" &
+[ -e "$HOME/.config/lunous/sin-dock" ] || vigilar "$(preparar dock)" &
+wait

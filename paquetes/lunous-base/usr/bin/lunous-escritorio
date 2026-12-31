@@ -1,0 +1,36 @@
+#!/bin/sh
+# Lunous OS: desktop layer - wallpaper + icons (pcmanfm) and widgets (conky).
+# Turn pieces off with files in ~/.config/lunous: sin-iconos, sin-widgets.
+FONDO=${1:-/usr/share/backgrounds/lunous/lunous-eclipse.png}
+P="$HOME/.config/pcmanfm/lunous"; mkdir -p "$P" "$HOME/.config/lunous"
+[ -f "$HOME/.config/lunous/notas.txt" ] || printf 'Bienvenido a Lunous\nEdita estas notas desde el menú: Notas\n' > "$HOME/.config/lunous/notas.txt"
+if [ ! -e "$HOME/.config/lunous/sin-iconos" ] && command -v pcmanfm >/dev/null; then
+  cat > "$P/desktop-items-0.conf" <<CONF
+[*]
+wallpaper_mode=crop
+wallpaper_common=1
+wallpaper=$FONDO
+desktop_bg=#0d0a16
+desktop_fg=#ece6ff
+desktop_shadow=#000000
+desktop_font=Inter 10
+show_wm_menu=1
+sort=mtime;ascending;
+show_documents=0
+show_trash=1
+show_mounts=1
+CONF
+  pgrep -u "$(id -u)" -f 'pcmanfm --desktop' >/dev/null || pcmanfm --desktop --profile lunous >/dev/null 2>&1 &
+  sleep 1; pcmanfm --profile lunous --set-wallpaper "$FONDO" --wallpaper-mode crop >/dev/null 2>&1
+else
+  xwallpaper --zoom "$FONDO" &
+fi
+if [ ! -e "$HOME/.config/lunous/sin-widgets" ] && command -v conky >/dev/null; then
+  pkill -u "$(id -u)" -x conky 2>/dev/null; sleep 0.3
+  for w in reloj clima notas sistema; do
+    [ -f "$HOME/.config/conky/$w.conf" ] || { mkdir -p "$HOME/.config/conky"; cp /etc/skel/.config/conky/comun.lua /etc/skel/.config/conky/$w.conf "$HOME/.config/conky/" 2>/dev/null; }
+    # no compositor: real transparency is impossible, use the root pixmap (pseudo-transparency)
+    if pgrep -u "$(id -u)" -x picom >/dev/null; then LUNOUS_SIN_COMPOSITOR= ; else LUNOUS_SIN_COMPOSITOR=1; fi
+    LUNOUS_SIN_COMPOSITOR=$LUNOUS_SIN_COMPOSITOR conky -d -q -c "$HOME/.config/conky/$w.conf" >/dev/null 2>&1
+  done
+fi

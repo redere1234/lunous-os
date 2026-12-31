@@ -44,6 +44,12 @@ corregir_hora() {
   [ -x "$h" ] && "$h" sync --rapido 2>&1 | sed 's/^/  /' || true
 }
 
+# after installing anything: ask for a restart (new kernel, libraries and services load cleanly)
+marcar_reinicio() {
+  echo "Lunous" > /run/reboot-required 2>/dev/null || true
+  echo "REINICIO: reinicia el equipo para aplicar los cambios de forma segura."
+}
+
 # ---- release gate ----
 # The CI writes the version of the GitHub release into the Lunous repository (signed Release,
 # field «Version») and makes that release public only after the repository is published.
@@ -118,8 +124,10 @@ cmd_upgrade() {
     return 5
   fi
   echo "Instalando actualizaciones…"
+  local habia; habia=$(pendientes | grep -c .)
   apt-get "${APTOPTS[@]}" -y full-upgrade 2>&1; local rc=${PIPESTATUS[0]}
   guardar
+  [ "$rc" = 0 ] && [ "${habia:-0}" -gt 0 ] && marcar_reinicio
   if [ "$rc" = 0 ]; then echo "Listo: el sistema está actualizado."; else echo "ERROR: apt terminó con código $rc."; fi
   return "$rc"
 }
@@ -156,6 +164,7 @@ cmd_install() {
     apt-get "${APTOPTS[@]}" -y install "${debs[@]}" 2>&1; rc=${PIPESTATUS[0]}
   fi
   guardar
+  [ "$rc" = 0 ] && marcar_reinicio
   if [ "$rc" = 0 ]; then echo "Listo: actualización instalada."; else echo "ERROR: apt terminó con código $rc."; fi
   return "$rc"
 }

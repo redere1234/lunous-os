@@ -3,15 +3,15 @@
     follow = mouse
     width = (300, 380)
     height = 120
-    origin = bottom-right
-    offset = 18x66
+    origin = top-right
+    offset = 18x62
     progress_bar = true
     progress_bar_frame_width = 0
     highlight = "#967cf6"
     padding = 14
     horizontal_padding = 16
     frame_width = 1
-    frame_color = "#3a4175"
+    frame_color = "#2c2540"
     separator_color = frame
     corner_radius = 14
     font = Inter 10
@@ -23,11 +23,11 @@
     enable_recursive_icon_lookup = true
     mouse_left_click = close_current
 [urgency_low]
-    background = "#161b33f0"
+    background = "#120e1ef0"
     foreground = "#d6dbea"
     timeout = 4
 [urgency_normal]
-    background = "#161b33f0"
+    background = "#120e1ef0"
     foreground = "#d6dbea"
     timeout = 7
 [urgency_critical]

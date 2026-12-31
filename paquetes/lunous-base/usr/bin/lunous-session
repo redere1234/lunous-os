@@ -1,21 +1,21 @@
 #!/bin/sh
 # Lunous OS: starts the desktop pieces once Openbox is up.
 # Theme settings: /etc/lunous/tema.conf (package lunous-themes), user override ~/.config/lunous/tema.conf
-FONDO=/usr/share/backgrounds/lunous/lunous-wallpaper.png
+FONDO=/usr/share/backgrounds/lunous/lunous-eclipse.png
 [ -r /etc/lunous/tema.conf ] && . /etc/lunous/tema.conf
 [ -r "$HOME/.config/lunous/tema.conf" ] && . "$HOME/.config/lunous/tema.conf"
-[ -r "$FONDO" ] || FONDO=/usr/share/backgrounds/lunous/lunous-wallpaper.png
+[ -r "$FONDO" ] || FONDO=/usr/share/backgrounds/lunous/lunous-eclipse.png
 # Lunous 1.1 look: existing users get the new panel, launcher, notifications and compositor
 # settings once (their old files are kept in ~/.config/lunous/respaldo-aspecto-N)
-ASPECTO=3
+ASPECTO=4
 actual=$(cat "$HOME/.config/lunous/aspecto" 2>/dev/null); case "$actual" in ''|*[!0-9]*) actual=0 ;; esac
 if [ "$actual" -lt "$ASPECTO" ]; then
   R="$HOME/.config/lunous/respaldo-aspecto-$actual"; mkdir -p "$R"
-  # 1.1 (aspecto 2): panel, launcher, notifications, compositor, window keys, GTK; 1.2 (aspecto 3): menu
+    # 1.3 (aspecto 4): Quantum-style desktop (top bar, dock, launcher, widgets, menu, compositor)
   if [ "$actual" -lt 2 ]; then
-    archivos="tint2/tint2rc rofi/lunous.rasi rofi/config.rasi dunst/dunstrc picom/picom.conf openbox/rc.xml openbox/menu.xml gtk-3.0/settings.ini"
+    archivos="tint2/tint2rc tint2/dock rofi/lunous.rasi rofi/config.rasi dunst/dunstrc picom/picom.conf openbox/rc.xml openbox/menu.xml gtk-3.0/settings.ini"
   else
-    archivos="openbox/menu.xml"
+    archivos="tint2/tint2rc tint2/dock rofi/lunous.rasi dunst/dunstrc picom/picom.conf openbox/menu.xml"
   fi
   for f in $archivos; do
     [ -f "/etc/skel/.config/$f" ] || continue
@@ -25,15 +25,18 @@ if [ "$actual" -lt "$ASPECTO" ]; then
   echo "$ASPECTO" > "$HOME/.config/lunous/aspecto"
   openbox --reconfigure 2>/dev/null
 fi
-xwallpaper --zoom "$FONDO" &
 xset s 600 600 &
 # user services (update notifier) can reach this display
 dbus-update-activation-environment --systemd DISPLAY XAUTHORITY 2>/dev/null &
 command -v xcape >/dev/null && xcape -e 'Super_L=Alt_L|F1' &
-# compositor: skipped in virtual machines and when ~/.config/lunous/no-compositor exists
-if [ ! -e "$HOME/.config/lunous/no-compositor" ] && ! systemd-detect-virt -q; then
-  picom -b --config "$HOME/.config/picom/picom.conf" &
+# compositor (rounded corners, shadows, see-through widgets): off with ~/.config/lunous/no-compositor;
+# vsync only on real hardware
+if [ ! -e "$HOME/.config/lunous/no-compositor" ] && command -v picom >/dev/null; then
+  if systemd-detect-virt -q; then picom -b --config "$HOME/.config/picom/picom.conf"
+  else picom -b --vsync --config "$HOME/.config/picom/picom.conf"; fi
+  sleep 0.5
 fi
+lunous-escritorio "$FONDO" &
 # live session only: add the installer to the user's own menu (the packaged /etc/skel stays pristine)
 if [ -d /run/live/medium ] && [ -x /usr/local/bin/lunous-install ]; then
   M="$HOME/.config/openbox/menu.xml"
