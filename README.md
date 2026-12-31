@@ -27,6 +27,8 @@ lunous-update archivo.lunous      # instalar una actualización sin conexión
 lunous-update --verificar archivo.lunous   # solo comprobar la firma
 ```
 
+El actualizador valida las firmas de los repositorios. Si falla la búsqueda (por ejemplo, por una fecha/hora incorrecta), no instala paquetes con índices antiguos y muestra un error.
+
 Los miembros del grupo `sudo` no necesitan contraseña para actualizar (regla polkit): el programa solo
 instala desde las fuentes apt firmadas o desde archivos `.lunous` firmados por Lunous.
 Una vez al día el sistema consulta si hay actualizaciones y, si las hay, muestra un aviso en el escritorio.
@@ -43,7 +45,7 @@ Todo lo propio de Lunous está empaquetado en `paquetes/` (se construyen con `he
 
 | Paquete | Contenido |
 |---|---|
-| `lunous-base` | scripts `lunous-*`, sesión y panel, identidad (os-release, issue, motd), GRUB, `/etc/skel`, repositorio apt y llave |
+| `lunous-base` | scripts `lunous-*`, sesión y panel, identidad (os-release, issue, motd), sincronización de hora (NTP/VMware), GRUB, `/etc/skel`, repositorio apt y llave |
 | `lunous-themes` | fondos, tema GTK/Openbox, carpetas violeta de Papirus, pantalla de inicio de sesión; el fondo se elige en `/etc/lunous/tema.conf` |
 | `lunous-tuning` | zram (zstd), sysctl, diario limitado a 50 MB, earlyoom, fstrim semanal, servicios innecesarios desactivados, sin manuales ni traducciones extra |
 | `lunous-update` | `lunous-update`, ventana «Actualizar Lunous», tipo de archivo `.lunous`, regla polkit, aviso diario |
