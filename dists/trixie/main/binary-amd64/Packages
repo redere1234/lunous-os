@@ -224,6 +224,29 @@ Description: Lunous OS - sistema base
  configuración inicial de usuario (/etc/skel) y el repositorio apt de
  Lunous con su llave de firma.
 
+Package: lunous-base
+Architecture: all
+Version: 1.4.1
+Priority: optional
+Section: misc
+Maintainer: Lunous OS <ckrisalex3@gmail.com>
+Installed-Size: 680
+Depends: base-files, lunous-themes (>= 1.4.1), lunous-tuning (>= 1.0.2), lunous-update (>= 1.2.0), lunous-tienda (>= 1.0.0), lunous-hora (>= 1.0.0), lunous-utilidades (>= 1.0.0), systemd-timesyncd, open-vm-tools, openbox, tint2, rofi, dunst, libnotify-bin, xwallpaper, x11-xserver-utils, lxpolkit, scrot, xclip, light-locker, fonts-inter, conky-std, pcmanfm, curl
+Recommends: xcape, picom, fastfetch
+Filename: pool/main/l/lunous-base/lunous-base_1.4.1_all.deb
+Size: 289548
+MD5sum: f08c5ee76fd2e804a9355150be934685
+SHA1: 8b23ac4fa355d568f637485e42c8258c7f50a729
+SHA256: e7a1a7c4b7815906f16d780cb19470543a14ddbfcdc3d2dd82c495292aecfe5a
+SHA512: 2685b099416b8e4096c1a11e311844ba55b21c039927cfe4835c3d7322aad1f707a41b9b3dc5149efea21a3aea55db940c59631d28bde9cdbecb9ebd79ad1cd0
+Homepage: https://github.com/redere1234/lunous-os
+Description: Lunous OS - sistema base
+ Sesión y panel de Lunous OS (Openbox + tint2), scripts lunous-*,
+ identidad del sistema (os-release, issue, motd), sincronización de hora,
+ configuración de GRUB,
+ configuración inicial de usuario (/etc/skel) y el repositorio apt de
+ Lunous con su llave de firma.
+
 Package: lunous-fondos-extra
 Architecture: all
 Version: 1.0.2
@@ -392,6 +415,27 @@ Description: Lunous OS - temas y fondos
  iniciales del usuario. El fondo predeterminado se elige en
  /etc/lunous/tema.conf (cada usuario puede usar ~/.config/lunous/tema.conf).
 
+Package: lunous-themes
+Architecture: all
+Version: 1.4.1
+Priority: optional
+Section: misc
+Maintainer: Lunous OS <ckrisalex3@gmail.com>
+Installed-Size: 1292
+Depends: papirus-icon-theme, lightdm-gtk-greeter, fonts-inter
+Filename: pool/main/l/lunous-themes/lunous-themes_1.4.1_all.deb
+Size: 1156188
+MD5sum: 66bae33d2019156f5d0899eba58219e1
+SHA1: 1adbbdb6fbebfcfb1da3377d3c5a0ac2c68b5a10
+SHA256: 1beaaf73cd925399d5bcb49965af80bfb8b04819fca7f777974d21553185ab33
+SHA512: 91ffe1158a22a20def4399e076284b6a1cf5ee055cefba072f3e4f50ff5801b25819686ee992b717e26f9465cd1f6fc84042bd96b4a5a5be7ac24c46a570443a
+Homepage: https://github.com/redere1234/lunous-os
+Description: Lunous OS - temas y fondos
+ Fondos de pantalla, tema GTK/Openbox «Lunous», carpetas violeta de Papirus,
+ aspecto de la pantalla de inicio de sesión (LightDM) y ajustes GTK
+ iniciales del usuario. El fondo predeterminado se elige en
+ /etc/lunous/tema.conf (cada usuario puede usar ~/.config/lunous/tema.conf).
+
 Package: lunous-tienda
 Architecture: all
 Version: 1.0.0
@@ -477,6 +521,30 @@ Description: Lunous OS - optimizaciones del sistema
  Ajustes para equipos con poca memoria o discos lentos, todos como archivos
  de configuración: swap comprimida en RAM (zram, zstd), sysctl (swappiness,
  vfs_cache_pressure, page-cluster), límite de tamaño del diario de systemd,
+ earlyoom (evita que el equipo se congele sin memoria), fstrim semanal,
+ servicios innecesarios desactivados y exclusión de documentación/idiomas
+ al instalar paquetes.
+
+Package: lunous-tuning
+Architecture: all
+Version: 1.0.5
+Priority: optional
+Section: misc
+Maintainer: Lunous OS <ckrisalex3@gmail.com>
+Installed-Size: 72
+Depends: zram-tools, earlyoom, systemd, procps
+Filename: pool/main/l/lunous-tuning/lunous-tuning_1.0.5_all.deb
+Size: 3140
+MD5sum: cb455ca9b37724e125f17bc2276c9074
+SHA1: 95048b4f5f53a1023f40035eaccb393758eeaea2
+SHA256: 0d5b0ec6f71f611e9b6b44f8077b5892d105c6ed2b5ccdd33de54f6ce3b920ad
+SHA512: 25a32c993f1226dd926bbef083d3b38d9ae8107ee41ef67c319f7bba1a8ccaed39ee501325bd3bac31b86e72d6bf4fbb684d47f29649c377cf067099570ab1ee
+Homepage: https://github.com/redere1234/lunous-os
+Description: Lunous OS - optimizaciones del sistema
+ Ajustes para equipos con poca memoria o discos lentos, todos como archivos
+ de configuración: swap comprimida en RAM (zram, zstd), sysctl (swappiness,
+ vfs_cache_pressure, page-cluster), buffer de audio PipeWire tolerante a
+ interrupciones, límite de tamaño del diario de systemd,
  earlyoom (evita que el equipo se congele sin memoria), fstrim semanal,
  servicios innecesarios desactivados y exclusión de documentación/idiomas
  al instalar paquetes.
