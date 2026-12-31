@@ -63,7 +63,20 @@ Una vez al día el sistema consulta si hay actualizaciones y, si las hay, muestr
 
 Abre el centro de control desde el icono de Lunous en el panel, desde el menú del escritorio o con
 **Super+I**. Desde allí puedes ajustar el volumen y, en equipos compatibles, el brillo; también
-ofrece accesos directos a la configuración de red, sonido, actualizaciones y energía.
+ofrece acceso a red, sonido, actualizaciones, energía, pantalla, tienda, fondo, tema e interfaces
+Bluetooth/discos. Puedes ocultar los widgets del escritorio o desactivar sombras y transiciones
+desde el mismo panel; los cambios se guardan por usuario y se pueden revertir cuando quieras.
+
+El tema Eclipse unifica la barra, el lanzador, las ventanas GTK, el instalador y las notificaciones
+con la paleta azul noche/plata/violeta. Las transiciones son breves y el fondo sigue siendo estático
+por defecto para no gastar CPU continuamente.
+
+## Reproducción y rendimiento
+
+PipeWire usa un búfer de 1024 muestras (aprox. 21 ms a 48 kHz) para reducir cortes cuando el equipo
+está bajo carga. Firefox intenta usar decodificación VA-API cuando el hardware lo admite y evita
+decodificar AV1 por software en procesadores antiguos; sin soporte de hardware conserva la
+decodificación normal. Los controladores VA-API se cargan solo cuando una aplicación los necesita.
 
 ## Paquetes de Lunous
 
@@ -71,9 +84,9 @@ Todo lo propio de Lunous está empaquetado en `paquetes/` (se construyen con `he
 
 | Paquete | Contenido |
 |---|---|
-| `lunous-base` | scripts `lunous-*`, sesión y panel, identidad (os-release, issue, motd), sincronización de hora (NTP/VMware), GRUB, `/etc/skel`, repositorio apt y llave |
-| `lunous-themes` | fondos, tema GTK/Openbox, carpetas violeta de Papirus, pantalla de inicio de sesión; el fondo se elige en `/etc/lunous/tema.conf` |
-| `lunous-tuning` | zram (zstd), sysctl, diario limitado a 50 MB, earlyoom, fstrim semanal, servicios innecesarios desactivados, sin manuales ni traducciones extra |
+| `lunous-base` | scripts `lunous-*`, centro de control y sesión personalizables, identidad (os-release, issue, motd), sincronización de hora, GRUB y configuración inicial |
+| `lunous-themes` | fondo, paleta Eclipse coherente en GTK/Openbox/LightDM, iconos Papirus y compositor con transiciones breves |
+| `lunous-tuning` | zram (zstd), sysctl, buffer PipeWire tolerante a interrupciones, diario limitado, earlyoom, fstrim y limpieza de paquetes |
 | `lunous-update` | `lunous-update`, ventana «Actualizar Lunous», tipo de archivo `.lunous`, regla polkit, aviso diario; corrige la hora antes de buscar |
 | `lunous-hora` | ventana «Fecha y hora» (`lunous-hora`, clic en el reloj del panel o Centro de control): zona horaria, hora automática o manual, reloj en hora local para equipos con Windows; corrige la hora al arrancar, al conectar la red y cada 6 h, por NTP o, si la red bloquea NTP, por HTTP |
 | `lunous-tienda` | «Tienda Lunous»: instala con un clic LibreOffice, VLC, mpv, GIMP, OBS, Chromium, Thunderbird, impresoras, Flatpak y más desde Debian; nada se descarga hasta que lo pides |
@@ -135,7 +148,7 @@ sudo ./build.sh            # paquetes -> 01-bootstrap -> 02-customize -> 03-iso 
 |---|---|
 | `01-bootstrap.sh` | Debian 13 mínimo con `mmdebstrap` (lista en `packages.list`, sin Recommends) |
 | `02-customize.sh` | actualizaciones de seguridad, paquetes Lunous, `overlay/` (solo sesión en vivo: instalador), idioma, Calamares |
-| `03-iso.sh` | squashfs + ISO híbrida BIOS (isolinux) / UEFI (GRUB) |
+| `03-iso.sh` | SquashFS zstd nivel 6 + ISO híbrida BIOS (isolinux) / UEFI (GRUB); prioriza arranque y lectura rápidos frente al menor tamaño posible |
 | `calamares-config.sh` | configuración del instalador |
 | `herramientas/` | construir paquetes, repositorio apt, archivos `.lunous` |
 | `assets/` | generadores del arte (`gen.py`, `gen-extra.py`) |

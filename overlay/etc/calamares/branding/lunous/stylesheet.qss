@@ -1,17 +1,17 @@
 /* Lunous night palette for Calamares */
-QWidget { background-color: #120e1e; color: #ece6ff; }
+QWidget { background-color: #121a31; color: #d6dbea; font-family: Inter; }
 QLabel { background: transparent; }
-QPushButton { background-color: #1d1730; border: 1px solid #2c2540; border-radius: 6px; padding: 5px 14px; color: #ece6ff; }
-QPushButton:hover { border-color: #b98cff; }
-QPushButton:pressed, QPushButton:checked { background-color: #b98cff; color: #0d0a16; }
-QPushButton:disabled { color: #4a3f6b; border-color: #1d1730; }
+QPushButton { background-color: #1b2540; border: 1px solid #293651; border-radius: 12px; padding: 8px 16px; color: #d6dbea; }
+QPushButton:hover { background-color: #293a60; border-color: #967cf6; }
+QPushButton:pressed, QPushButton:checked { background-color: #967cf6; color: #0d1124; }
+QPushButton:disabled { color: #56617a; border-color: #1b2540; }
 QLineEdit, QComboBox, QSpinBox, QListView, QTreeView, QTableView, QTextBrowser, QPlainTextEdit, QListWidget {
-  background-color: #100c1b; color: #ece6ff; border: 1px solid #2c2540; border-radius: 6px;
-  selection-background-color: #b98cff; selection-color: #0d0a16; }
-QComboBox QAbstractItemView { background-color: #110d1c; color: #ece6ff; selection-background-color: #b98cff; selection-color: #0d0a16; }
+  background-color: #0f162a; color: #d6dbea; border: 1px solid #293651; border-radius: 10px; padding: 4px 8px;
+  selection-background-color: #967cf6; selection-color: #0d1124; }
+QComboBox QAbstractItemView { background-color: #121a31; color: #d6dbea; selection-background-color: #967cf6; selection-color: #0d1124; }
 QRadioButton, QCheckBox { background: transparent; }
-QProgressBar { background-color: #100c1b; border: 1px solid #2c2540; border-radius: 6px; text-align: center; }
-QProgressBar::chunk { background-color: #b98cff; border-radius: 6px; }
+QProgressBar { background-color: #0f162a; border: 1px solid #293651; border-radius: 8px; text-align: center; min-height: 12px; }
+QProgressBar::chunk { background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #765ce0, stop:1 #b8a7ff); border-radius: 8px; }
 QScrollBar:vertical { background: transparent; width: 10px; }
-QScrollBar::handle:vertical { background: #3a3058; border-radius: 5px; min-height: 20px; }
-#sidebarApp, #sidebarMenuApp { background-color: #0d0a16; }
+QScrollBar::handle:vertical { background: #33415d; border-radius: 5px; min-height: 20px; }
+#sidebarApp, #sidebarMenuApp { background-color: #0d1124; }

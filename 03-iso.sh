@@ -24,7 +24,7 @@ cp "$POOL"/*.deb "$WORK/pool/main/"
 
 # squashfs
 if [ -n "${SKIP_SQUASHFS:-}" ]; then mv /tmp/keep.squashfs "$WORK/live/filesystem.squashfs"; else
-mksquashfs "$ROOT" "$WORK/live/filesystem.squashfs" -comp xz -Xbcj x86 -b 1M -noappend -no-progress \
+mksquashfs "$ROOT" "$WORK/live/filesystem.squashfs" -comp zstd -Xcompression-level 6 -b 1M -noappend -no-progress \
   -wildcards -e 'proc/*' 'sys/*' 'dev/*' 'run/*' 'tmp/*' 'var/cache/apt/archives/*.deb'
 fi
 du -sb "$ROOT" | cut -f1 > "$WORK/live/filesystem.size"

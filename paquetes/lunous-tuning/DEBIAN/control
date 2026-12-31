@@ -1,5 +1,5 @@
 Package: lunous-tuning
-Version: 1.0.4
+Version: 1.0.5
 Architecture: all
 Maintainer: Lunous OS <ckrisalex3@gmail.com>
 Section: misc
@@ -9,7 +9,8 @@ Homepage: https://github.com/redere1234/lunous-os
 Description: Lunous OS - optimizaciones del sistema
  Ajustes para equipos con poca memoria o discos lentos, todos como archivos
  de configuración: swap comprimida en RAM (zram, zstd), sysctl (swappiness,
- vfs_cache_pressure, page-cluster), límite de tamaño del diario de systemd,
+ vfs_cache_pressure, page-cluster), buffer de audio PipeWire tolerante a
+ interrupciones, límite de tamaño del diario de systemd,
  earlyoom (evita que el equipo se congele sin memoria), fstrim semanal,
  servicios innecesarios desactivados y exclusión de documentación/idiomas
  al instalar paquetes.

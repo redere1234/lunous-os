@@ -7,11 +7,11 @@
     offset = 18x62
     progress_bar = true
     progress_bar_frame_width = 0
-    highlight = "#b98cff"
+    highlight = "#967cf6"
     padding = 14
     horizontal_padding = 16
     frame_width = 1
-    frame_color = "#2c2540"
+    frame_color = "#293651"
     separator_color = frame
     corner_radius = 14
     font = Inter 10
@@ -23,12 +23,12 @@
     enable_recursive_icon_lookup = true
     mouse_left_click = close_current
 [urgency_low]
-    background = "#120e1ef0"
-    foreground = "#ece6ff"
+    background = "#121a31f0"
+    foreground = "#d6dbea"
     timeout = 4
 [urgency_normal]
-    background = "#120e1ef0"
-    foreground = "#ece6ff"
+    background = "#121a31f0"
+    foreground = "#d6dbea"
     timeout = 7
 [urgency_critical]
     background = "#2a1530f0"

@@ -1,9 +1,9 @@
 # Minimal GTK2 fallback for Lunous
-gtk-color-scheme = "bg_color:#120e1e\nfg_color:#ece6ff\nbase_color:#100c1b\ntext_color:#ece6ff\nselected_bg_color:#b98cff\nselected_fg_color:#0d0a16"
+gtk-color-scheme = "bg_color:#121a31\nfg_color:#d6dbea\nbase_color:#0f162a\ntext_color:#d6dbea\nselected_bg_color:#967cf6\nselected_fg_color:#0d1124"
 style "lunous" {
-  bg[NORMAL] = @bg_color  bg[PRELIGHT] = "#2a2242"  bg[SELECTED] = @selected_bg_color  bg[ACTIVE] = "#1d1730"
+  bg[NORMAL] = @bg_color  bg[PRELIGHT] = "#293a60"  bg[SELECTED] = @selected_bg_color  bg[ACTIVE] = "#1b2540"
   fg[NORMAL] = @fg_color  fg[PRELIGHT] = @fg_color  fg[SELECTED] = @selected_fg_color  fg[ACTIVE] = @fg_color
-  base[NORMAL] = @base_color  base[SELECTED] = @selected_bg_color  base[ACTIVE] = "#6a4bb0"
+  base[NORMAL] = @base_color  base[SELECTED] = @selected_bg_color  base[ACTIVE] = "#6052b5"
   text[NORMAL] = @text_color  text[SELECTED] = @selected_fg_color  text[ACTIVE] = @selected_fg_color
 }
 class "GtkWidget" style "lunous"
