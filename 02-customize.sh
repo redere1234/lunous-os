@@ -51,7 +51,7 @@ rm -rf "$ROOT/tmp/lunous-debs"; mkdir -p "$ROOT/tmp/lunous-debs"; cp "$DEBS_DIR"
 for d in "$ROOT"/tmp/lunous-debs/*.deb; do
   dpkg-deb --fsys-tarfile "$d" | tar -t | sed -n 's#^\./#/#p' | grep -v '/$' | while read -r f; do
     if [ -e "$ROOT$f" ] || [ -L "$ROOT$f" ]; then inch dpkg -S "$f" >/dev/null 2>&1 || rm -f "$ROOT$f"; fi
-  done
+  done || true   # a metapackage (lunous-utilidades) has no files: grep finds nothing and fails under pipefail
 done
 rm -f "$ROOT"/usr/local/bin/lunous-{session,panel,launcher,power,volume}
 inch sh -c 'apt-get install -y --no-install-recommends '"$APTOPTS"' /tmp/lunous-debs/*.deb'
