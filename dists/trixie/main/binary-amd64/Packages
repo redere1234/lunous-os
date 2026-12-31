@@ -132,6 +132,29 @@ Description: Lunous OS - sistema base
  configuración inicial de usuario (/etc/skel) y el repositorio apt de
  Lunous con su llave de firma.
 
+Package: lunous-base
+Architecture: all
+Version: 1.1.0
+Priority: optional
+Section: misc
+Maintainer: Lunous OS <ckrisalex3@gmail.com>
+Installed-Size: 452
+Depends: base-files, lunous-themes (>= 1.1.0), lunous-tuning (>= 1.0.2), lunous-update (>= 1.0.4), lunous-hora (>= 1.0.0), lunous-utilidades (>= 1.0.0), systemd-timesyncd, open-vm-tools, openbox, tint2, rofi, dunst, libnotify-bin, xwallpaper, x11-xserver-utils, lxpolkit, scrot, xclip, light-locker, fonts-inter
+Recommends: xcape, picom, fastfetch
+Filename: pool/main/l/lunous-base/lunous-base_1.1.0_all.deb
+Size: 102500
+MD5sum: dbf23f2da24ef7411b9be99667da4097
+SHA1: f861356476f24007af8d96e069ad2c3a4d4652fb
+SHA256: ae1f48ea52fb73754343fd03a1c93c2e1e6299bf06e38fb845d86c026af4ad47
+SHA512: 69f23a4ef9908b36a5b35705e47b5e550e8906a06788f32936ed62008124bb5268fc8d4dc9e8afb014ec021147a1b6c36b6a8cf8b2c1723afbeb35f8c9a65e83
+Homepage: https://github.com/redere1234/lunous-os
+Description: Lunous OS - sistema base
+ Sesión y panel de Lunous OS (Openbox + tint2), scripts lunous-*,
+ identidad del sistema (os-release, issue, motd), sincronización de hora,
+ configuración de GRUB,
+ configuración inicial de usuario (/etc/skel) y el repositorio apt de
+ Lunous con su llave de firma.
+
 Package: lunous-fondos-extra
 Architecture: all
 Version: 1.0.2
@@ -209,6 +232,27 @@ MD5sum: 29b504e2f47f587be420cc59a2d903e5
 SHA1: cce75e3b6c7142a2817c190940aec0947434ca8b
 SHA256: 248cf59bef98041917b2437e859fd072dc7896f5b6d9d5d6a4f1f873c822b927
 SHA512: 969a42a0d717dbf951757a3b029fee504efe06edb449edcda775950331b1996f7edbc722e18f1bc988fd6dcd93fbd9167baaff7a2ea2b86e6d1f82cbcde9e5fd
+Homepage: https://github.com/redere1234/lunous-os
+Description: Lunous OS - temas y fondos
+ Fondos de pantalla, tema GTK/Openbox «Lunous», carpetas violeta de Papirus,
+ aspecto de la pantalla de inicio de sesión (LightDM) y ajustes GTK
+ iniciales del usuario. El fondo predeterminado se elige en
+ /etc/lunous/tema.conf (cada usuario puede usar ~/.config/lunous/tema.conf).
+
+Package: lunous-themes
+Architecture: all
+Version: 1.1.0
+Priority: optional
+Section: misc
+Maintainer: Lunous OS <ckrisalex3@gmail.com>
+Installed-Size: 436
+Depends: papirus-icon-theme, lightdm-gtk-greeter, fonts-inter
+Filename: pool/main/l/lunous-themes/lunous-themes_1.1.0_all.deb
+Size: 238176
+MD5sum: f771c29d30bffd852c6c7836da67fd80
+SHA1: 9e22c40f7ae809e35ad9b31cc5e82e9b571b0c50
+SHA256: e430421374a3a5c87923146284e80bd267a0590b65c6d204870fccc105ae3f8c
+SHA512: 64798a36da7a6d9aac66648d25513663534d617607c2e9ad90ca20cd4349945f3edcbaab92f14d1af788870acbb611bbde1ea04075ff2e1a4def9773a93f2616
 Homepage: https://github.com/redere1234/lunous-os
 Description: Lunous OS - temas y fondos
  Fondos de pantalla, tema GTK/Openbox «Lunous», carpetas violeta de Papirus,
