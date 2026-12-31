@@ -1,0 +1,7 @@
+// Lunous OS: members of the sudo group may install catalogue programs without a password.
+// The helper only installs packages listed in /usr/share/lunous-tienda/catalogo, from signed sources.
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.lunous.tienda" && subject.isInGroup("sudo") && subject.local && subject.active) {
+        return polkit.Result.YES;
+    }
+});

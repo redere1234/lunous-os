@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Tienda Lunous
+Comment=Instala programas con un clic
+Exec=lunous-tienda
+Icon=system-software-install
+Categories=System;PackageManager;
+Terminal=false

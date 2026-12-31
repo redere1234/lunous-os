@@ -2,6 +2,9 @@
 # crear-repo.sh DIR_SITIO paquete.deb...  -> adds the packages to the apt repository in DIR_SITIO
 # (GitHub Pages tree) and re-signs it (InRelease + Release.gpg). A version that is already
 # published is never replaced, so clients never see two different files with the same version.
+# LUNOUS_RELEASE (e.g. 1.2.0-20270104) is written as the Release «Version»: lunous-update only
+# installs from the repository once a GitHub release with that version (or newer) is public.
+# Indexes are also served by hash (Acquire-By-Hash), so a half-refreshed CDN never mixes files.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")/.." && pwd)
 SITE=$(realpath -m "$1"); shift
@@ -24,11 +27,20 @@ fi
 cd "$SITE"
 apt-ftparchive packages "pool/$COMP" > "dists/$SUITE/$COMP/binary-amd64/Packages"
 gzip -9nkf "dists/$SUITE/$COMP/binary-amd64/Packages"; xz -9kf "dists/$SUITE/$COMP/binary-amd64/Packages"
+# by-hash copies (kept for older indexes too, so clients mid-update still find what they asked for)
+for f in Packages Packages.gz Packages.xz; do
+  for alg in SHA256:sha256sum MD5Sum:md5sum; do
+    d="dists/$SUITE/$COMP/binary-amd64/by-hash/${alg%%:*}"; mkdir -p "$d"
+    h=$(${alg##*:} "dists/$SUITE/$COMP/binary-amd64/$f" | cut -d' ' -f1); cp -f "dists/$SUITE/$COMP/binary-amd64/$f" "$d/$h"
+  done
+done
 apt-ftparchive \
   -o APT::FTPArchive::Release::Origin="Lunous OS" -o APT::FTPArchive::Release::Label="Lunous OS" \
   -o APT::FTPArchive::Release::Suite=$SUITE -o APT::FTPArchive::Release::Codename=$SUITE \
   -o APT::FTPArchive::Release::Architectures="amd64 all" -o APT::FTPArchive::Release::Components=$COMP \
   -o APT::FTPArchive::Release::Description="Paquetes de Lunous OS" \
+  ${LUNOUS_RELEASE:+-o APT::FTPArchive::Release::Version="$LUNOUS_RELEASE"} \
+  -o APT::FTPArchive::Release::Acquire-By-Hash=yes \
   release "dists/$SUITE" > /tmp/lunous-Release.$$
 mv /tmp/lunous-Release.$$ "dists/$SUITE/Release"
 rm -f "dists/$SUITE/InRelease" "dists/$SUITE/Release.gpg"

@@ -1,0 +1,30 @@
+#!/bin/bash
+# Lunous OS: welcome screen (first login, or from the menu).
+set -u
+ICON=lunous-logo
+MARCA="$HOME/.config/lunous/bienvenida-vista"
+[ "${1:-}" = --primera-vez ] && [ -e "$MARCA" ] && exit 0
+mkdir -p "$HOME/.config/lunous"; touch "$MARCA"
+. /usr/lib/os-release 2>/dev/null
+abrir() { command -v "$1" >/dev/null 2>&1 && setsid -f "$@" >/dev/null 2>&1; }
+while :; do
+  yad --window-icon="$ICON" --title="Bienvenido a Lunous OS" --center --width=560 --image="$ICON" \
+    --text="<big><b>Bienvenido a ${PRETTY_NAME:-Lunous OS}</b></big>
+
+Ligero, nocturno y tuyo. Empieza por aquí:
+
+<b>Super</b>  aplicaciones      <b>Super+L</b>  bloquear      <b>Impr Pant</b>  captura
+<b>Super+X</b>  apagar      <b>Super+I</b>  ajustes      <b>Super+←/→</b>  media pantalla" \
+    --button="Tienda!system-software-install:2" \
+    --button="Actualizar!system-software-update:3" \
+    --button="Fondo!preferences-desktop-wallpaper:4" \
+    --button="Fecha y hora!preferences-system-time:5" \
+    --button="Listo!gtk-ok:0" 2>/dev/null
+  case $? in
+    2) abrir lunous-tienda ;;
+    3) abrir lunous-update --gui ;;
+    4) abrir lunous-fondo || abrir lxappearance ;;
+    5) abrir lunous-hora --gui ;;
+    *) exit 0 ;;
+  esac
+done

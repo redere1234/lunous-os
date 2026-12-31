@@ -1,0 +1,30 @@
+# Catálogo de la Tienda Lunous: categoría|nombre|paquetes apt (separados por espacios)|descripción
+# Solo programas de los repositorios firmados de Debian: se instalan cuando los pides.
+Oficina|LibreOffice Writer|libreoffice-writer libreoffice-l10n-es libreoffice-gtk3|Procesador de textos compatible con Word
+Oficina|LibreOffice Calc|libreoffice-calc libreoffice-l10n-es libreoffice-gtk3|Hojas de cálculo compatibles con Excel
+Oficina|LibreOffice Impress|libreoffice-impress libreoffice-l10n-es libreoffice-gtk3|Presentaciones compatibles con PowerPoint
+Oficina|Lector de PDF (qpdfview)|qpdfview qpdfview-pdf-poppler-plugin|Lector de PDF ligero con pestañas
+Oficina|Notas (Xournal++)|xournalpp|Notas a mano, subrayar y firmar PDF
+Internet|Chromium|chromium chromium-l10n|Navegador de Google, de código abierto
+Internet|Thunderbird|thunderbird thunderbird-l10n-es-es|Correo electrónico y calendario
+Internet|Transmission|transmission-gtk|Descargas torrent
+Internet|FileZilla|filezilla|Transferencia de archivos FTP y SFTP
+Multimedia|mpv|mpv|Reproductor de video muy ligero
+Multimedia|VLC|vlc|Reproductor de video y música que abre de todo
+Multimedia|Audacious|audacious|Reproductor de música ligero
+Multimedia|GIMP|gimp|Edición de fotos
+Multimedia|Inkscape|inkscape|Dibujo vectorial
+Multimedia|OBS Studio|obs-studio|Grabar y transmitir la pantalla
+Multimedia|Kdenlive|kdenlive|Edición de video
+Multimedia|Audacity|audacity|Edición de audio
+Juegos|SuperTuxKart|supertuxkart|Carreras de karts en 3D
+Juegos|Mines y solitarios (AisleRiot)|aisleriot gnome-mines|Solitarios y buscaminas
+Desarrollo|Geany|geany geany-plugins|Editor de código ligero
+Desarrollo|Git|git|Control de versiones
+Desarrollo|Python 3 completo|python3-full python3-pip python3-venv|Python con pip y entornos virtuales
+Sistema|GParted|gparted|Particiones de disco
+Sistema|Impresoras (CUPS)|cups system-config-printer printer-driver-all|Imprimir: servicio y configuración de impresoras
+Sistema|Copias de seguridad (Déjà Dup)|deja-dup|Copias de seguridad sencillas
+Sistema|Luz nocturna (Redshift)|redshift-gtk|Pantalla más cálida de noche
+Sistema|Flatpak|flatpak|Instalar apps de Flathub
+Sistema|Firewall (gufw)|gufw|Cortafuegos con ventana

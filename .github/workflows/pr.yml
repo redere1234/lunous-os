@@ -30,7 +30,7 @@ jobs:
             head -1 "$f" | grep -q '^#!' || continue
             if head -1 "$f" | grep -q bash; then bash -n "$f"; else sh -n "$f"; fi
           done
-          shellcheck -S error herramientas/*.sh paquetes/lunous-base/usr/bin/lunous-control paquetes/lunous-update/usr/bin/lunous-update paquetes/lunous-update/usr/libexec/lunous-update/lunous-update-root paquetes/lunous-hora/usr/bin/lunous-hora paquetes/lunous-hora/usr/libexec/lunous-hora/lunous-hora-root
+          shellcheck -S error herramientas/*.sh paquetes/lunous-base/usr/bin/lunous-control paquetes/lunous-update/usr/bin/lunous-update paquetes/lunous-update/usr/libexec/lunous-update/lunous-update-root paquetes/lunous-hora/usr/bin/lunous-hora paquetes/lunous-hora/usr/libexec/lunous-hora/lunous-hora-root paquetes/lunous-tienda/usr/bin/lunous-tienda paquetes/lunous-tienda/usr/libexec/lunous-tienda/lunous-tienda-root
       - name: Construir paquetes .deb
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"

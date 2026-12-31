@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Lunous OS</vendor>
+  <vendor_url>https://github.com/redere1234/lunous-os</vendor_url>
+  <icon_name>system-software-install</icon_name>
+  <action id="org.lunous.tienda">
+    <description>Install software from the Lunous store</description>
+    <description xml:lang="es">Instalar programas desde la Tienda Lunous</description>
+    <message>Authentication is required to install software</message>
+    <message xml:lang="es">Se necesita autenticación para instalar programas</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/lunous-tienda/lunous-tienda-root</annotate>
+  </action>
+</policyconfig>

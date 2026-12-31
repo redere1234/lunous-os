@@ -44,6 +44,47 @@ corregir_hora() {
   [ -x "$h" ] && "$h" sync --rapido 2>&1 | sed 's/^/  /' || true
 }
 
+# ---- release gate ----
+# The CI writes the version of the GitHub release into the Lunous repository (signed Release,
+# field «Version») and makes that release public only after the repository is published.
+# Never install from a repository newer than the latest public release: that means a
+# publication is still in progress (or failed half-way).
+REPO_GH=redere1234/lunous-os
+version_repo() {  # Version field of the Lunous repository, from apt's signed lists
+  local f
+  for f in /var/lib/apt/lists/*lunous-os_dists_*_InRelease /var/lib/apt/lists/*lunous-os_dists_*_Release; do
+    [ -f "$f" ] || continue
+    sed -n 's/^Version: *//p' "$f" | head -n1; return 0
+  done
+}
+version_release() {  # latest public release (vX.Y.Z-AAAAMMDD -> X.Y.Z-AAAAMMDD)
+  local t
+  t=$(curl -fsS -m 10 -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$REPO_GH/releases/latest" 2>/dev/null |
+      sed -n 's/^ *"tag_name": *"\(.*\)",*$/\1/p' | head -n1)
+  # fallback without the API (rate limit): github.com redirects /releases/latest to the tag
+  [ -n "$t" ] || t=$(curl -fsSI -m 10 "https://github.com/$REPO_GH/releases/latest" 2>/dev/null |
+      tr -d '\r' | sed -n 's#^[Ll]ocation: .*/releases/tag/##p' | head -n1)
+  [ -n "$t" ] && echo "${t#v}"
+}
+# 0: ok to install  1: publication in progress  2: could not check
+publicacion_lista() {
+  local repo rel
+  repo=$(version_repo)
+  [ -n "$repo" ] || return 0            # older repository without a version: nothing to compare
+  rel=$(version_release) || true
+  if [ -z "$rel" ]; then
+    echo "AVISO: no se pudo comprobar el último release de Lunous (sin conexión con GitHub)."
+    return 2
+  fi
+  if dpkg --compare-versions "$repo" gt "$rel"; then
+    echo "ESPERA: Lunous $repo se está publicando (último release público: $rel)."
+    echo "Las actualizaciones se habilitan solas cuando termine la publicación; vuelve a intentarlo en unos minutos."
+    return 1
+  fi
+  return 0
+}
+lunous_pendientes() { [ -s "$STATE/pendientes" ] && grep -q $'\tLunous$' "$STATE/pendientes"; }
+
 cmd_refresh() {
   corregir_hora
   echo "Buscando actualizaciones…"
@@ -53,6 +94,9 @@ cmd_refresh() {
     return "$rc"
   fi
   guardar; resumen
+  publicacion_lista > "$STATE/estado-publicacion.tmp" 2>&1; local g=$?
+  mv -f "$STATE/estado-publicacion.tmp" "$STATE/estado-publicacion"; chmod 644 "$STATE/estado-publicacion"
+  [ "$g" = 1 ] && cat "$STATE/estado-publicacion"
   return 0
 }
 
@@ -62,6 +106,16 @@ cmd_upgrade() {
   if ! apt-get "${APTOPTS[@]}" update 2>&1; then
     echo "ERROR: no se pudo actualizar la lista de paquetes; no se instalaron actualizaciones."
     return 1
+  fi
+  local g; publicacion_lista; g=$?
+  if [ "$g" = 1 ]; then
+    guardar
+    echo "ERROR: no se instaló nada para no mezclar archivos de una publicación incompleta."
+    return 5
+  fi
+  if [ "$g" = 2 ] && lunous_pendientes; then
+    echo "ERROR: hay actualizaciones de Lunous pero no se pudo confirmar que su release esté publicado. No se instaló nada."
+    return 5
   fi
   echo "Instalando actualizaciones…"
   apt-get "${APTOPTS[@]}" -y full-upgrade 2>&1; local rc=${PIPESTATUS[0]}

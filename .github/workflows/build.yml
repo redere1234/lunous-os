@@ -2,8 +2,13 @@ name: Construir y publicar
 
 # - Cada lunes 08:00 UTC: reconstruye la ISO con las últimas actualizaciones de seguridad de Debian 13.
 # - Al hacer push a main (por ejemplo, al aceptar un pull request) y a mano (workflow_dispatch).
-# Publica los paquetes nuevos en el repositorio apt firmado (rama gh-pages -> GitHub Pages)
-# y la ISO + .sha256 en GitHub Releases. La firma usa el secreto LUNOUS_GPG_PRIVATE_KEY.
+# Orden seguro (nada a medias para quien actualiza):
+#   1. paquetes: construye los .deb (sin publicar nada)
+#   2. iso: construye la ISO y la sube a un release en BORRADOR (invisible)
+#   3. publicar: solo si todo salió bien, publica el repositorio apt (con la versión del release
+#      en su campo Version) y después hace público el release. lunous-update no instala desde un
+#      repositorio cuya versión sea más nueva que el último release público.
+# La firma usa el secreto LUNOUS_GPG_PRIVATE_KEY.
 on:
   push:
     branches: [main]
@@ -25,7 +30,7 @@ concurrency:
 
 jobs:
   paquetes:
-    name: Paquetes y repositorio apt
+    name: Paquetes .deb
     runs-on: ubuntu-latest
     container: debian:trixie
     steps:
@@ -46,28 +51,6 @@ jobs:
           name: paquetes-deb
           path: dist/*.deb
           retention-days: 14
-      - name: Publicar en el repositorio apt firmado (gh-pages)
-        env:
-          LUNOUS_GPG_PRIVATE_KEY: ${{ secrets.LUNOUS_GPG_PRIVATE_KEY }}
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if [ -z "$LUNOUS_GPG_PRIVATE_KEY" ]; then echo "::error::Falta el secreto LUNOUS_GPG_PRIVATE_KEY"; exit 1; fi
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          if git ls-remote --exit-code --heads "$url" gh-pages >/dev/null 2>&1; then
-            git clone -q --depth 1 --branch gh-pages "$url" sitio
-          else
-            mkdir sitio && git -C sitio init -q -b gh-pages && git -C sitio remote add origin "$url"
-          fi
-          ./herramientas/crear-repo.sh sitio dist/*.deb
-          cd sitio
-          git add -A
-          if git diff --cached --quiet; then echo "El repositorio apt no cambia."; exit 0; fi
-          short_sha=$(printf '%.7s' "$GITHUB_SHA")
-          git commit -q -m "Repositorio apt $(date -u +%F) ($short_sha)"
-          git push -q origin gh-pages
-          echo "Publicado: https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/" >> "$GITHUB_STEP_SUMMARY"
 
   iso:
     name: ISO (Debian 13 + seguridad)
@@ -75,6 +58,8 @@ jobs:
     if: github.event_name != 'workflow_dispatch' || inputs.iso
     runs-on: ubuntu-latest
     timeout-minutes: 150
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
     container:
       image: debian:trixie
       options: --privileged
@@ -98,7 +83,8 @@ jobs:
           ./02-customize.sh
           ./03-iso.sh
           rm -rf /srv/lunous/chroot
-      - name: Publicar en Releases
+      - name: Subir a un release en borrador
+        id: release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -112,6 +98,63 @@ jobs:
 
           Verificar la descarga: \`sha256sum -c lunous-os-$V-amd64.iso.sha256\`"
           gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
-            gh release create "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Lunous OS $V ($(date -u +%F))" --notes "$NOTAS"
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" --draft --target "$GITHUB_SHA" --title "Lunous OS $V ($(date -u +%F))" --notes "$NOTAS"
           gh release upload "$TAG" -R "$GITHUB_REPOSITORY" "$ISO" "$ISO.sha256" --clobber
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+  publicar:
+    name: Publicar (repositorio apt y release)
+    needs: [paquetes, iso]
+    if: ${{ !cancelled() && needs.paquetes.result == 'success' && (needs.iso.result == 'success' || needs.iso.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    steps:
+      - name: Herramientas
+        run: |
+          apt-get update -q
+          apt-get install -y -q --no-install-recommends git ca-certificates dpkg-dev apt-utils gnupg xz-utils gh
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: paquetes-deb
+          path: dist
+      - name: Publicar en el repositorio apt firmado (gh-pages)
+        env:
+          LUNOUS_GPG_PRIVATE_KEY: ${{ secrets.LUNOUS_GPG_PRIVATE_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          ISO_TAG: ${{ needs.iso.outputs.tag }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          # version written into the repository: the release made public right after this step,
+          # or (no ISO this run) the latest public release, so clients are not blocked
+          if [ -n "$ISO_TAG" ]; then REL=$ISO_TAG; else REL=$(gh release view -R "$GITHUB_REPOSITORY" --json tagName -q .tagName 2>/dev/null || true); fi
+          export LUNOUS_RELEASE=${REL#v}
+          echo "Versión del repositorio: ${LUNOUS_RELEASE:-(sin versión)}"
+          if [ -z "$LUNOUS_GPG_PRIVATE_KEY" ]; then echo "::error::Falta el secreto LUNOUS_GPG_PRIVATE_KEY"; exit 1; fi
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$url" gh-pages >/dev/null 2>&1; then
+            git clone -q --depth 1 --branch gh-pages "$url" sitio
+          else
+            mkdir sitio && git -C sitio init -q -b gh-pages && git -C sitio remote add origin "$url"
+          fi
+          ./herramientas/crear-repo.sh sitio dist/*.deb
+          cd sitio
+          git add -A
+          if git diff --cached --quiet; then echo "El repositorio apt no cambia."; exit 0; fi
+          short_sha=$(printf '%.7s' "$GITHUB_SHA")
+          git commit -q -m "Repositorio apt $(date -u +%F) ($short_sha)"
+          git push -q origin gh-pages
+          echo "Publicado: https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/" >> "$GITHUB_STEP_SUMMARY"
+      - name: Hacer público el release
+        if: ${{ needs.iso.outputs.tag != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.iso.outputs.tag }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --draft=false --latest
           echo "ISO: https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG" >> "$GITHUB_STEP_SUMMARY"

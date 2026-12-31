@@ -1,0 +1,26 @@
+#!/bin/bash
+# lunous-tienda-root instalar|quitar NOMBRE: installs/removes ONE catalogue entry (only names
+# listed in /usr/share/lunous-tienda/catalogo, so polkit can allow it for the sudo group).
+set -u
+export DEBIAN_FRONTEND=noninteractive PATH=/usr/sbin:/usr/bin:/sbin:/bin
+CAT=/usr/share/lunous-tienda/catalogo
+[ "$(id -u)" = 0 ] || { echo "ERROR: se necesitan permisos de administrador"; exit 1; }
+accion=${1:-}; nombre=${2:-}
+pkgs=$(awk -F'|' -v n="$nombre" '!/^#/ && $2==n {print $3; exit}' "$CAT")
+[ -n "$pkgs" ] || { echo "ERROR: «$nombre» no está en el catálogo"; exit 2; }
+read -r -a lista <<<"$pkgs"
+for p in "${lista[@]}"; do [[ "$p" =~ ^[a-z0-9][a-z0-9.+-]+$ ]] || { echo "ERROR: paquete no válido: $p"; exit 2; }; done
+OPTS=(-o Dpkg::Use-Pty=0 -o APT::Color=0 -o quiet=1 -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold)
+[ -x /usr/libexec/lunous-hora/lunous-hora-root ] && /usr/libexec/lunous-hora/lunous-hora-root sync --rapido >/dev/null 2>&1
+case "$accion" in
+  instalar)
+    echo "Actualizando la lista de paquetes…"; apt-get "${OPTS[@]}" update 2>&1 | tail -n 3
+    echo "Instalando $nombre…"
+    apt-get "${OPTS[@]}" -y install --no-install-recommends "${lista[@]}" 2>&1; rc=${PIPESTATUS[0]} ;;
+  quitar)
+    echo "Quitando $nombre…"
+    apt-get "${OPTS[@]}" -y remove "${lista[0]}" 2>&1 && apt-get "${OPTS[@]}" -y autoremove 2>&1; rc=$? ;;
+  *) echo "uso: lunous-tienda-root instalar|quitar NOMBRE"; exit 2 ;;
+esac
+[ "$rc" = 0 ] && echo "Listo." || echo "ERROR: apt terminó con código $rc."
+exit "$rc"

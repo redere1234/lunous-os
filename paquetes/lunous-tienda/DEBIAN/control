@@ -1,0 +1,12 @@
+Package: lunous-tienda
+Version: 1.0.0
+Architecture: all
+Maintainer: Lunous OS <ckrisalex3@gmail.com>
+Section: admin
+Priority: optional
+Depends: apt, yad, pkexec, polkitd, libnotify-bin, coreutils
+Homepage: https://github.com/redere1234/lunous-os
+Description: Lunous OS - Tienda Lunous
+ Instala con un clic programas populares (oficina, internet, multimedia,
+ juegos, desarrollo y sistema) desde los repositorios firmados de Debian.
+ El sistema sigue ligero: cada programa se descarga solo cuando se pide.

@@ -6,11 +6,18 @@ FONDO=/usr/share/backgrounds/lunous/lunous-wallpaper.png
 [ -r "$HOME/.config/lunous/tema.conf" ] && . "$HOME/.config/lunous/tema.conf"
 [ -r "$FONDO" ] || FONDO=/usr/share/backgrounds/lunous/lunous-wallpaper.png
 # Lunous 1.1 look: existing users get the new panel, launcher, notifications and compositor
-# settings once (their old files are kept in ~/.config/lunous/respaldo-aspecto-1.0)
-ASPECTO=2
-if [ "$(cat "$HOME/.config/lunous/aspecto" 2>/dev/null)" != "$ASPECTO" ]; then
-  R="$HOME/.config/lunous/respaldo-aspecto-1.0"; mkdir -p "$R"
-  for f in tint2/tint2rc rofi/lunous.rasi rofi/config.rasi dunst/dunstrc picom/picom.conf openbox/rc.xml openbox/menu.xml gtk-3.0/settings.ini; do
+# settings once (their old files are kept in ~/.config/lunous/respaldo-aspecto-N)
+ASPECTO=3
+actual=$(cat "$HOME/.config/lunous/aspecto" 2>/dev/null); case "$actual" in ''|*[!0-9]*) actual=0 ;; esac
+if [ "$actual" -lt "$ASPECTO" ]; then
+  R="$HOME/.config/lunous/respaldo-aspecto-$actual"; mkdir -p "$R"
+  # 1.1 (aspecto 2): panel, launcher, notifications, compositor, window keys, GTK; 1.2 (aspecto 3): menu
+  if [ "$actual" -lt 2 ]; then
+    archivos="tint2/tint2rc rofi/lunous.rasi rofi/config.rasi dunst/dunstrc picom/picom.conf openbox/rc.xml openbox/menu.xml gtk-3.0/settings.ini"
+  else
+    archivos="openbox/menu.xml"
+  fi
+  for f in $archivos; do
     [ -f "/etc/skel/.config/$f" ] || continue
     if [ -f "$HOME/.config/$f" ]; then mkdir -p "$R/$(dirname "$f")"; cp -p "$HOME/.config/$f" "$R/$f"; fi
     mkdir -p "$HOME/.config/$(dirname "$f")"; cp "/etc/skel/.config/$f" "$HOME/.config/$f"
@@ -42,6 +49,8 @@ lxpolkit &
 # screen lock after the screensaver blanks and before suspend (shows the LightDM login)
 command -v light-locker >/dev/null && light-locker --lock-on-suspend --lock-after-screensaver=0 &
 xdg-user-dirs-update &
+# welcome screen, first login only (also from the menu: «Bienvenida»)
+(sleep 4; lunous-bienvenida --primera-vez) &
 if [ -d /run/live/medium ]; then
   (sleep 6; notify-send -i lunous-logo "Bienvenido a Lunous OS" "Sesión en vivo. Para instalar en el disco usa «Instalar Lunous OS» en el panel o en el menú (clic derecho).") &
 fi
