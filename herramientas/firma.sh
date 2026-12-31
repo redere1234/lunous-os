@@ -6,7 +6,10 @@
 lunous_firma_preparar() {
   export GNUPGHOME; GNUPGHOME=$(mktemp -d /tmp/lunous-gpg.XXXXXX); chmod 700 "$GNUPGHOME"
   if [ -n "${LUNOUS_GPG_PRIVATE_KEY:-}" ]; then
-    printf '%s\n' "$LUNOUS_GPG_PRIVATE_KEY" | gpg --batch --quiet --import 2>/dev/null
+    if ! printf '%s\n' "$LUNOUS_GPG_PRIVATE_KEY" | gpg --batch --quiet --import; then
+      echo "ERROR: no se pudo importar la llave desde LUNOUS_GPG_PRIVATE_KEY; verifica que el secreto contenga el bloque privado ASCII completo." >&2
+      return 1
+    fi
   elif [ -n "${LUNOUS_GPG_KEY_FILE:-}" ] && [ -r "$LUNOUS_GPG_KEY_FILE" ]; then
     gpg --batch --quiet --import "$LUNOUS_GPG_KEY_FILE" 2>/dev/null
   elif [ -r ./lunous-private-key.asc ]; then
