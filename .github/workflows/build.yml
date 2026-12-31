@@ -64,7 +64,8 @@ jobs:
           cd sitio
           git add -A
           if git diff --cached --quiet; then echo "El repositorio apt no cambia."; exit 0; fi
-          git commit -q -m "Repositorio apt $(date -u +%F) (${GITHUB_SHA::7})"
+          short_sha=$(printf '%.7s' "$GITHUB_SHA")
+          git commit -q -m "Repositorio apt $(date -u +%F) ($short_sha)"
           git push -q origin gh-pages
           echo "Publicado: https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/" >> "$GITHUB_STEP_SUMMARY"
 
