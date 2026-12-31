@@ -20,7 +20,7 @@ mouse_pressed_icon_asb = 100 0 -10
 # 1 dock  2 item  3 active window  4 tooltip  5 launcher area
 rounded = 18
 border_width = 1
-background_color = #120e1e 88
+background_color = #121a31 88
 border_color = #ffffff 10
 
 rounded = 11
@@ -33,12 +33,12 @@ rounded = 11
 border_width = 2
 border_sides = B
 background_color = #ffffff 10
-border_color = #b98cff 100
+border_color = #967cf6 100
 background_color_hover = #ffffff 16
 
 rounded = 10
 border_width = 1
-background_color = #120e1e 96
+background_color = #121a31 96
 border_color = #ffffff 12
 
 rounded = 0
@@ -88,5 +88,5 @@ tooltip_show_timeout = 0.3
 tooltip_hide_timeout = 0.1
 tooltip_padding = 10 6
 tooltip_background_id = 4
-tooltip_font_color = #ece6ff 100
+tooltip_font_color = #d6dbea 100
 tooltip_font = Inter 9

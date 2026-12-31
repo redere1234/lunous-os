@@ -13,6 +13,6 @@ xserver-xorg-core xserver-xorg-input-libinput xserver-xorg-video-vesa xserver-xo
 lightdm lightdm-gtk-greeter openbox tint2 rofi dunst libnotify-bin picom lxpolkit
 lxterminal pcmanfm papirus-icon-theme librsvg2-common fonts-dejavu-core brightnessctl fastfetch
 # --- browser ---
-firefox-esr firefox-esr-l10n-es-es
+firefox-esr firefox-esr-l10n-es-es mesa-va-drivers i965-va-driver
 # --- installer ---
 e2fsprogs dosfstools squashfs-tools qml6-module-qtquick qml6-module-qtquick-window qml6-module-qtqml-workerscript calamares calamares-settings-debian grub-pc-bin grub-efi-amd64-bin grub-common efibootmgr os-prober cryptsetup rsync

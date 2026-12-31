@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 set -u
 
 ICON=/usr/share/icons/hicolor/32x32/apps/lunous-logo.png
@@ -19,6 +19,35 @@ abrir() {
     return 1
   fi
   "$@" >/dev/null 2>&1 &
+}
+
+abrir_mas() {
+  local seleccion
+  seleccion=$(yad --list --window-icon="$ICON" --title="Ajustes del sistema" --center \
+    --width=560 --height=440 --no-headers --print-column=1 --separator='' \
+    --text="<big><b>Más ajustes</b></big>\nElige una sección para abrirla." \
+    --column="Ajuste" --column="Descripción" \
+    "Actualizar Lunous" "Actualizaciones del sistema" \
+    "Energía" "Apagar, reiniciar o suspender" \
+    "Fecha y hora" "Zona horaria y sincronización" \
+    "Pantalla" "Resolución y monitores" \
+    "Tienda" "Instala programas cuando los necesites" \
+    "Fondo de escritorio" "Elige una imagen para el escritorio" \
+    "Apariencia" "Tema, iconos y controles" \
+    "Bluetooth" "Conecta auriculares y otros dispositivos" \
+    "Discos" "Unidades y particiones" \
+    --button="Abrir!go-next:0" --button="Cerrar!window-close:1" 2>/dev/null) || return 0
+  case "$seleccion" in
+    "Actualizar Lunous") abrir lunous-update --gui || : ;;
+    Energía) abrir lunous-power || : ;;
+    "Fecha y hora") abrir lunous-hora --gui || : ;;
+    Pantalla) abrir arandr || : ;;
+    Tienda) abrir lunous-tienda || : ;;
+    "Fondo de escritorio") abrir lunous-fondo || : ;;
+    Apariencia) abrir lxappearance || : ;;
+    Bluetooth) abrir blueman-manager || : ;;
+    Discos) abrir gnome-disks || : ;;
+  esac
 }
 
 case "${1:-}" in
@@ -55,20 +84,32 @@ if command -v brightnessctl >/dev/null 2>&1; then
   case "$brillo" in ''|*[!0-9]*) brillo= ;; esac
 fi
 
+widgets_disponibles=0
+widgets_inicial=FALSE
+if command -v conky >/dev/null 2>&1; then
+  widgets_disponibles=1
+  [ -e "$HOME/.config/lunous/sin-widgets" ] || widgets_inicial=TRUE
+fi
+
+efectos_disponibles=0
+efectos_inicial=FALSE
+if command -v picom >/dev/null 2>&1; then
+  efectos_disponibles=1
+  [ -e "$HOME/.config/lunous/no-compositor" ] || efectos_inicial=TRUE
+fi
+
 while :; do
-  set -- --form --window-icon="$ICON" --title="$TITLE" --center --width=520 \
-    --text="<big><b>Ajustes rápidos</b></big>\nRed, sonido, energía, fecha y pantalla" --separator='|'
+  set -- --form --window-icon="$ICON" --title="$TITLE" --center --width=620 \
+    --text="<big><b>Ajustes rápidos</b></big>\nRed, sonido, apariencia y rendimiento" --separator='|'
   [ "$wifi_disponible" -eq 1 ] && set -- "$@" --field="Wi-Fi:CHK" "$wifi_inicial"
   set -- "$@" --field="Volumen:NUM" "$volumen!0..100!1"
   [ -n "$brillo" ] && set -- "$@" --field="Brillo:NUM" "$brillo!1..100!1"
+  [ "$widgets_disponibles" -eq 1 ] && set -- "$@" --field="Widgets del escritorio:CHK" "$widgets_inicial"
+  [ "$efectos_disponibles" -eq 1 ] && set -- "$@" --field="Sombras y transiciones:CHK" "$efectos_inicial"
   set -- "$@" \
     --button="Red…:2" \
     --button="Sonido…:3" \
-    --button="Actualizar…:4" \
-    --button="Energía…:5" \
-    --button="Fecha y hora…:6" \
-    --button="Pantalla…:7" \
-    --button="Tienda…:8" \
+    --button="Más ajustes…:9" \
     --button="Aplicar!gtk-apply:0" \
     --button="Cerrar!window-close:1"
 
@@ -81,26 +122,39 @@ while :; do
   case "$rc" in
     2) abrir nm-connection-editor || :; exit 0 ;;
     3) abrir pavucontrol || :; exit 0 ;;
-    4) abrir lunous-update --gui || :; exit 0 ;;
-    5) abrir lunous-power || :; exit 0 ;;
-    6) abrir lunous-hora --gui || :; exit 0 ;;
-    7) abrir arandr || :; exit 0 ;;
-    8) abrir lunous-tienda || :; exit 0 ;;
+    9) abrir_mas; exit 0 ;;
     0) ;;
     *) exit 0 ;;
   esac
 
+  campos=()
+  IFS='|' read -r -a campos <<<"$resultado"
+  indice=0
   if [ "$wifi_disponible" -eq 1 ]; then
-    IFS='|' read -r wifi volumen brillo_nuevo <<EOF
-$resultado
-EOF
+    wifi=${campos[$indice]:-}
+    indice=$((indice + 1))
   else
-    IFS='|' read -r volumen brillo_nuevo <<EOF
-$resultado
-EOF
     wifi=$wifi_inicial
   fi
+  volumen=${campos[$indice]:-}
+  indice=$((indice + 1))
+  brillo_nuevo=
+  if [ -n "$brillo" ]; then
+    brillo_nuevo=${campos[$indice]:-}
+    indice=$((indice + 1))
+  fi
+  widgets_nuevo=$widgets_inicial
+  if [ "$widgets_disponibles" -eq 1 ]; then
+    widgets_nuevo=${campos[$indice]:-}
+    indice=$((indice + 1))
+  fi
+  efectos_nuevo=$efectos_inicial
+  if [ "$efectos_disponibles" -eq 1 ]; then
+    efectos_nuevo=${campos[$indice]:-}
+  fi
   errores=
+  case "$widgets_nuevo" in TRUE|FALSE) ;; *) errores="${errores}\n• El estado de los widgets no es válido."; widgets_nuevo=$widgets_inicial ;; esac
+  case "$efectos_nuevo" in TRUE|FALSE) ;; *) errores="${errores}\n• El estado de los efectos visuales no es válido."; efectos_nuevo=$efectos_inicial ;; esac
 
   if [ "$wifi_disponible" -eq 1 ]; then
     case "$wifi" in
@@ -141,6 +195,67 @@ EOF
         fi
         ;;
     esac
+  fi
+
+  if [ "$widgets_disponibles" -eq 1 ] || [ "$efectos_disponibles" -eq 1 ]; then
+    config="$HOME/.config/lunous"
+    cambios_escritorio=0
+    if ! mkdir -p "$config"; then
+      errores="${errores}\n• No se pudo guardar la configuración del escritorio."
+    else
+      if [ "$widgets_disponibles" -eq 1 ] && [ "$widgets_nuevo" != "$widgets_inicial" ]; then
+        if [ "$widgets_nuevo" = TRUE ]; then
+          if rm -f "$config/sin-widgets"; then
+            widgets_inicial=$widgets_nuevo
+            cambios_escritorio=1
+          else
+            errores="${errores}\n• No se pudieron activar los widgets."
+          fi
+        elif : > "$config/sin-widgets"; then
+          widgets_inicial=$widgets_nuevo
+          cambios_escritorio=1
+        else
+          errores="${errores}\n• No se pudieron desactivar los widgets."
+        fi
+      fi
+
+      if [ "$efectos_disponibles" -eq 1 ] && [ "$efectos_nuevo" != "$efectos_inicial" ]; then
+        if [ "$efectos_nuevo" = TRUE ]; then
+          if rm -f "$config/no-compositor"; then
+            if systemd-detect-virt -q; then
+              picom -b --config "$HOME/.config/picom/picom.conf" >/dev/null 2>&1
+            else
+              picom -b --vsync --config "$HOME/.config/picom/picom.conf" >/dev/null 2>&1
+            fi
+            sleep 0.2
+            if pgrep -u "$(id -u)" -x picom >/dev/null; then
+              efectos_inicial=$efectos_nuevo
+              cambios_escritorio=1
+            else
+              : > "$config/no-compositor"
+              errores="${errores}\n• No se pudieron activar los efectos visuales."
+            fi
+          else
+            errores="${errores}\n• No se pudo guardar el modo de efectos visuales."
+          fi
+        elif : > "$config/no-compositor"; then
+          pkill -u "$(id -u)" -x picom 2>/dev/null || :
+          efectos_inicial=$efectos_nuevo
+          cambios_escritorio=1
+        else
+          errores="${errores}\n• No se pudo activar el modo ligero."
+        fi
+      fi
+    fi
+
+    if [ "$cambios_escritorio" -eq 1 ]; then
+      FONDO=/usr/share/backgrounds/lunous/lunous-eclipse.png
+      [ -r /etc/lunous/tema.conf ] && . /etc/lunous/tema.conf
+      [ -r "$HOME/.config/lunous/tema.conf" ] && . "$HOME/.config/lunous/tema.conf"
+      if ! lunous-escritorio "$FONDO" >/dev/null 2>&1; then
+        errores="${errores}\n• No se pudo actualizar el escritorio; cierra la sesión y vuelve a entrar."
+      fi
+    fi
   fi
 
   if [ -n "$errores" ]; then

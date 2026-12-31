@@ -1,6 +1,7 @@
 #!/bin/bash
 # Boot test of the Lunous OS ISO in QEMU (TCG). Monitor socket: /tmp/lunous-mon.sock
-ISO=${ISO:-$(dirname "$0")/out/lunous-os-1.4.0-amd64.iso}
+VERSION=$(. "$(dirname "$0")/paquetes/lunous-base/usr/lib/os-release"; echo "$VERSION_ID")
+ISO=${ISO:-$(dirname "$0")/out/lunous-os-$VERSION-amd64.iso}
 MODE=${1:-bios}
 EXTRA=""
 [ "$MODE" = uefi ] && EXTRA="-drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,file=/tmp/lunous-vars.fd"; [ "$MODE" = uefi ] && cp /usr/share/OVMF/OVMF_VARS_4M.fd /tmp/lunous-vars.fd

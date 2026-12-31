@@ -1,7 +1,7 @@
-PRETTY_NAME="Lunous OS 1.4.0"
+PRETTY_NAME="Lunous OS 1.4.1"
 NAME="Lunous OS"
-VERSION_ID="1.4.0"
-VERSION="1.4.0"
+VERSION_ID="1.4.1"
+VERSION="1.4.1"
 VERSION_CODENAME=trixie
 ID=lunous
 ID_LIKE=debian

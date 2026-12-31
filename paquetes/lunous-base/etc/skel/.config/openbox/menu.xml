@@ -17,6 +17,7 @@
       <item label="Fecha y hora"><action name="Execute"><command>lunous-hora --gui</command></action></item>
       <item label="Pantalla"><action name="Execute"><command>arandr</command></action></item>
       <item label="Apariencia"><action name="Execute"><command>lxappearance</command></action></item>
+      <item label="Fondo de escritorio"><action name="Execute"><command>lunous-fondo</command></action></item>
       <item label="Bluetooth"><action name="Execute"><command>blueman-manager</command></action></item>
       <item label="Discos"><action name="Execute"><command>gnome-disks</command></action></item>
       <item label="Teclado: Latinoamericano"><action name="Execute"><command>setxkbmap -layout latam,us -option grp:alt_shift_toggle</command></action></item>

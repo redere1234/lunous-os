@@ -4,7 +4,7 @@ dir=$(xdg-user-dir PICTURES 2>/dev/null); [ -n "$dir" ] && [ "$dir" != "$HOME" ]
 dir="$dir/Capturas"; mkdir -p "$dir"
 f="$dir/Captura $(date '+%Y-%m-%d %H-%M-%S').png"
 case "${1:-}" in
-  --zona|-z) scrot -s -f -l mode=edge,width=2,color="#b98cff" "$f" || exit 0 ;;
+  --zona|-z) scrot -s -f -l mode=edge,width=2,color="#967cf6" "$f" || exit 0 ;;
   *) scrot "$f" || { notify-send -i dialog-error "No se pudo hacer la captura"; exit 1; } ;;
 esac
 command -v xclip >/dev/null 2>&1 && xclip -selection clipboard -t image/png -i "$f"

@@ -7,19 +7,12 @@ FONDO=/usr/share/backgrounds/lunous/lunous-eclipse.png
 [ -r "$FONDO" ] || FONDO=/usr/share/backgrounds/lunous/lunous-eclipse.png
 # Lunous 1.1 look: existing users get the new panel, launcher, notifications and compositor
 # settings once (their old files are kept in ~/.config/lunous/respaldo-aspecto-N)
-ASPECTO=5
+ASPECTO=6
 actual=$(cat "$HOME/.config/lunous/aspecto" 2>/dev/null); case "$actual" in ''|*[!0-9]*) actual=0 ;; esac
 if [ "$actual" -lt "$ASPECTO" ]; then
   R="$HOME/.config/lunous/respaldo-aspecto-$actual"; mkdir -p "$R"
-    # 1.3 (aspecto 4): Quantum-style desktop (top bar, dock, launcher, widgets, menu, compositor)
-  # 1.4 (aspecto 5): Eclipse colours in the terminal
-  if [ "$actual" -lt 2 ]; then
-    archivos="tint2/tint2rc tint2/dock rofi/lunous.rasi rofi/config.rasi dunst/dunstrc picom/picom.conf openbox/rc.xml openbox/menu.xml gtk-3.0/settings.ini lxterminal/lxterminal.conf"
-  elif [ "$actual" -ge 4 ]; then
-    archivos="lxterminal/lxterminal.conf"
-  else
-    archivos="tint2/tint2rc tint2/dock rofi/lunous.rasi dunst/dunstrc picom/picom.conf openbox/menu.xml lxterminal/lxterminal.conf"
-  fi
+  # Keep a backup before applying the refreshed Eclipse palette and defaults.
+  archivos="tint2/tint2rc tint2/dock rofi/lunous.rasi rofi/config.rasi dunst/dunstrc picom/picom.conf openbox/rc.xml openbox/menu.xml gtk-3.0/settings.ini gtk-4.0/settings.ini gtk-4.0/gtk.css lxterminal/lxterminal.conf conky/comun.lua conky/reloj.conf conky/clima.conf conky/notas.conf conky/sistema.conf"
   for f in $archivos; do
     [ -f "/etc/skel/.config/$f" ] || continue
     if [ -f "$HOME/.config/$f" ]; then mkdir -p "$R/$(dirname "$f")"; cp -p "$HOME/.config/$f" "$R/$f"; fi

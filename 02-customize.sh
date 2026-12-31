@@ -86,7 +86,7 @@ rm -rf "$POOL"; mkdir -p "$POOL"; mv "$ROOT"/tmp/pool/*.deb "$POOL/"; ls "$POOL"
 
 # initramfs (live-boot hooks) and cleanup
 KVER=$(ls "$ROOT"/boot/vmlinuz-* | sort -V | tail -1 | sed 's#.*/vmlinuz-##')
-inch sh -c "lsinitramfs /boot/initrd.img-$KVER | grep -q scripts/live" || inch update-initramfs -u -k "$KVER"
+inch bash -o pipefail -c "lsinitramfs /boot/initrd.img-$KVER | grep 'scripts/live' >/dev/null" || inch update-initramfs -u -k "$KVER"
 # keep only the newest kernel
 for k in $(ls "$ROOT"/boot/vmlinuz-* | sed 's#.*/vmlinuz-##' | grep -vx "$KVER"); do inch apt-get purge -y "linux-image-$k" || true; done
 inch apt-get clean

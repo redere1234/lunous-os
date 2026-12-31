@@ -10,10 +10,10 @@ navigation: widget
 strings:
     productName:         "Lunous OS"
     shortProductName:    "Lunous"
-    version:             "1.0.1"
-    shortVersion:        "1.0.1"
-    versionedName:       "Lunous OS 1.0.1"
-    shortVersionedName:  "Lunous 1.0.1"
+    version:             "1.4.1"
+    shortVersion:        "1.4.1"
+    versionedName:       "Lunous OS 1.4.1"
+    shortVersionedName:  "Lunous 1.4.1"
     bootloaderEntryName: "Lunous"
     productUrl:          "https://www.debian.org/"
     supportUrl:          "https://www.debian.org/support"
@@ -26,7 +26,7 @@ images:
 slideshow:               "show.qml"
 slideshowAPI: 2
 style:
-   SidebarBackground:        "#0d0a16"
-   SidebarText:              "#ece6ff"
-   SidebarTextCurrent:       "#0d0a16"
-   SidebarBackgroundCurrent: "#b98cff"
+   SidebarBackground:        "#0d1124"
+   SidebarText:              "#d6dbea"
+   SidebarTextCurrent:       "#0d1124"
+   SidebarBackgroundCurrent: "#967cf6"
