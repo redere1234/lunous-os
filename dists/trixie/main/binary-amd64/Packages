@@ -64,6 +64,28 @@ Description: Lunous OS - sistema base
  configuración inicial de usuario (/etc/skel) y el repositorio apt de
  Lunous con su llave de firma.
 
+Package: lunous-base
+Architecture: all
+Version: 1.0.5
+Priority: optional
+Section: misc
+Maintainer: Lunous OS <ckrisalex3@gmail.com>
+Installed-Size: 428
+Depends: base-files, lunous-themes (>= 1.0.2), lunous-tuning (>= 1.0.2), lunous-update (>= 1.0.2), openbox, tint2, rofi, dunst, libnotify-bin, xwallpaper, x11-xserver-utils, lxpolkit
+Recommends: xcape, picom, fastfetch
+Filename: pool/main/l/lunous-base/lunous-base_1.0.5_all.deb
+Size: 100496
+MD5sum: 550dde7e23831a281853c2dfcb4ffd3e
+SHA1: e1656d8384d3a71ae8a3b402cf64b86c6c81a167
+SHA256: d19072ecf6e89c594b6bc2cfd64d79b93f541b0fa7786c1b3e5a8a9fcee33949
+SHA512: 74018fd56a4981fb30df3068a996e1cf71230c1b0ad23ff7220cca7effe06bda7b4a6704e07ab32f4635de101cf3ec9f466c0e8eeb7fb79465de59ace9ba0f87
+Homepage: https://github.com/redere1234/lunous-os
+Description: Lunous OS - sistema base
+ Sesión y panel de Lunous OS (Openbox + tint2), scripts lunous-*,
+ identidad del sistema (os-release, issue, motd), configuración de GRUB,
+ configuración inicial de usuario (/etc/skel) y el repositorio apt de
+ Lunous con su llave de firma.
+
 Package: lunous-fondos-extra
 Architecture: all
 Version: 1.0.2

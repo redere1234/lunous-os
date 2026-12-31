@@ -4,42 +4,42 @@ Hash: SHA512
 Architectures: amd64 all
 Codename: trixie
 Components: main
-Date: Thu, 31 Dec 2026 11:35:08 +0000
+Date: Thu, 31 Dec 2026 14:07:36 +0000
 Description: Paquetes de Lunous OS
 Label: Lunous OS
 Origin: Lunous OS
 Suite: trixie
 MD5Sum:
- 6d06db35ea71702fb6b6210205c6876d             1951 Release
- c23908cbf5627e834b3f3a9a388f6bfa             9223 main/binary-amd64/Packages
- cdce2bcdb2fb42bfe4a9623af1b9af62             3132 main/binary-amd64/Packages.gz
- fa7c8be33a399ad3d3e6a7ea0164d147             3020 main/binary-amd64/Packages.xz
+ 1f735644b7599e217c291ae67ef0b056             1951 Release
+ 90c6df0d74b12d7f955cbbda1418df41            10297 main/binary-amd64/Packages
+ 3dcaa717d7e74173f84330350d8dbe97             3322 main/binary-amd64/Packages.gz
+ 3790e30611029ebce57bc8eb624d8a26             3184 main/binary-amd64/Packages.xz
 SHA1:
- d9b3a34f8578ebaef211eea85faef62e76a08245             1951 Release
- 736805a6ac2662c9aa4b12e667fd9c05cf3ef6e2             9223 main/binary-amd64/Packages
- f819701bff3bf307cfcc30de27baa96acd1a9997             3132 main/binary-amd64/Packages.gz
- 7c60ba9d49ce8bc2d2ddd7743a117528cf8f2c48             3020 main/binary-amd64/Packages.xz
+ 42ad3b8bf2bae5c8357ec4ad948dc42fc8ee5b4b             1951 Release
+ fb38eabbfb6c515785e370843ec13c84e33035b9            10297 main/binary-amd64/Packages
+ 9b1fb1ce3f4d5f3618184cadbca7b9348c468651             3322 main/binary-amd64/Packages.gz
+ a52d888f066e52417d260145f4d0d6e39be285fa             3184 main/binary-amd64/Packages.xz
 SHA256:
- 4633fdb21639e084d2de1ae69208d44616a5007890f36cb635f3d31503ba5bad             1951 Release
- 867f879319e46e205220a19dc57363e3f2b87033dc60b084498368809d86dd4b             9223 main/binary-amd64/Packages
- 7c84cab83cd94e3d730d7817d915c1d822e6a39082b53c7025946f7396715fd7             3132 main/binary-amd64/Packages.gz
- 713f480bf1acf36cb7a44be67bc6f47af82a7e1fed96df32541f73824a39419f             3020 main/binary-amd64/Packages.xz
+ f019907b5af539d093df094a78306bba3f4ef7ac6d58d2305165e3024284f267             1951 Release
+ 04727119685a8a3306de5ddbe36e7df06a1a443ed661ba8ffd9e1b2767ec07ff            10297 main/binary-amd64/Packages
+ fda0179b1e6dc51fa655424b36c8eb12c0496188fecb132cfc81b86d9445a389             3322 main/binary-amd64/Packages.gz
+ 2b1e9e848a3ea515af40cfae4a30c40abc08a3e745dd1d4a9e0de78af8a7f05e             3184 main/binary-amd64/Packages.xz
 SHA512:
- 86a0c9403c322e1ee11a4a745a11070553b5808bba2c6add82d4a9fbe74301ee81ccdb829f19e9c89bb87e1136040671346c020913fcc71fa6adfb1fd9f82961             1951 Release
- 94df45229326e3bf4a67f5f9a29da8e02cc865a1557c21288e0fb9e196acbb1abde39db5a7c680ded7a834b26f816f2d8a92c0f3ce4ec76482525f0830ff5112             9223 main/binary-amd64/Packages
- 306ffc2395b8d472fd198e40c88abf5912a2f2a501e860f028b86f48a293eb736293fc8731fc11fad874764c4145e22a18f4b6e184f8ba10e31b15f9cde11e70             3132 main/binary-amd64/Packages.gz
- 20cc420cc3ef1ff334f97c9e327df29ccadac54b5340956320a06739cbf68639e48f1c0124e3bf8bf9ba7909c3263415adf77229bc04fcae0e0728a9a219799c             3020 main/binary-amd64/Packages.xz
+ 794595ed3275b9aec23ca91f5f18bf3439d99154c15f9e74db67bc743b0d6aa66d649625ab6158f3c9b3eea3dba30efa889ae2d5567a5ff150845d0289f73a13             1951 Release
+ 6b0b6fe4481de64bcef19724fa3e67c5aa62ec5e1ae2ca5da93cff42de35c439ed49dacba7e66296595f7581595535b8b9799aff6691b1254ec2fac5c085156d            10297 main/binary-amd64/Packages
+ 13c715785457e0a6a37f4bf99c987e4457a29d1beed2b5fe0df324f742b40a71e7cc9a9b8e542f110ed6a34a9d41dbaa4250aec8141abd1e1e926e600d81f0fe             3322 main/binary-amd64/Packages.gz
+ e078925d7199cd7ceb18495006f2971e7feee60068030b073b50e9e87023b66ce0aadba739831902a60145fa92fb661856522dffe25651cda90137f4fb67a8e0             3184 main/binary-amd64/Packages.xz
 -----BEGIN PGP SIGNATURE-----
 
-iQGzBAEBCgAdFiEEqfiYdOS6SPnxucLIbwqDOeF/wm0FAms2PewACgkQbwqDOeF/
-wm1jJAv/VqQKDvkmqOzwwCZUb/BG935KTz48NltYV4R1Ghs+pE4lygutrS5ElD+q
-/5ZcxJlCnM9UwlZbt3lwiG1XtMAF3CTVlNoNLKTSL9X/UhS4W9sdbQN9E0pa4L1D
-mfBVIEGXQtDqjsPHFGNlUj0r5YaCbrs7h24jg4bxVfMPgPFP2LSMsMh/HYtLYjMu
-S1KC9bbwvOAGWpSo5DglCNiDscnn4pB4g7u3522nmT7KXNcpFyhCAm9ZIBCF4H7/
-giyf9dSy+O9TLYR7RICrx5xQeuX6D6B3R0jN1oeT4wrMrY/2EYskqZFfr3yp2XFW
-hmtvwTUvMOOZ459arfUgpHs9Nk8kZMnQRc2VxdAiH5GkhBQHas9+w7WyLPjW3naE
-zivdHAWiSAoZ7uhzTB9dXzJ7XSx152AYLdoEAWO6DJaG/q0B5DJGFV6Wd8VU4Jpl
-8VtnS+o9BzDwUBKntMvlNd1l2Bc9vi4JOyyyWl/fD1y0wg68wYXCMRlzkLDqO34G
-5smJlM/v
-=ZufZ
+iQGzBAEBCgAdFiEEqfiYdOS6SPnxucLIbwqDOeF/wm0FAms2YakACgkQbwqDOeF/
+wm0Tuwv/ahRi75cFiIKms5RixldN18IAQkZyZ5S7WmXGJazJzUf+5klDNSQH1mVu
+MfogApyZDwfFXNQJOPdmMBpsiMmV1dch3MzjfIef0nlvk8o4fKEM025OYvi9EpD9
+k5SlGvmgTTV4xy6YkgsO5b4jKv7fSK16ZCq8sDxIF/rCHrVlSfS+Zl+f5p0/1SgG
+IeIqZx0mAuKXRqlp7AL4G6llwhjADcI0Ni89LkJoEuprxLsVYFN6hpaiO/RZJKfY
+8GxzgVm1XGk1z4jDpgLLIjHdhAnBs2T9Bbp/6lSIYKNsIFBWOqHZorwGKD2Mep1V
+Qwl+KA66szcKLYIVxEwuY5e5sv+gwXFoYYeogh8GJt43/hRppwkz4qBSvrcWMcGt
+00vsHrwg1/16NR8TursuaQelJnxvKdR3ChJ3+iZcR6aa6u6W7PKYy0bvh+eSJODN
+lIr5wE2WE/TMC9tvy4s+hsm2WDj1/6W1sZN3WoTBrep28KWmcKGnKkBIUrrl2lM/
+ctNp2yNJ
+=DJp+
 -----END PGP SIGNATURE-----
